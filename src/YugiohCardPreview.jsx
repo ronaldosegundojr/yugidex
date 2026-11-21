@@ -154,21 +154,13 @@ export default function YugiohCardPreview({
   const whiteFooter = isWhiteFooter(state)
   const trapSpell = L.isTrapSpell
   const scale = width / CARD_W
-  const rarity = state.rarity || 'common'
-  // Preset de cor do titulo escolhido no editor (ausente = 'auto', que
-  // mantem o comportamento antigo de seguir a raridade da carta).
   const namePreset = state.nameColorPreset || 'auto'
-  // Presets pretos: preto/branco automatico (sem folha nenhuma no nome).
   const blackNamePreset = namePreset === 'common' || namePreset === 'normal' || namePreset === 'rare'
-  // Classe de folha do nome: preset tem prioridade sobre a raridade; presets
-  // pretos forçam nome liso; 'auto'/'custom' caem na raridade como antes.
   const nameRarityClass = namePreset === 'super'
       ? 'silver'
       : namePreset === 'ultra' || namePreset === 'secret'
         ? 'gold'
-        : blackNamePreset
-          ? ''
-          : rarity
+        : ''
   const foilNameClass = nameRarityClass === 'gold' || nameRarityClass === 'silver' ? nameRarityClass : ''
 
   const stars = L.showLevel ? Math.max(0, Math.min(12, Number(state.level) || 0)) : 0
@@ -264,11 +256,12 @@ export default function YugiohCardPreview({
     fontSize: atkDefFontSize + 'px',
     lineHeight: Math.round(atkDefFontSize * 0.95) + 'px',
   }
+  const scaleFontSize = (value) => `${Number(value) > 0 ? Number(value) : 16}px`
   // Acabamento metalizado/holografico (foil)
   const holographic = state.holographic === true
   // Nome vira foil quando a carta e holografica e o nome nao esta coberto por
-  // uma folha propria (raridade/preset ouro/prata) nem num preset preto.
-  const holoName = holographic && !foilNameClass && !blackNamePreset
+  // um preset ouro/prata, um preset preto ou uma cor escolhida manualmente.
+  const holoName = holographic && !foilNameClass && !blackNamePreset && !state.nameColor
 
   return (
     <div
@@ -418,10 +411,10 @@ export default function YugiohCardPreview({
         {/* escalas do pendulo */}
         {L.isPendulum && (
           <>
-            <div className="ycm-scale" style={absStyle(L.scaleBlue, 21, { color: '#1a3a9c' })}>
+            <div className="ycm-scale" style={absStyle(L.scaleBlue, 21, { color: '#1a3a9c', fontSize: scaleFontSize(state.scaleBlueSize) })}>
               {state.scaleBlue}
             </div>
-            <div className="ycm-scale" style={absStyle(L.scaleRed, 21, { color: '#a8231f' })}>
+            <div className="ycm-scale" style={absStyle(L.scaleRed, 21, { color: '#a8231f', fontSize: scaleFontSize(state.scaleRedSize) })}>
               {state.scaleRed}
             </div>
           </>

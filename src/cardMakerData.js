@@ -24,6 +24,7 @@ export const frame = (path) =>
 export const CARD_TYPES = [
   { value: 'normal', label: 'Monstro Normal' },
   { value: 'effect', label: 'Monstro de Efeito' },
+  { value: 'pendulum', label: 'Monstro Pêndulo' },
   { value: 'ritual', label: 'Monstro Ritual' },
   { value: 'fusion', label: 'Fusão' },
   { value: 'synchro', label: 'Synchro' },
@@ -122,6 +123,7 @@ export const LINK_ARROWS = [
 export const TIPO_PADRAO = {
   normal: 'Dragon / Normal',
   effect: 'Dragon / Effect',
+  pendulum: 'Dragon / Pendulum',
   ritual: 'Dragon / Ritual',
   fusion: 'Dragon / Fusion',
   synchro: 'Dragon / Synchro',
@@ -188,7 +190,8 @@ export function computeLayout(state) {
   const isXyz = state.type === 'xyz'
   const isLink = state.type === 'link'
   const isDarkSynchro = state.type === 'dark-synchro'
-  const isPendulum = state.pendulum && !isTrapSpell && !isLink
+  const isPendulum =
+    (state.pendulum || state.type === 'pendulum') && !isTrapSpell && !isLink
   const showLevel = !isTrapSpell && !isLink
 
   return {
@@ -269,7 +272,7 @@ export const linkArrowFile = (key, on) => `other/link_${key}_${on ? 'on' : 'off'
 // dados antigos de rascunho) caem no fundo de "effect" em vez de gerar um 404
 // (backgrounds/undefined.png), que quebrava a exportacao PNG/PDF.
 export const backgroundFile = (type) =>
-  `backgrounds/${CARD_TYPES.some((t) => t.value === type) ? type : 'effect'}.png`
+  `backgrounds/${type && type !== 'pendulum' && CARD_TYPES.some((t) => t.value === type) ? type : 'effect'}.png`
 
 // Caminho do atributo (para magias/armadilhas usa spell/trap). Assim como o
 // fundo, valores desconhecidos caem em "dark" para nao gerar 404.
@@ -339,9 +342,12 @@ export function defaultCardState() {
     pendulumEffect: '',
     scaleBlue: 1,
     scaleRed: 1,
+    scaleBlueSize: 16,
+    scaleRedSize: 16,
     linkArrows: {},
     spellTrapIcon: '',
     rarity: 'common',
+    mdRarity: 'n',
     // Acabamento metalizado/holografico (foil) aplicado sobre a carta inteira.
     holographic: false,
     set: '',

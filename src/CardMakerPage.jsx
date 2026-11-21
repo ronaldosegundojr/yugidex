@@ -44,6 +44,25 @@ const DRAFT_TTL_MS = 30 * 24 * 60 * 60 * 1000 // 30 dias
 const DRAFT_WARN_MS = 48 * 60 * 60 * 1000 // aviso quando restam < 48h
 const DB_PER_PAGE = 40
 
+const clampRgbChannel = (value, fallback = 0) => {
+  const n = Number(value)
+  if (!Number.isFinite(n)) return fallback
+  return Math.max(0, Math.min(255, Math.round(n)))
+}
+
+const hexToRgb = (hex) => {
+  const match = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(hex || '').trim())
+  const raw = match ? match[1] : '000000'
+  const value = raw.length === 3 ? raw.split('').map((c) => c + c).join('') : raw
+  return [0, 2, 4].map((i) => parseInt(value.slice(i, i + 2), 16))
+}
+
+const rgbToHex = (channels) =>
+  '#' + channels.map((c) => clampRgbChannel(c).toString(16).padStart(2, '0')).join('')
+
+const isPendulumCardState = (s) =>
+  !SPELL_TRAP_TYPES.includes(s?.type) && s?.type !== 'link' && (!!s?.pendulum || s?.type === 'pendulum')
+
 // Pixel PNG transparente (1x1) usado como placeholder na exportacao: quando
 // alguma imagem da carta falha (arte remota removida, 404 de molde/atributo),
 // o html-to-image preenche com isto em vez de abortar o toPng inteiro.
@@ -109,7 +128,7 @@ const DECK_FILTER_CHIPS = [
   { value: 'synchro', label: 'Synchro', test: (s) => s.type === 'synchro' || s.type === 'dark-synchro' },
   { value: 'xyz', label: 'Xyz', test: (s) => s.type === 'xyz' },
   { value: 'link', label: 'Link', test: (s) => s.type === 'link' },
-  { value: 'pendulum', label: 'Pêndulo', test: (s) => !!s.pendulum },
+  { value: 'pendulum', label: 'Pêndulo', test: (s) => !!s.pendulum || s.type === 'pendulum' },
   { value: 'spell', label: 'Magias', test: (s) => s.type === 'spell' },
   { value: 'trap', label: 'Armadilhas', test: (s) => s.type === 'trap' },
   { value: 'token', label: 'Token', test: (s) => s.type === 'token' },
@@ -184,6 +203,7 @@ function customCardRarity(state, cards = []) {
     const db = cards.find((c) => String(c.id) === String(s.dbCardId))
     if (db?._rarity) return String(db._rarity).toLowerCase()
   }
+  if (s.mdRarity) return String(s.mdRarity).toLowerCase()
   const preset = s.nameColorPreset
   if (preset === 'super') return 'sr'
   if (preset === 'ultra' || preset === 'secret') return 'ur'
@@ -596,6 +616,7 @@ export default function CardMakerPage({ cards = [] }) {
 
   const isTrapSpell = SPELL_TRAP_TYPES.includes(state.type)
   const canPendulum = !isTrapSpell && state.type !== 'link'
+  const isPendulumCard = isPendulumCardState(state)
 
   const collOptions = useMemo(() => {
     if (!state.dbCardId) return []
@@ -988,23 +1009,39 @@ export default function CardMakerPage({ cards = [] }) {
     return ` — ${BAN_LABELS[status]} na banlist TCG (${max} ${max === 1 ? 'cópia' : 'cópias'} permitida${max === 1 ? '' : 's'})`
   }
 
-  // ---- Presets de raridade / cor do titulo ----
-  // Preset ativo: cor personalizada sempre que houver cor escolhida.
-  const activePreset = state.nameColor ? 'custom' : state.nameColorPreset || 'auto'
-  const applyRarityPreset = (r) => {
-    if (r.value === 'custom') {
-      update({
-        nameColorPreset: 'custom',
-        nameColor: state.nameColor || (isWhiteName(state) ? '#ffffff' : '#000000'),
-      })
-    } else {
-      update({
-        nameColorPreset: r.value,
-        rarity: r.foil || 'common',
-        nameColor: '',
-      })
-    }
+  // ---- Raridade / cor do titulo ----
+  const colorIsCustom = !!(state.nameColor || state.nameColorPreset === 'custom')
+  const nameColorValue = state.nameColor || (isWhiteName(state) ? '#ffffff' : '#000000')
+  const nameRgb = hexToRgb(nameColorValue)
+  const setNameRgbChannel = (index, value) => {
+    const next = nameRgb.map((channel, i) => (i === index ? clampRgbChannel(value, channel) : channel))
+    update({ nameColorPreset: 'custom', nameColor: rgbToHex(next) })
   }
+  const setNameColor = (hex) => update({ nameColorPreset: 'custom', nameColor: hex })
+  const resetNameColor = () => update({ nameColorPreset: 'auto', nameColor: '' })
+
+  const oldRarityPreset = {
+    super: 'sr',
+    ultra: 'ur',
+    secret: 'ur',
+    rare: 'r',
+    common: 'n',
+    normal: 'n',
+  }[state.nameColorPreset]
+  const activeMdRarity =
+    state.mdRarity ||
+    oldRarityPreset ||
+    (state.rarity === 'silver' ? 'sr' : state.rarity === 'gold' ? 'ur' : 'n')
+  const applyRarity = (r) => {
+    const patch = { mdRarity: r.key, rarity: r.foil || 'common' }
+    if (['super', 'ultra', 'secret'].includes(state.nameColorPreset)) patch.nameColorPreset = 'auto'
+    update(patch)
+  }
+  const applyCustomColorPreset = () =>
+    update({
+      nameColorPreset: 'custom',
+      nameColor: state.nameColor || (isWhiteName(state) ? '#ffffff' : '#000000'),
+    })
   const update = useCallback((patch) => {
     setState((s) => ({ ...s, ...patch }))
   }, [])
@@ -1013,6 +1050,7 @@ export default function CardMakerPage({ cards = [] }) {
     setState((s) => {
       const next = { ...s, type }
       if (!SPELL_TRAP_TYPES.includes(type) && type !== 'link') {
+        if (type === 'pendulum') next.pendulum = true
         if (!s.monsterType || Object.values(TIPO_PADRAO).includes(s.monsterType)) {
           next.monsterType = TIPO_PADRAO[type] || s.monsterType
         }
@@ -1417,7 +1455,11 @@ export default function CardMakerPage({ cards = [] }) {
       }
       if (s.atk !== undefined && s.atk !== '') details.push(`   ATK: ${s.atk}`)
       if (s.def !== undefined && s.def !== '') details.push(`   DEF: ${s.def}`)
-      if (s.pendulum) details.push(`   PÊNDULO: Escala Azul ${s.scaleBlue} / Escala Vermelha ${s.scaleRed}`)
+      if (isPendulumCardState(s)) {
+        details.push(`   PÊNDULO: Escala Azul ${s.scaleBlue} / Escala Vermelha ${s.scaleRed}`)
+        details.push(`   TAMANHO ESCALA AZUL: ${s.scaleBlueSize ?? 16}`)
+        details.push(`   TAMANHO ESCALA VERMELHA: ${s.scaleRedSize ?? 16}`)
+      }
       const indentMultiline = (value) => String(value).replace(/\r?\n/g, '\n   ')
       if (s.effect) details.push(`   EFEITO: ${indentMultiline(s.effect)}`)
       if (s.pendulumEffect) details.push(`   EFEITO DO PÊNDULO: ${indentMultiline(s.pendulumEffect)}`)
@@ -1585,6 +1627,8 @@ export default function CardMakerPage({ cards = [] }) {
     'ATK': 'atk',
     'DEF': 'def',
     'PÊNDULO': 'pendulum',
+    'TAMANHO ESCALA AZUL': 'scaleBlueSize',
+    'TAMANHO ESCALA VERMELHA': 'scaleRedSize',
     'EFEITO': 'effect',
     'EFEITO DO PÊNDULO': 'pendulumEffect',
     'COR DO TÍTULO': 'nameColor',
@@ -2124,7 +2168,7 @@ export default function CardMakerPage({ cards = [] }) {
               <span>Carta holográfica / metalizada (foil)</span>
             </label>
 
-            {canPendulum && (
+            {canPendulum && state.type !== 'pendulum' && (
               <label className="cm-check">
                 <input type="checkbox" checked={!!state.pendulum} onChange={(e) => update({ pendulum: e.target.checked })} />
                 <span>Monstro Pêndulo</span>
@@ -2158,44 +2202,56 @@ export default function CardMakerPage({ cards = [] }) {
                 <span className="md-rarity-label">Raridade</span>
               </div>
               <div className="md-rarity-buttons" role="group" aria-label="Raridade da carta">
-                {MASTER_DUEL_RARITIES.map((r) => {
-                  const isSelected =
-                    activePreset === r.value ||
-                    (r.value === 'normal' && (activePreset === 'common' || (activePreset === 'auto' && state.rarity !== 'gold' && state.rarity !== 'silver'))) ||
-                    (r.value === 'ultra' && activePreset === 'secret') ||
-                    (r.value === 'super' && activePreset === 'auto' && state.rarity === 'silver') ||
-                    (r.value === 'ultra' && activePreset === 'auto' && state.rarity === 'gold')
-
-                  return (
-                    <button
-                      key={r.value}
-                      type="button"
-                      className={`md-rarity-btn rarity-${r.key} ${isSelected ? 'active' : ''}`}
-                      onClick={() => applyRarityPreset(r)}
-                      title={r.foil ? `Raridade ${r.label} (folha ${r.foil === 'gold' ? 'dourada' : 'prateada'})` : `Raridade ${r.label}`}
-                    >
-                      <span className={`md-rarity-badge ${r.key}`}>{r.code}</span>
-                      <span className="md-rarity-btn-text">{r.label}</span>
-                    </button>
-                  )
-                })}
+                {MASTER_DUEL_RARITIES.map((r) => (
+                  <button
+                    key={r.value}
+                    type="button"
+                    className={`md-rarity-btn rarity-${r.key} ${activeMdRarity === r.key ? 'active' : ''}`}
+                    onClick={() => applyRarity(r)}
+                    title={`Raridade ${r.label}`}
+                  >
+                    <span className={`md-rarity-badge ${r.key}`}>{r.code}</span>
+                    <span className="md-rarity-btn-text">{r.label}</span>
+                  </button>
+                ))}
                 <button
                   type="button"
-                  className={`md-rarity-btn rarity-custom ${activePreset === 'custom' ? 'active' : ''}`}
-                  onClick={() => applyRarityPreset({ value: 'custom' })}
+                  className={`md-rarity-btn rarity-custom ${colorIsCustom ? 'active' : ''}`}
+                  onClick={applyCustomColorPreset}
                   title="Escolher uma cor personalizada para o título"
                 >
                   <span className="md-rarity-btn-text">Personalizada</span>
                 </button>
+              </div>
+            </div>
+
+            <div className="cm-field cm-name-color">
+              <span>Cor da fonte do nome (RGB)</span>
+              <div className="cm-rgb-row">
                 <input
                   type="color"
                   className="cm-color-input"
-                  value={state.nameColor || (isWhiteName(state) ? '#ffffff' : '#000000')}
-                  disabled={activePreset !== 'custom'}
-                  onChange={(e) => update({ nameColorPreset: 'custom', nameColor: e.target.value })}
+                  value={nameColorValue}
+                  onChange={(e) => setNameColor(e.target.value)}
                   title="Escolher cor personalizada do título"
                 />
+                <label className="cm-rgb-channel">
+                  <span title="Vermelho">R</span>
+                  <input type="number" min="0" max="255" step="1" value={nameRgb[0]} onChange={(e) => setNameRgbChannel(0, e.target.value)} />
+                </label>
+                <label className="cm-rgb-channel">
+                  <span title="Verde">G</span>
+                  <input type="number" min="0" max="255" step="1" value={nameRgb[1]} onChange={(e) => setNameRgbChannel(1, e.target.value)} />
+                </label>
+                <label className="cm-rgb-channel">
+                  <span title="Azul">B</span>
+                  <input type="number" min="0" max="255" step="1" value={nameRgb[2]} onChange={(e) => setNameRgbChannel(2, e.target.value)} />
+                </label>
+                <button type="button" className="cm-btn ghost small" onClick={resetNameColor} title="Voltar à cor automática">
+                  Auto
+                </button>
               </div>
+              <p className="cm-format-hint">Cor atual: {nameColorValue.toUpperCase()}</p>
             </div>
 
             {!isTrapSpell && (
@@ -2344,7 +2400,7 @@ export default function CardMakerPage({ cards = [] }) {
               />
             </label>
 
-            {canPendulum && state.pendulum && (
+            {isPendulumCard && (
               <label className="cm-field">
                 <span>Efeito Pêndulo</span>
                 <textarea rows={3} value={state.pendulumEffect} onChange={(e) => update({ pendulumEffect: e.target.value })} />
@@ -2415,17 +2471,45 @@ export default function CardMakerPage({ cards = [] }) {
                 </div>
               )}
 
-              {canPendulum && state.pendulum && (
-                <div className="cm-row">
-                  <label className="cm-field">
-                    <span>Escala Azul</span>
-                    <input type="text" maxLength={3002} value={state.scaleBlue} onChange={(e) => update({ scaleBlue: e.target.value })} />
-                  </label>
-                  <label className="cm-field">
-                    <span>Escala Vermelha</span>
-                    <input type="text" maxLength={3002} value={state.scaleRed} onChange={(e) => update({ scaleRed: e.target.value })} />
-                  </label>
-                </div>
+              {isPendulumCard && (
+                <>
+                  <div className="cm-row">
+                    <label className="cm-field">
+                      <span>Escala Azul</span>
+                      <input type="text" maxLength={3002} value={state.scaleBlue} onChange={(e) => update({ scaleBlue: e.target.value })} />
+                    </label>
+                    <label className="cm-field">
+                      <span>Escala Vermelha</span>
+                      <input type="text" maxLength={3002} value={state.scaleRed} onChange={(e) => update({ scaleRed: e.target.value })} />
+                    </label>
+                  </div>
+                  <div className="cm-row">
+                    <label className="cm-field">
+                      <span>Tamanho da fonte da Escala Azul (px)</span>
+                      <input
+                        type="number"
+                        min="8"
+                        max="80"
+                        step="1"
+                        list="cm-size-presets"
+                        value={state.scaleBlueSize ?? 16}
+                        onChange={(e) => update({ scaleBlueSize: clampSize(e.target.value, 8, 80, 16) })}
+                      />
+                    </label>
+                    <label className="cm-field">
+                      <span>Tamanho da fonte da Escala Vermelha (px)</span>
+                      <input
+                        type="number"
+                        min="8"
+                        max="80"
+                        step="1"
+                        list="cm-size-presets"
+                        value={state.scaleRedSize ?? 16}
+                        onChange={(e) => update({ scaleRedSize: clampSize(e.target.value, 8, 80, 16) })}
+                      />
+                    </label>
+                  </div>
+                </>
               )}
             </fieldset>
           )}

@@ -324,6 +324,30 @@
   opacity: 0.45;
   cursor: not-allowed;
 }
+.cm-name-color {
+  background: rgba(4, 12, 22, 0.45);
+  padding: 0.65rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid rgba(229, 191, 53, 0.18);
+  margin-bottom: 0.4rem;
+}
+.cm-rgb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+.cm-rgb-channel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 0 0 62px;
+}
+.cm-rgb-channel > span {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
 
 /* ---- Aviso de expiracao do rascunho ---- */
 .cm-draft-badge {
