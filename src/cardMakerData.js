@@ -376,6 +376,10 @@ export function defaultCardState() {
     effectOffsetY: 0,
     pendulumEffectOffsetX: 0,
     pendulumEffectOffsetY: 0,
+    scaleBlueOffsetX: 0,
+    scaleBlueOffsetY: 0,
+    scaleRedOffsetX: 0,
+    scaleRedOffsetY: 0,
     // ---- Formatacao do texto do efeito ----
     // autoFit = true reduz a fonte automaticamente para caber na caixa.
     // Cartas vindas do banco usam false (mantem o tamanho padrao do /criar-card).

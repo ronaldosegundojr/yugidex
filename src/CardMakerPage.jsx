@@ -1197,6 +1197,10 @@ export default function CardMakerPage({ cards = [] }) {
     'effectOffsetY',
     'pendulumEffectOffsetX',
     'pendulumEffectOffsetY',
+    'scaleBlueOffsetX',
+    'scaleBlueOffsetY',
+    'scaleRedOffsetX',
+    'scaleRedOffsetY',
   ].some((key) => Number(state[key]))
 
   const resetTextPositions = () =>
@@ -1207,6 +1211,10 @@ export default function CardMakerPage({ cards = [] }) {
       effectOffsetY: 0,
       pendulumEffectOffsetX: 0,
       pendulumEffectOffsetY: 0,
+      scaleBlueOffsetX: 0,
+      scaleBlueOffsetY: 0,
+      scaleRedOffsetX: 0,
+      scaleRedOffsetY: 0,
     })
 
   const clampSize = (v, min, max, def) => {
@@ -2076,7 +2084,7 @@ export default function CardMakerPage({ cards = [] }) {
             />
           </div>
           <p className="cm-preview-hint">
-            Arraste o tipo/raça ou o texto de efeito na carta para reposicionar.
+            Arraste o tipo/raça, o texto de efeito ou as escalas do pêndulo na carta para reposicionar.
           </p>
           <div className="cm-preview-actions">
             <button type="button" className="cm-btn primary" onClick={handleDownload} disabled={busy}>

@@ -191,9 +191,9 @@ export default function YugiohCardPreview({
     setDraggingText('')
   }
 
-  // Arraste do tipo/efeito: os eventos usam a escala do preview para converter
-  // pixels da tela em pixels do canvas logico da carta. O texto fica limitado
-  // dentro da carta para nao sair do molde.
+  // Arraste de textos (tipo/efeito/escalas): os eventos usam a escala do
+  // preview para converter pixels da tela em pixels do canvas logico da carta.
+  // O texto fica limitado dentro da carta para nao sair do molde.
   const textDragHandlers = (key, baseBox) => {
     if (!editablePositions || !onPositionChange) return undefined
     return {
@@ -249,6 +249,8 @@ export default function YugiohCardPreview({
   const pendulumEffectBox = L.isPendulum
     ? offsetBox(L.effectPendulum, 'pendulumEffect')
     : L.effectPendulum
+  const scaleBlueBox = offsetBox(L.scaleBlue, 'scaleBlue')
+  const scaleRedBox = offsetBox(L.scaleRed, 'scaleRed')
   // Tamanho configuravel dos numeros/rotulos de ATK e DEF.
   const atkDefFontSize =
     Number(state.atkDefSize) > 0 ? Number(state.atkDefSize) : 36
@@ -411,10 +413,30 @@ export default function YugiohCardPreview({
         {/* escalas do pendulo */}
         {L.isPendulum && (
           <>
-            <div className="ycm-scale" style={absStyle(L.scaleBlue, 21, { color: '#1a3a9c', fontSize: scaleFontSize(state.scaleBlueSize) })}>
+            <div
+              className={`ycm-scale ${dragClass('scaleBlue')}`}
+              style={{
+                ...absStyle(scaleBlueBox, 21, {
+                  color: '#1a3a9c',
+                  fontSize: scaleFontSize(state.scaleBlueSize),
+                }),
+                ...textDragStyle('scaleBlue'),
+              }}
+              {...textDragHandlers('scaleBlue', L.scaleBlue)}
+            >
               {state.scaleBlue}
             </div>
-            <div className="ycm-scale" style={absStyle(L.scaleRed, 21, { color: '#a8231f', fontSize: scaleFontSize(state.scaleRedSize) })}>
+            <div
+              className={`ycm-scale ${dragClass('scaleRed')}`}
+              style={{
+                ...absStyle(scaleRedBox, 21, {
+                  color: '#a8231f',
+                  fontSize: scaleFontSize(state.scaleRedSize),
+                }),
+                ...textDragStyle('scaleRed'),
+              }}
+              {...textDragHandlers('scaleRed', L.scaleRed)}
+            >
               {state.scaleRed}
             </div>
           </>
