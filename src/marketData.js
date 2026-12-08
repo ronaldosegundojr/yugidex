@@ -53,10 +53,18 @@ export async function fetchMarketInfo(passcode) {
   const cached = cache[passcode]
   if (cached && Date.now() - cached.fetchedAt < CACHE_TTL_MS) return cached
 
-  const res = await fetch(`${API_URL}?id=${encodeURIComponent(passcode)}&misc=yes`)
-  if (!res.ok) throw new Error(`YGOPRODeck respondeu ${res.status}`)
-  const data = await res.json()
-  const card = data?.data?.[0]
+  let card
+  try {
+    const res = await fetch(`${API_URL}?id=${encodeURIComponent(passcode)}&misc=yes`)
+    if (!res.ok) throw new Error(`YGOPRODeck respondeu ${res.status}`)
+    const data = await res.json()
+    card = data?.data?.[0]
+  } catch (err) {
+    // Sem internet (ex.: APK offline): usa o preco antigo do cache, se houver.
+    if (cached) return { ...cached, stale: true }
+    const offline = typeof navigator !== 'undefined' && navigator.onLine === false
+    throw Object.assign(err instanceof Error ? err : new Error(String(err)), { offline })
+  }
   if (!card) throw new Error('Carta nao encontrada no YGOPRODeck')
 
   const info = parseCard(card)

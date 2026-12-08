@@ -993,7 +993,7 @@ export default function BattlePage({ cards = [] }) {
   return (
     <div className="battle-selection">
       <div className="battle-selection-title">
-        ⚔️ Irá calcular pontos de vida para 1 ou 2 jogadores?
+        ⚔️ Quantos jogadores vão duelar?
       </div>
       <div className="battle-selection-options">
         <button className="battle-select-btn" onClick={() => setMode('1')}>

@@ -30,7 +30,7 @@ async function translateText(text, from = 'en', to = 'pt') {
 }
 
 async function main() {
-  const cards = JSON.parse(fs.readFileSync('./public/json/cards.json', 'utf8'));
+  const cards = JSON.parse(fs.readFileSync('./data/cards.json', 'utf8'));
   
   // Get all PT cards from API to build a set of existing IDs
   console.log('Fetching PT cards from YGOPRODeck API...');
@@ -93,7 +93,7 @@ async function main() {
 
   console.log(`\nTranslated ${translated} cards`);
   console.log('Writing updated cards.json...');
-  fs.writeFileSync('./public/json/cards.json', JSON.stringify(cards, null, 2));
+  fs.writeFileSync('./data/cards.json', JSON.stringify(cards, null, 2));
   console.log('Done!');
 }
 

@@ -30,7 +30,7 @@ async function main() {
   }
 
   // Load local cards
-  const localCards = JSON.parse(fs.readFileSync('./public/json/cards.json', 'utf8'));
+  const localCards = JSON.parse(fs.readFileSync('./data/cards.json', 'utf8'));
   console.log(`Loaded ${localCards.length} local cards`);
 
   let updated = 0;
@@ -73,7 +73,7 @@ async function main() {
 
   // Write updated JSON
   console.log('Writing updated cards.json...');
-  fs.writeFileSync('./public/json/cards.json', JSON.stringify(localCards, null, 2));
+  fs.writeFileSync('./data/cards.json', JSON.stringify(localCards, null, 2));
   console.log('Done!');
 }
 

@@ -1,0 +1,133 @@
+name: Android APK
+
+# Gera o APK do Yugidex (Capacitor) a cada push na main, em tags v* e sob
+# demanda (aba Actions > Android APK > Run workflow).
+# - Com os secrets de assinatura configurados: APK "release" assinado, que
+#   atualiza por cima da versao anterior sem perder decks salvos.
+# - Sem os secrets: APK "debug" (instala normalmente, mas cada build usa uma
+#   chave diferente e o Android pede para desinstalar antes de atualizar).
+# Em tags v* (ex.: v1.1.0) o APK tambem e publicado em uma GitHub Release.
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Dependencias
+        run: npm ci
+
+      - name: Build web (gera cards-lite.json e arquivos do OCR)
+        run: npm run build
+
+      - name: Projeto Android (Capacitor)
+        run: |
+          if [ ! -d android ]; then npx cap add android; fi
+          npx --yes @capacitor/assets@4 generate --android \
+            --iconBackgroundColor '#0b0d17' --iconBackgroundColorDark '#0b0d17' \
+            --splashBackgroundColor '#0b0d17' --splashBackgroundColorDark '#0b0d17'
+          npx cap sync android
+
+      - name: Versao do app
+        id: version
+        run: |
+          VERSION_NAME=$(node -p "require('./package.json').version")
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then VERSION_NAME="${GITHUB_REF_NAME#v}"; fi
+          VERSION_CODE=$((GITHUB_RUN_NUMBER + 100))
+          sed -i -E "s/versionCode [0-9]+/versionCode ${VERSION_CODE}/; s/versionName \"[^\"]*\"/versionName \"${VERSION_NAME}\"/" android/app/build.gradle
+          echo "name=${VERSION_NAME}" >> "$GITHUB_OUTPUT"
+          echo "code=${VERSION_CODE}" >> "$GITHUB_OUTPUT"
+          echo "Versao ${VERSION_NAME} (${VERSION_CODE})"
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: gradle-${{ runner.os }}-
+
+      - name: Compilar APK release (assinado)
+        if: env.HAS_KEYSTORE == 'true'
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleRelease
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          UNSIGNED=$(ls app/build/outputs/apk/release/*.apk | head -1)
+          "$BUILD_TOOLS/zipalign" -f -p 4 "$UNSIGNED" "$RUNNER_TEMP/aligned.apk"
+          mkdir -p ../out
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks "$RUNNER_TEMP/release.jks" \
+            --ks-pass env:KEYSTORE_PASSWORD \
+            --ks-key-alias "$KEY_ALIAS" \
+            --key-pass env:KEY_PASSWORD \
+            --out "../out/Yugidex-${{ steps.version.outputs.name }}.apk" \
+            "$RUNNER_TEMP/aligned.apk"
+          "$BUILD_TOOLS/apksigner" verify "../out/Yugidex-${{ steps.version.outputs.name }}.apk"
+          rm -f "$RUNNER_TEMP/release.jks"
+
+      - name: Compilar APK debug (sem chave configurada)
+        if: env.HAS_KEYSTORE != 'true'
+        run: |
+          echo "::warning::Secrets de assinatura nao configurados: gerando APK debug."
+          cd android
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug
+          mkdir -p ../out
+          cp app/build/outputs/apk/debug/app-debug.apk "../out/Yugidex-${{ steps.version.outputs.name }}-debug.apk"
+
+      - name: Enviar APK (artefato)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Yugidex-${{ steps.version.outputs.name }}-${{ steps.version.outputs.code }}
+          path: out/*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publicar na Release (tags v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/*.apk
+          generate_release_notes: true

@@ -27,3 +27,16 @@ dist-ssr
 
 # Scratch / temporary analysis files
 scripts/_tmp*
+
+# Gerados no build (npm run prepare-data)
+public/json/cards-lite.json
+public/tesseract/
+
+# Android (Capacitor) - gerado no CI / localmente com `npx cap add android`
+android/
+*.jks
+*.keystore
+keystore-secrets.txt
+
+# Musicas que o app nao usa (guardadas so localmente)
+extras/

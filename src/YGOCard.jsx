@@ -83,7 +83,7 @@ export const YGOCard = memo(({ card, onClick, size = 'normal', draggable = false
   
   const sizeClass = size === 'large' ? 'ygo-card-modal-large' : ''
 
-  const handleClick = (e) => {
+  const handleClick = () => {
     if (!isDragging && onClick) {
       onClick(card)
     }

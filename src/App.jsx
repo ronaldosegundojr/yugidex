@@ -1,18 +1,30 @@
-import { useState, useEffect, useMemo, useRef, useCallback } from 'react'
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
+import { useState, useEffect, useMemo, useRef, useCallback, useDeferredValue, memo, lazy, Suspense } from 'react'
+import { BrowserRouter, Routes, Route, NavLink } from 'react-router-dom'
 import { DndContext, DragOverlay, useSensor, useSensors, PointerSensor, useDraggable, useDroppable } from '@dnd-kit/core'
 import { YGOCard, YGOCardMini } from './YGOCard'
-import CardScanner from './CardScanner'
-import BattlePage from './BattlePage'
-import NoiteDaRapaziada from './NoiteDaRapaziada'
-import CardMakerPage from './CardMakerPage'
+import { translateMonsterRace, translateMonsterType } from './cardMakerData'
+import { isNativeApp, PUBLIC_SITE_URL } from './platform'
 import { buildSearchBlob, searchTerms, cardSearchScore, sortBySearchScore } from './cardUtils'
-import { BAN_LABELS, BAN_MAX_COPIES, BAN_SHORT_LABELS, BANLIST_EFFECTIVE, banStatusFor } from './banlistData'
-import { cardPasscode, fetchMarketInfo, formatUsd, formatEur } from './marketData'
+import { BAN_LABELS, BAN_MAX_COPIES, BAN_SHORT_LABELS, BANLIST_EFFECTIVE, BANLIST_PREVIOUS_EFFECTIVE, banStatusFor, banChangeFor } from './banlistData'
+import { cardPasscode, fetchMarketInfo } from './marketData'
 import { downloadFile } from './downloadFile'
-import { probAtLeastOne, drawHand, drawIndividualHand, formatPercent } from './handOdds'
+import { probAtLeastOne, drawIndividualHand, formatPercent } from './handOdds'
 import { encodeDeckCode, decodeDeckCode } from './deckShare'
 import './YGOCard.css'
+
+// Paginas pesadas (OCR, PDF, sons, fotos) carregam sob demanda: o app abre
+// mais rapido e so baixa o codigo de cada tela quando ela e usada.
+const CardScanner = lazy(() => import('./CardScanner'))
+const BattlePage = lazy(() => import('./BattlePage'))
+const NoiteDaRapaziada = lazy(() => import('./NoiteDaRapaziada'))
+const CardMakerPage = lazy(() => import('./CardMakerPage'))
+
+const PageFallback = () => (
+  <div className="page-fallback" role="status">
+    <span className="page-fallback-spinner" aria-hidden="true" />
+    Carregando...
+  </div>
+)
 
 const ITEMS_PER_PAGE = 60
 
@@ -25,150 +37,117 @@ function useDebounce(value, delay) {
   return debounced
 }
 
-const REPLACEMENTS = {
-  'dragao': 'dragao', 'dragão': 'dragao', 'dragon': 'dragao',
-  'branco': 'branco', 'white': 'branco',
-  'olhos': 'olhos', 'eyes': 'olhos',
-  'azuis': 'azuis', 'blue': 'azuis', 'azul': 'azuis',
-  'negro': 'negro', 'black': 'negro',
-  'mago': 'mago', 'magician': 'mago', 'wizard': 'mago',
-  'fogo': 'fogo', 'fire': 'fogo',
-  'agua': 'agua', 'water': 'agua', 'água': 'agua',
-  'terra': 'terra', 'earth': 'terra',
-  'vento': 'vento', 'wind': 'vento',
-  'luz': 'luz', 'light': 'luz',
-  'trevas': 'trevas', 'dark': 'trevas', 'darkness': 'trevas',
-  'cavaleiro': 'cavaleiro', 'knight': 'cavaleiro',
-  'feiticeiro': 'feiticeiro', 'sorcerer': 'feiticeiro',
-  'demônio': 'demonio', 'demon': 'demonio', 'fiend': 'demonio',
-  'zumbi': 'zumbi', 'zombie': 'zumbi', 'undead': 'zumbi',
-  'mec': 'mec', 'machine': 'mec', 'mech': 'mec',
-  'dinossauro': 'dinossauro', 'dinosaur': 'dinossauro',
-  'peixe': 'peixe', 'fish': 'peixe',
-  'fada': 'fada', 'fairy': 'fada', 'faerie': 'fada',
-  'reptil': 'reptil', 'reptile': 'reptil',
-  'besta': 'besta', 'beast': 'besta',
-  'guerreiro': 'guerreiro', 'warrior': 'guerreiro',
-  'anao': 'anao', 'dwarf': 'anao',
-  'thunder': 'thunder', 'trovão': 'thunder',
-  'cripta': 'cripta', 'crypt': 'cripta',
-  'morte': 'morte', 'death': 'morte',
-  'imperador': 'imperador', 'emperor': 'imperador',
-  'rei': 'rei', 'king': 'rei',
-  'rainha': 'rainha', 'queen': 'rainha',
-  'princesa': 'princesa', 'princess': 'princesa',
-  'bebe': 'bebe', 'baby': 'bebe', 'infant': 'bebe',
-  'anel': 'anel', 'ring': 'anel',
-  'espada': 'espada', 'sword': 'espada',
-  'escudo': 'escudo', 'shield': 'escudo',
-  'armadilha': 'armadilha', 'trap': 'armadilha',
-  'magia': 'magia', 'spell': 'magia',
-  'ritual': 'ritual',
-  'arma': 'arma', 'weapon': 'arma',
-  'elmo': 'elmo', 'helm': 'elmo', 'helmet': 'elmo',
-  'dracon': 'dracon', 'draco': 'dracon',
-  'serpente': 'serpente', 'snake': 'serpente', 'serpent': 'serpente',
-  'cobra': 'cobra', 'asp': 'cobra',
-  'lagarto': 'lagarto', 'lizard': 'lagarto',
-  'aranha': 'aranha', 'spider': 'aranha', 'arachnid': 'aranha',
-  'inseto': 'inseto', 'insect': 'inseto',
-  'planta': 'planta', 'plant': 'planta',
-  'cogumelo': 'cogumelo', 'mushroom': 'cogumelo',
-  'gem': 'gem', 'gema': 'gem', 'jewel': 'gem',
-  'anjo': 'anjo', 'angel': 'anjo',
-  'arquine': 'arquine', 'archer': 'arquine',
-  'morcego': 'morcego', 'bat': 'morcego',
-  'vampiro': 'vampiro', 'vampire': 'vampiro',
-  'lobisomem': 'lobisomem', 'werewolf': 'lobisomem',
-  'fantasma': 'fantasma', 'ghost': 'fantasma', 'specter': 'fantasma',
-  'esqueleto': 'esqueleto', 'skeleton': 'esqueleto',
-  'gargula': 'gargula', 'gargoyle': 'gargula',
-  'golem': 'golem',
-  'espírito': 'espirito', 'spirit': 'espirito',
-  'duende': 'duende', 'goblin': 'duende', 'elf': 'duende',
-  'fênix': 'fenix', 'phoenix': 'fenix',
-  'grifo': 'grifo', 'griffin': 'grifo',
-  'hidra': 'hidra', 'hydra': 'hidra',
-  'quimera': 'quimera', 'chimera': 'quimera',
-  'basilisco': 'basilisco', 'basilisk': 'basilisco',
-  'sereia': 'sereia', 'mermaid': 'sereia',
-  'nikko': 'nikko', 'ninja': 'nikko',
-  'samurai': 'samurai',
-  'cave': 'cave', 'caverna': 'cave',
-  'wing': 'wing', 'asa': 'wing',
-  'tail': 'tail', 'cauda': 'tail',
-  'claw': 'claw', 'garra': 'claw',
-  'horn': 'horn', 'chifre': 'horn',
-  'olho': 'olho', 'eye': 'olho',
-  'scale': 'scale', 'escama': 'scale',
-  'feather': 'feather', 'pena': 'feather',
-  'storm': 'storm', 'tempestade': 'storm',
-  'ice': 'ice', 'gelo': 'ice', 'gelado': 'ice',
-  'flame': 'flame', 'chama': 'flame',
-  'cyber': 'cyber', 'ciber': 'cyber',
-  'neo': 'neo', 'novo': 'neo', 'new': 'neo',
-  'ancient': 'ancient', 'antigo': 'ancient', 'arcaico': 'ancient',
-  'ultimate': 'ultimate', 'ultimato': 'ultimate',
-  'super': 'super',
-  'mega': 'mega',
-  'giga': 'giga',
-  'impervious': 'impervious', 'imune': 'impervious', 'immune': 'impervious',
-  'cherub': 'cherub', 'querubim': 'cherub',
-}
-
-const normalizeText = (text) => {
-  if (!text) return ''
-  let normalized = text.toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^\w\s]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-  
-  const words = normalized.split(' ')
-  const mapped = words.map(word => REPLACEMENTS[word] || word)
-  
-  return mapped.join(' ')
-}
-
 const ATTRIBUTE_PT = {
   light: 'Luz', dark: 'Trevas', water: 'Água', fire: 'Fogo',
   earth: 'Terra', wind: 'Vento', divine: 'Divino'
 }
 
-const RACE_PT = {
-  warrior: 'Guerreiro', spellcaster: 'Mago', fairy: 'Fada', fiend: 'Demônio',
-  zombie: 'Zumbi', machine: 'Mecanóide', aqua: 'Aquático', pyro: 'Piro',
-  rock: 'Rocha', 'winged beast': 'Besta Alada', plant: 'Planta', insect: 'Inseto',
-  thunder: 'Trovão', reptile: 'Réptil', dinosaur: 'Dinossauro', fish: 'Peixe',
-  beast: 'Besta', 'beast-warrior': 'Besta-Guerreiro', cyberse: 'Ciberso',
-  dragon: 'Dragão', normal: 'Normal', effect: 'Efeito', 'sea serpent': 'Serpente Marinha',
-  'creator god': 'Deus Criador', wyrm: 'Wyrm', psychic: 'Psíquico',
-  'toon': 'Toon', 'spirit': 'Espírito', 'union': 'União', 'gemini': 'Gêmeos',
-  'tuner': 'Regulador', 'pendulum': 'Pêndulo'
-}
-
+// Racas vem do banco sem espaco/hifen ("wingedbeast", "beastwarrior"); a
+// traducao oficial fica em cardMakerData (mesma usada no criador de cards).
 const translateAttribute = (attr) => ATTRIBUTE_PT[attr?.toLowerCase()] || attr
 
-const translateRacePT = (race) => {
-  if (!race) return race
-  return RACE_PT[race.toLowerCase()] || race
-}
+const translateRacePT = (race) => (race ? translateMonsterRace(race) : race)
 
 const getTypeLabelPT = (type) => {
   const labels = {
     monster: 'Monstro', spell: 'Magia', trap: 'Armadilha',
-    fusion: 'Fusão', synchro: 'Synchro', xyz: 'XYZ',
-    link: 'Link', ritual: 'Ritual'
+    fusion: 'Fusão', synchro: 'Synchro', xyz: 'Xyz',
+    link: 'Link', ritual: 'Ritual', token: 'Ficha (Token)', skill: 'Habilidade'
   }
   return labels[type] || type
 }
 
-const EXTRA_DECK_TYPES = ['fusion', 'synchro', 'xyz', 'link', 'pendulum']
+// Pendulo NAO e Extra Deck na montagem: so Fusao/Synchro/Xyz/Link (inclusive
+// os que tambem sao Pendulo).
+const SUBCATEGORY_PT = {
+  normal: 'Normal', continuous: 'Contínua', quickplay: 'Rápida', equip: 'Equipamento',
+  field: 'de Campo', ritual: 'Ritual', counter: 'Resposta',
+}
+
+const EXTRA_DECK_TYPES = ['fusion', 'synchro', 'xyz', 'link']
 
 const isExtraDeckCard = (card) => {
   const mct = card?.monsterCardTypes
   return Array.isArray(mct) && mct.some(t => EXTRA_DECK_TYPES.includes(t))
+}
+
+const DECK_LIMITS = { main: 60, extra: 15, side: 15 }
+const DECK_SECTION_LABELS = { main: 'Main Deck', extra: 'Extra Deck', side: 'Side Deck' }
+const MAX_COPIES = 3
+const ZONE_TO_TYPE = { 'main-deck-zone': 'main', 'extra-deck-zone': 'extra', 'side-deck-zone': 'side' }
+const sectionOf = (entry) => entry.deckType || 'main'
+const copiesInDeck = (deck, cardId) => deck.reduce((sum, c) => (c.id === cardId ? sum + c.qty : sum), 0)
+
+// Funcoes puras de deck: devolvem o novo deck ou { error } com o motivo.
+// O limite de 3 copias vale para o deck inteiro (main + extra + side).
+function tryAddToDeck(deck, card, deckType) {
+  const target = deckType || (isExtraDeckCard(card) ? 'extra' : 'main')
+  if (target === 'extra' && !isExtraDeckCard(card)) {
+    return { error: 'Apenas monstros Fusão, Synchro, Xyz ou Link podem ficar no Extra Deck.' }
+  }
+  if (target === 'main' && isExtraDeckCard(card)) {
+    return { error: 'Monstros Fusão, Synchro, Xyz e Link vão no Extra Deck (ou no Side Deck).' }
+  }
+  if (copiesInDeck(deck, card.id) >= MAX_COPIES) {
+    return { error: `Máximo de ${MAX_COPIES} cópias da mesma carta no deck.` }
+  }
+  const sectionTotal = deck.reduce((sum, c) => (sectionOf(c) === target ? sum + c.qty : sum), 0)
+  if (sectionTotal >= DECK_LIMITS[target]) {
+    return { error: `${DECK_SECTION_LABELS[target]} cheio (máx ${DECK_LIMITS[target]} cartas).` }
+  }
+  const idx = deck.findIndex(c => c.id === card.id && sectionOf(c) === target)
+  if (idx >= 0) return { deck: deck.map((c, i) => (i === idx ? { ...c, qty: c.qty + 1 } : c)) }
+  return { deck: [...deck, { ...card, qty: 1, deckType: target }] }
+}
+
+// Remove 1 copia; sem deckType, tira da ultima secao onde a carta aparece.
+function removeOneFromDeck(deck, cardId, deckType) {
+  let idx = -1
+  for (let i = deck.length - 1; i >= 0; i--) {
+    if (deck[i].id === cardId && (!deckType || sectionOf(deck[i]) === deckType)) { idx = i; break }
+  }
+  if (idx < 0) return deck
+  const entry = deck[idx]
+  return entry.qty <= 1
+    ? deck.filter((_, i) => i !== idx)
+    : deck.map((c, i) => (i === idx ? { ...c, qty: c.qty - 1 } : c))
+}
+
+const cardNameKey = (card) => (card?._ptName || card?.text?.en?.name || card?.id || '').toLowerCase()
+
+// Paginacao com janela ao redor da pagina atual (antes so mostrava 1..10).
+function Pagination({ currentPage, totalPages, setCurrentPage, scrollTop = true, compact = false }) {
+  if (totalPages <= 1) return null
+  if (compact) {
+    return (
+      <nav className="pagination" aria-label="Paginação">
+        <button className="page-btn" disabled={currentPage === 1} onClick={() => setCurrentPage(currentPage - 1)} aria-label="Página anterior">&laquo;</button>
+        <span className="page-info">{currentPage} / {totalPages}</span>
+        <button className="page-btn" disabled={currentPage === totalPages} onClick={() => setCurrentPage(currentPage + 1)} aria-label="Próxima página">&raquo;</button>
+      </nav>
+    )
+  }
+  const pages = []
+  const start = Math.max(1, Math.min(currentPage - 2, totalPages - 4))
+  const end = Math.min(totalPages, start + 4)
+  for (let p = start; p <= end; p++) pages.push(p)
+  const go = (p) => {
+    setCurrentPage(p)
+    if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+  return (
+    <nav className="pagination" aria-label="Paginação">
+      <button className="page-btn" disabled={currentPage === 1} onClick={() => go(currentPage - 1)} aria-label="Página anterior">&laquo;</button>
+      {start > 1 && <button className="page-btn" onClick={() => go(1)}>1</button>}
+      {start > 2 && <span className="page-ellipsis">…</span>}
+      {pages.map(p => (
+        <button key={p} className={`page-btn ${currentPage === p ? 'active' : ''}`} onClick={() => go(p)}>{p}</button>
+      ))}
+      {end < totalPages - 1 && <span className="page-ellipsis">…</span>}
+      {end < totalPages && <button className="page-btn" onClick={() => go(totalPages)}>{totalPages}</button>}
+      <button className="page-btn" disabled={currentPage === totalPages} onClick={() => go(currentPage + 1)} aria-label="Próxima página">&raquo;</button>
+    </nav>
+  )
 }
 
 const DEFAULT_EXPORT_OPTIONS = {
@@ -427,7 +406,7 @@ function HandSimulatorModal({ open, deckArray, onClose, lang = 'pt' }) {
                   {/* Linha da imagem e atributos rápidos */}
                   <div className="md-insp-preview-row">
                     <div className="md-insp-img-box">
-                      <img src={selectedCard._image} alt={cardName} />
+                      <CardImage card={selectedCard} alt={cardName} />
                       {selectedCard._rarity && (
                         <span className={`deck-card-rarity rarity-${selectedCard._rarity}`}>
                           {selectedCard._rarity.toUpperCase()}
@@ -552,7 +531,7 @@ function HandSimulatorModal({ open, deckArray, onClose, lang = 'pt' }) {
                         onClick={() => setSelectedCard(card)}
                       >
                         <div className="md-sim-card-slot">
-                          <img src={card._image} alt={card._ptName} loading="lazy" />
+                          <CardImage card={card} />
                           {card._rarity && (
                             <span className={`deck-card-rarity rarity-${card._rarity}`}>
                               {card._rarity.toUpperCase()}
@@ -601,6 +580,29 @@ function HandSimulatorModal({ open, deckArray, onClose, lang = 'pt' }) {
   )
 }
 
+// Imagem da carta com fallback: sem internet (APK offline) as imagens do
+// YGOPRODeck nao carregam, entao mostramos o nome em um "verso" estilizado.
+function CardImage({ card, alt, className = '' }) {
+  const [failed, setFailed] = useState(false)
+  if (!card?._image || failed) {
+    return (
+      <div className={`card-img-fallback ${className}`} title={alt || card?._ptName}>
+        <span>{alt || card?._ptName}</span>
+      </div>
+    )
+  }
+  return (
+    <img
+      className={className}
+      src={card._image}
+      alt={alt || card._ptName}
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed(true)}
+    />
+  )
+}
+
 const SimpleCard = ({ card, onClick }) => (
   <div className="simple-card" onClick={() => onClick(card)}>
     <div className="deck-card-badges">
@@ -610,11 +612,11 @@ const SimpleCard = ({ card, onClick }) => (
         </span>
       )}
     </div>
-    <img src={card._image} alt={card._ptName} loading="lazy" />
+    <CardImage card={card} />
   </div>
 )
 
-const MemoSimpleCard = SimpleCard
+const MemoSimpleCard = memo(SimpleCard)
 
 // ---- Filtros em dropdown (Raridade / Banlist / Opcoes) para a biblioteca ----
 const RARITY_OPTS = [
@@ -785,16 +787,22 @@ function CardsView({ cards, filteredCards, filteredByType, currentPage, setCurre
     { key: 'monster', label: 'Monstros', type: 'monster' },
     { key: 'spell', label: 'Magias', type: 'spell' },
     { key: 'trap', label: 'Armadilhas', type: 'trap' },
-    { key: 'xyz', label: 'XYZ', type: 'xyz' },
+    { key: 'xyz', label: 'Xyz', type: 'xyz' },
     { key: 'synchro', label: 'Synchro', type: 'synchro' },
-    { key: 'fusion', label: 'Fusion', type: 'fusion' },
+    { key: 'fusion', label: 'Fusão', type: 'fusion' },
     { key: 'ritual', label: 'Ritual', type: 'ritual' },
     { key: 'link', label: 'Link', type: 'link' }
   ]
 
-  const toggleType = (type) => {
-    setExpandedTypes(prev => ({ ...prev, [type]: !prev[type] }))
-  }
+  // Mostra 20 por grupo e cresce aos poucos (antes "ver todas" renderizava
+  // milhares de cartas de uma vez e travava o celular).
+  const showMore = (type) => setExpandedTypes(prev => ({ ...prev, [type]: (prev[type] || 20) + 120 }))
+  const showLess = (type) => setExpandedTypes(prev => ({ ...prev, [type]: 20 }))
+
+  const raceOptions = useMemo(
+    () => Array.from(races).map(race => ({ race, label: translateRacePT(race) })).sort((a, b) => a.label.localeCompare(b.label, 'pt-BR')),
+    [races]
+  )
 
   const hasFilter = searchTerm || typeFilter || raceFilter || attrFilter || banFilter
 
@@ -825,17 +833,17 @@ function CardsView({ cards, filteredCards, filteredByType, currentPage, setCurre
             <option value="monster">Monstro</option>
             <option value="spell">Magia</option>
             <option value="trap">Armadilha</option>
-            <option value="xyz">XYZ</option>
+            <option value="xyz">Xyz</option>
             <option value="synchro">Synchro</option>
-            <option value="fusion">Fusion</option>
+            <option value="fusion">Fusão</option>
             <option value="ritual">Ritual</option>
             <option value="link">Link</option>
-            <option value="token">Token</option>
+            <option value="token">Ficha (Token)</option>
           </select>
           <select className="filter-select" value={raceFilter} onChange={(e) => setRaceFilter(e.target.value)}>
             <option value="">Todas as Raças</option>
-            {Array.from(races).sort().map(race => (
-              <option key={race} value={race}>{race}</option>
+            {raceOptions.map(({ race, label }) => (
+              <option key={race} value={race}>{label}</option>
             ))}
           </select>
           <select className="filter-select" value={attrFilter} onChange={(e) => setAttrFilter(e.target.value)}>
@@ -886,37 +894,31 @@ function CardsView({ cards, filteredCards, filteredByType, currentPage, setCurre
                 )
               })}
             </div>
-            {totalPages > 1 && (
-              <div className="pagination">
-                <button className="page-btn" disabled={currentPage === 1} onClick={() => setCurrentPage(p => p - 1)}>&laquo;</button>
-                {Array.from({ length: Math.min(totalPages, 10) }, (_, i) => {
-                  const page = i + 1
-                  return (
-                    <button key={page} className={`page-btn ${currentPage === page ? 'active' : ''}`} onClick={() => setCurrentPage(page)}>{page}</button>
-                  )
-                })}
-                <button className="page-btn" disabled={currentPage === totalPages} onClick={() => setCurrentPage(p => p + 1)}>&raquo;</button>
-              </div>
-            )}
+            <Pagination currentPage={currentPage} totalPages={totalPages} setCurrentPage={setCurrentPage} />
           </>
         )
       ) : (
         <div className="cards-section">
           {allCardTypes.map(({ key, label, type }) => {
             const typeCards = cards._byType?.[type] || []
-            const isExpanded = expandedTypes[key]
-            const displayCards = isExpanded ? typeCards : typeCards.slice(0, 20)
+            const shown = expandedTypes[key] || 20
+            const displayCards = typeCards.slice(0, shown)
             if (typeCards.length === 0) return null
             
             return (
               <div key={key} className="cards-group">
                 <div className="group-header">
                   <h3 className="group-title">{label} ({typeCards.length})</h3>
-                  {typeCards.length > 20 && (
-                    <button className="view-all-btn" onClick={() => toggleType(key)}>
-                      {isExpanded ? 'Ver menos' : 'Ver todas as cartas'}
-                    </button>
-                  )}
+                  <div className="group-header-actions">
+                    {shown > 20 && (
+                      <button className="view-all-btn ghost" onClick={() => showLess(key)}>Ver menos</button>
+                    )}
+                    {typeCards.length > shown && (
+                      <button className="view-all-btn" onClick={() => showMore(key)}>
+                        Ver mais ({typeCards.length - shown} restantes)
+                      </button>
+                    )}
+                  </div>
                 </div>
                 <div className="simple-card-grid">
                   {displayCards.map(card => (
@@ -932,7 +934,221 @@ function CardsView({ cards, filteredCards, filteredByType, currentPage, setCurre
   )
 }
 
-function DeckPage({ cards, deck, setDeck, deckSearchTerm, setDeckSearchTerm, deckTypeFilter, setDeckTypeFilter, deckLevelFilter, setDeckLevelFilter, deckRarityFilter, setDeckRarityFilter, deckBanFilter, setDeckBanFilter, setModalCard, savedDecks, setSavedDecks, lang, setLang, isMobile, deckIdSet, onOpenScanner, sharedDeckName = '' }) {
+// Fora do DeckPage (antes era recriado a cada render, remontando todas as
+// cartas da biblioteca e recarregando as imagens).
+const DeckLibraryCard = memo(function DeckLibraryCard({ card, onAdd, onIncrement, onDecrement, isInDeck, qty, onClick }) {
+  const { attributes, listeners, setNodeRef, transform } = useDraggable({ id: card.id })
+  const banStatus = banStatusFor(card)
+  const banOver = banStatus !== 'unlimited' && qty > BAN_MAX_COPIES[banStatus]
+  
+  const style = transform ? { transform: `translate3d(${transform.x}px, ${transform.y}px, 0)` } : undefined
+  
+  return (
+    <div 
+      ref={setNodeRef} 
+      className="deck-library-card"
+      style={style}
+      {...listeners}
+      {...attributes}
+      onClick={() => onClick(card)}
+    >
+      <div className="deck-card-thumb">
+        <div className="deck-card-badges">
+          {card._rarity && (
+            <span className={`deck-card-rarity rarity-${card._rarity}`} title={`Raridade Master Duel: ${card._rarity.toUpperCase()}`}>
+              {card._rarity.toUpperCase()}
+            </span>
+          )}
+          {banStatus !== 'unlimited' && (
+            <span
+              className={`deck-card-ban ${banStatus}${banOver ? ' over' : ''}`}
+              title={`${BAN_LABELS[banStatus]} — banlist TCG ${BANLIST_EFFECTIVE} (máx ${BAN_MAX_COPIES[banStatus]} cópia(s))`}
+            >
+              {BAN_SHORT_LABELS[banStatus]}
+            </span>
+          )}
+        </div>
+        <CardImage card={card} />
+      </div>
+      <div className="deck-library-card-name">{card._ptName}</div>
+      <div className="deck-library-controls">
+        {isInDeck ? (
+          <>
+            <button 
+              className="deck-library-btn decrement" 
+              onClick={(e) => { e.stopPropagation(); onDecrement(card.id) }}
+            >
+              -1
+            </button>
+            <span className="deck-library-qty">{qty}/{MAX_COPIES}</span>
+            <button 
+              className={`deck-library-btn increment ${qty >= MAX_COPIES ? 'disabled' : ''}`}
+              disabled={qty >= MAX_COPIES}
+              onClick={(e) => { e.stopPropagation(); onIncrement(card) }}
+            >
+              +1
+            </button>
+          </>
+        ) : (
+          <button className="deck-library-btn add" onClick={(e) => { e.stopPropagation(); onAdd(card) }}>
+            + Adicionar
+          </button>
+        )}
+      </div>
+    </div>
+  )
+})
+
+const DeckCard = memo(function DeckCard({ card, qty, onClick, onRemove, dragId }) {
+  const { attributes, listeners, setNodeRef, transform } = useDraggable({ id: dragId })
+  const banStatus = banStatusFor(card)
+  const banOver = banStatus !== 'unlimited' && qty > BAN_MAX_COPIES[banStatus]
+  const style = transform ? { transform: `translate3d(${transform.x}px, ${transform.y}px, 0)` } : undefined
+  return (
+    <div
+      className="deck-card-item"
+      ref={setNodeRef}
+      style={style}
+      {...listeners}
+      {...attributes}
+    >
+      <div className="deck-card-badges">
+        {card._rarity && (
+          <span className={`deck-card-rarity rarity-${card._rarity}`} title={`Raridade Master Duel: ${card._rarity.toUpperCase()}`}>
+            {card._rarity.toUpperCase()}
+          </span>
+        )}
+        {banStatus !== 'unlimited' && (
+          <span
+            className={`deck-card-ban ${banStatus}${banOver ? ' over' : ''}`}
+            title={`${BAN_LABELS[banStatus]} — banlist TCG ${BANLIST_EFFECTIVE} (máx ${BAN_MAX_COPIES[banStatus]} cópia(s))`}
+          >
+            {BAN_SHORT_LABELS[banStatus]}
+          </span>
+        )}
+      </div>
+      <div className="deck-card-image-wrapper" onClick={(e) => { e.stopPropagation(); onClick(card) }}>
+        <CardImage card={card} />
+        {qty > 1 && <span className="deck-card-qty">{qty}</span>}
+        <div className="deck-card-tooltip">
+          <div className="tooltip-name">{card._ptName}</div>
+          <div className="tooltip-type">{getTypeLabelPT(card._cardType)}</div>
+          {card.atk !== undefined && <div className="tooltip-stat">ATK: {card.atk}</div>}
+          {card.def !== undefined && <div className="tooltip-stat">DEF: {card.def}</div>}
+          {banStatus !== 'unlimited' && (
+            <div className="tooltip-stat ban">
+              {BAN_LABELS[banStatus]} (máx {BAN_MAX_COPIES[banStatus]})
+            </div>
+          )}
+        </div>
+      </div>
+      <button className="deck-card-remove" onClick={(e) => { e.stopPropagation(); onRemove(card.id) }}>×</button>
+    </div>
+  )
+})
+
+function DeckZone({ title, deckArray, zoneId, stats, onEmptyClick, isMobile, showDetailed = false, groupDuplicates = true, onCardClick, onRemoveGrouped, onDecrement }) {
+  const zoneType = ZONE_TO_TYPE[zoneId]
+  const { setNodeRef, isOver } = useDroppable({ id: zoneId })
+  const maxCards = DECK_LIMITS[zoneType]
+  const isMain = zoneType === 'main'
+
+  const groupedCards = useMemo(() => {
+    const map = new Map()
+    for (const card of deckArray) {
+      const key = cardNameKey(card)
+      if (map.has(key)) {
+        const g = map.get(key)
+        g.qty += card.qty
+        g.entries.push(card)
+      } else {
+        map.set(key, { key, card, qty: card.qty, entries: [card] })
+      }
+    }
+    return [...map.values()]
+  }, [deckArray])
+
+  const zoneCards = groupDuplicates
+    ? groupedCards.map(g => (
+      <DeckCard
+        key={g.entries.map(e => e.id).join('-')}
+        card={g.card}
+        qty={g.qty}
+        dragId={`deck:${g.card.id}:${zoneType}`}
+        onClick={onCardClick}
+        onRemove={() => onRemoveGrouped(deckArray, g.key, zoneType)}
+      />
+    ))
+    : deckArray.flatMap(card => Array.from({ length: card.qty }, (_, i) => (
+      <DeckCard
+        key={`${card.id}-${i}`}
+        card={card}
+        qty={1}
+        dragId={`deck:${card.id}:${zoneType}:${i}`}
+        onClick={onCardClick}
+        onRemove={id => onDecrement(id, zoneType)}
+      />
+    )))
+
+  return (
+    <div 
+      className={`deck-zone ${isOver ? 'drag-over' : ''} ${deckArray.length === 0 ? 'empty' : ''} ${isMobile ? 'tap-to-add' : ''}`}
+      ref={setNodeRef}
+      onClick={isMobile ? onEmptyClick : undefined}
+      role={isMobile ? 'button' : undefined}
+      title={isMobile ? 'Toque para abrir a biblioteca de cartas' : undefined}
+    >
+      <div className="deck-zone-header">
+        <h4>{title}</h4>
+        <div className="deck-zone-header-right">
+          {isMobile && (
+            <button
+              type="button"
+              className="deck-zone-add"
+              onClick={(e) => { e.stopPropagation(); onEmptyClick?.() }}
+              title="Adicionar cartas a este deck"
+            >
+              + Adicionar
+            </button>
+          )}
+          <span className={`deck-count ${stats.total > maxCards ? 'error' : isMain && stats.total >= 40 ? 'warning' : isMain && stats.total < 40 ? 'warning' : 'ok'}`}>
+            {stats.total}/{maxCards}
+          </span>
+        </div>
+      </div>
+      <div className="deck-cards-container">
+        {deckArray.length === 0 ? (
+          <p className="empty-msg">
+            {isMobile ? 'Arraste cartas aqui ou toque para abrir a biblioteca' : 'Arraste cartas aqui'}
+          </p>
+        ) : (
+          zoneCards
+        )}
+      </div>
+      {deckArray.length > 0 && (
+        <div className="deck-zone-stats">
+          {showDetailed && !isMain ? (
+            <>
+              <span>F: {stats.fusion}</span>
+              <span>S: {stats.synchro}</span>
+              <span>X: {stats.xyz}</span>
+              <span>L: {stats.link}</span>
+              <span>R: {stats.ritual}</span>
+            </>
+          ) : (
+            <>
+              <span>M: {stats.monsters}</span>
+              <span>S: {stats.spells}</span>
+              <span>T: {stats.traps}</span>
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function DeckPage({ cards, deck, setDeck, deckSearchTerm, setDeckSearchTerm, deckTypeFilter, setDeckTypeFilter, deckLevelFilter, setDeckLevelFilter, deckRarityFilter, setDeckRarityFilter, deckBanFilter, setDeckBanFilter, setModalCard, savedDecks, setSavedDecks, lang, setLang, isMobile, deckIdSet, sharedDeckName = '' }) {
   const [activeId, setActiveId] = useState(null)
   const [deckNameOverride, setDeckName] = useState('')
   // Nome vindo de um link compartilhado (prop) quando o usuario ainda nao
@@ -945,6 +1161,14 @@ function DeckPage({ cards, deck, setDeck, deckSearchTerm, setDeckSearchTerm, dec
   const [libraryOptions, setLibraryOptions] = useState({ groupDuplicates: true, hideInDeck: false, compactGrid: false, hideForbidden: false })
   const [mobileLibraryOpen, setMobileLibraryOpen] = useState(false)
   const fileInputRef = useRef(null)
+  // Busca da biblioteca sem travar a digitacao (14 mil cartas).
+  const deferredDeckSearch = useDeferredValue(deckSearchTerm)
+  const cardsById = useMemo(() => new Map(cards.map(c => [c.id, c])), [cards])
+  const deckQtyById = useMemo(() => {
+    const map = new Map()
+    for (const d of deck) map.set(d.id, (map.get(d.id) || 0) + d.qty)
+    return map
+  }, [deck])
 
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 8 } })
@@ -957,11 +1181,9 @@ function DeckPage({ cards, deck, setDeck, deckSearchTerm, setDeckSearchTerm, dec
   // Checagem da banlist TCG: cartas restritas e violacoes de limite de copias
   // (o limite vale para o deck inteiro, somando main/extra/side).
   const deckBanInfo = useMemo(() => {
-    const cardById = new Map()
-    for (const c of cards) cardById.set(c.id, c)
     const totals = new Map()
     for (const entry of deck) {
-      const info = totals.get(entry.id) || { card: cardById.get(entry.id), copies: 0, status: 'unlimited' }
+      const info = totals.get(entry.id) || { card: cardsById.get(entry.id) || entry, copies: 0, status: 'unlimited' }
       info.copies += entry.qty
       info.status = banStatusFor(info.card)
       totals.set(entry.id, info)
@@ -977,74 +1199,11 @@ function DeckPage({ cards, deck, setDeck, deckSearchTerm, setDeckSearchTerm, dec
       }
     }
     return { restricted, issues }
-  }, [deck, cards])
-
-  const DeckLibraryCard = ({ card, onAdd, onIncrement, onDecrement, isInDeck, qty, onClick }) => {
-    const { attributes, listeners, setNodeRef, transform } = useDraggable({ id: card.id })
-    const banStatus = banStatusFor(card)
-    const banOver = banStatus !== 'unlimited' && qty > BAN_MAX_COPIES[banStatus]
-    
-    const style = transform ? { transform: `translate3d(${transform.x}px, ${transform.y}px, 0)` } : undefined
-    
-    return (
-      <div 
-        ref={setNodeRef} 
-        className="deck-library-card"
-        style={style}
-        {...listeners}
-        {...attributes}
-        onClick={() => onClick(card)}
-      >
-        <div className="deck-card-thumb">
-          <div className="deck-card-badges">
-            {card._rarity && (
-              <span className={`deck-card-rarity rarity-${card._rarity}`} title={`Raridade Master Duel: ${card._rarity.toUpperCase()}`}>
-                {card._rarity.toUpperCase()}
-              </span>
-            )}
-            {banStatus !== 'unlimited' && (
-              <span
-                className={`deck-card-ban ${banStatus}${banOver ? ' over' : ''}`}
-                title={`${BAN_LABELS[banStatus]} — banlist TCG ${BANLIST_EFFECTIVE} (máx ${BAN_MAX_COPIES[banStatus]} cópia(s))`}
-              >
-                {BAN_SHORT_LABELS[banStatus]}
-              </span>
-            )}
-          </div>
-          <img src={card._image} alt={card._ptName} loading="lazy" />
-        </div>
-        <div className="deck-library-card-name">{card._ptName}</div>
-        <div className="deck-library-controls">
-          {isInDeck ? (
-            <>
-              <button 
-                className="deck-library-btn decrement" 
-                onClick={(e) => { e.stopPropagation(); onDecrement(card.id) }}
-              >
-                -1
-              </button>
-              <span className="deck-library-qty">{qty}/3</span>
-              <button 
-                className={`deck-library-btn increment ${qty >= 3 ? 'disabled' : ''}`}
-                disabled={qty >= 3}
-                onClick={(e) => { e.stopPropagation(); onIncrement(card) }}
-              >
-                +1
-              </button>
-            </>
-          ) : (
-            <button className="deck-library-btn add" onClick={(e) => { e.stopPropagation(); onAdd(card) }}>
-              + Adicionar
-            </button>
-          )}
-        </div>
-      </div>
-    )
-  }
+  }, [deck, cardsById])
 
   const filteredCards = useMemo(() => {
     if (!cards.length) return []
-    const terms = searchTerms(deckSearchTerm)
+    const terms = searchTerms(deferredDeckSearch)
     const hasSearch = terms.length > 0
     const hasType = !!deckTypeFilter
     const hasLevel = !!deckLevelFilter
@@ -1057,11 +1216,12 @@ function DeckPage({ cards, deck, setDeck, deckSearchTerm, setDeckSearchTerm, dec
       if (libraryOptions.hideForbidden && banStatusFor(card) === 'forbidden') return false
       if (hasBan && !deckBanFilter.includes(banStatusFor(card))) return false
       if (hasType) {
-        const type = card._cardType
+        // "Monstro" inclui os do Extra Deck (Fusão, Xyz...), que tem _cardType proprio.
+        const type = deckTypeFilter === 'monster' ? card.cardType : card._cardType
         if (deckTypeFilter !== type) return false
       }
       if (hasLevel) {
-        const level = card.level || 0
+        const level = card.level || card.rank || 0
         const type = card._cardType
         if (deckLevelFilter === '1-3' && (level < 1 || level > 3)) return false
         if (deckLevelFilter === '4-6' && (level < 4 || level > 6)) return false
@@ -1074,126 +1234,68 @@ function DeckPage({ cards, deck, setDeck, deckSearchTerm, setDeckSearchTerm, dec
     })
     if (hasSearch) sortBySearchScore(list)
     return list
-  }, [cards, deckSearchTerm, deckTypeFilter, deckLevelFilter, deckRarityFilter, deckBanFilter, libraryOptions.hideInDeck, libraryOptions.hideForbidden, deckIdSet])
+  }, [cards, deferredDeckSearch, deckTypeFilter, deckLevelFilter, deckRarityFilter, deckBanFilter, libraryOptions.hideInDeck, libraryOptions.hideForbidden, deckIdSet])
 
   const totalPages = Math.ceil(filteredCards.length / ITEMS_PER_PAGE)
   const paginatedCards = filteredCards.slice((currentPage - 1) * ITEMS_PER_PAGE, currentPage * ITEMS_PER_PAGE)
 
   const handleDragStart = (event) => setActiveId(event.active.id)
   
+  const addToDeck = (card, deckType) => {
+    const result = tryAddToDeck(deck, card, deckType)
+    if (result.error) { alert(result.error); return }
+    setDeck(result.deck)
+  }
+
   const handleDragEnd = (event) => {
     const { active, over } = event
     setActiveId(null)
     if (!over) return
 
+    // ids: "<cardId>" (biblioteca), "deck:<cardId>:<secao>" (grupo) ou
+    // "deck:<cardId>:<secao>:<n>" (copia avulsa).
     const dragId = String(active.id)
     const fromDeck = dragId.startsWith('deck:')
     const parts = dragId.split(':')
     const baseCardId = fromDeck ? parts[1] : dragId
-    const isSingleCopy = fromDeck && parts.length > 2
+    const fromType = fromDeck ? parts[2] : null
+    const isSingleCopy = fromDeck && parts.length > 3
 
-    const card = cards.find(c => c.id === baseCardId)
-    if (!card) return
-
-    let targetType = null
-    if (over.id === 'main-deck-zone') targetType = 'main'
-    else if (over.id === 'extra-deck-zone') targetType = 'extra'
-    else if (over.id === 'side-deck-zone') targetType = 'side'
-    if (!targetType) return
-
-    if (targetType === 'extra' && !isExtraDeckCard(card)) {
-      alert('Apenas cartas Fusão, Synchro, XYZ, Link ou Pêndulo podem ficar no Extra Deck.')
-      return
-    }
+    const card = cardsById.get(baseCardId)
+    const targetType = ZONE_TO_TYPE[over.id]
+    if (!card || !targetType) return
 
     if (!fromDeck) {
       addToDeck(card, targetType)
       return
     }
+    if (fromType === targetType) return
 
-    const entry = deck.find(d => d.id === baseCardId)
-    if (!entry || entry.deckType === targetType) return
-
-    if (isSingleCopy) {
-      setDeck(prev => {
-        let sourceIdx = -1
-        for (let i = prev.length - 1; i >= 0; i--) {
-          if (prev[i].id === baseCardId && prev[i].qty > 0 && prev[i].deckType !== targetType) {
-            sourceIdx = i
-            break
-          }
-        }
-        if (sourceIdx === -1) return prev
-        const next = [...prev]
-        const source = next[sourceIdx]
-        next[sourceIdx] = { ...source, qty: source.qty - 1 }
-        const cleaned = next.filter(d => d.qty > 0)
-        const targetEntry = cleaned.find(d => d.id === baseCardId && d.deckType === targetType)
-        if (targetEntry) {
-          return cleaned.map(d => (d.id === targetEntry.id && d.deckType === targetType) ? { ...d, qty: d.qty + 1 } : d)
-        }
-        return [...cleaned, { ...source, qty: 1, deckType: targetType }]
-      })
-    } else {
-      setDeck(prev => prev.map(d => d.id === baseCardId ? { ...d, deckType: targetType } : d))
+    const entry = deck.find(d => d.id === baseCardId && sectionOf(d) === fromType)
+    if (!entry) return
+    const count = isSingleCopy ? 1 : entry.qty
+    let next = deck
+    for (let n = 0; n < count; n++) {
+      next = removeOneFromDeck(next, baseCardId, fromType)
+      const result = tryAddToDeck(next, card, targetType)
+      if (result.error) { alert(result.error); return }
+      next = result.deck
     }
-  }
-
-  const addToDeck = (card, deckTypeOverride) => {
-    let deckType = deckTypeOverride
-    if (!deckType) {
-      deckType = isExtraDeckCard(card) ? 'extra' : 'main'
-    }
-    if (deckType === 'extra' && !isExtraDeckCard(card)) {
-      alert('Apenas cartas Fusão, Synchro, XYZ, Link ou Pêndulo podem ficar no Extra Deck.')
-      return
-    }
-    const existing = deck.find(c => c.id === card.id)
-    if (existing) {
-      if (existing.qty < 3) setDeck(prev => prev.map(c => c.id === card.id ? { ...c, qty: c.qty + 1 } : c))
-      return
-    }
-    const totalCards = deck.reduce((sum, c) => sum + c.qty, 0)
-    if (totalCards >= 60) alert('Deck cheio! (máx 60)')
-    setDeck(prev => [...prev, { ...card, qty: 1, deckType }])
+    setDeck(next)
   }
 
   const incrementInDeck = (card) => {
-    setDeck(prev => {
-      const existing = prev.find(c => c.id === card.id)
-      if (existing && existing.qty < 3) {
-        return prev.map(c => c.id === card.id ? { ...c, qty: c.qty + 1 } : c)
-      }
-      return prev
-    })
+    const entry = deck.find(c => c.id === card.id)
+    addToDeck(card, entry ? sectionOf(entry) : undefined)
   }
 
-  const decrementInDeck = (cardId) => {
-    setDeck(prev => {
-      const existing = prev.find(c => c.id === cardId)
-      if (existing) {
-        if (existing.qty <= 1) {
-          return prev.filter(c => c.id !== cardId)
-        }
-        return prev.map(c => c.id === cardId ? { ...c, qty: c.qty - 1 } : c)
-      }
-      return prev
-    })
-  }
+  const decrementInDeck = (cardId, deckType) => setDeck(prev => removeOneFromDeck(prev, cardId, deckType))
 
-  const removeFromDeck = (cardId) => setDeck(prev => prev.filter(c => c.id !== cardId))
-
-  const cardNameKey = (card) => (card?._ptName || card?.text?.en?.name || card?.id || '').toLowerCase()
-
-  const removeGroupedCopy = (zoneEntries, nameKey) => {
+  const removeGroupedCopy = (zoneEntries, nameKey, zoneType) => {
     const matches = zoneEntries.filter(c => cardNameKey(c) === nameKey)
     const target = [...matches].reverse().find(c => c.qty > 0)
     if (!target) return
-    if (target.qty > 1) {
-      setDeck(prev => prev.map(c => c.id === target.id ? { ...c, qty: c.qty - 1 } : c))
-    } else {
-      setDeck(prev => prev.filter(c => c.id !== target.id))
-    }
+    setDeck(prev => removeOneFromDeck(prev, target.id, zoneType))
   }
 
   const saveDeck = () => {
@@ -1219,17 +1321,25 @@ function DeckPage({ cards, deck, setDeck, deckSearchTerm, setDeckSearchTerm, dec
       side: sideDeck.map(c => ({ id: c.id, qty: c.qty })),
       date: new Date().toISOString()
     }
-    const newSavedDecks = [...savedDecks, deckData]
+    const sameName = savedDecks.find(d => d.name.trim().toLowerCase() === name.toLowerCase())
+    if (sameName && !confirm(`Já existe um deck chamado "${name}". Substituir?`)) return
+    const newSavedDecks = sameName
+      ? savedDecks.map(d => (d.id === sameName.id ? { ...deckData, id: sameName.id } : d))
+      : [...savedDecks, deckData]
     setSavedDecks(newSavedDecks)
-    localStorage.setItem('ygoSavedDecks', JSON.stringify(newSavedDecks))
-    alert('Deck salvo com sucesso!')
+    try {
+      localStorage.setItem('ygoSavedDecks', JSON.stringify(newSavedDecks))
+      alert('Deck salvo com sucesso!')
+    } catch {
+      alert('Não foi possível salvar: armazenamento do navegador cheio.')
+    }
   }
 
   const loadDeck = (deckId) => {
     const deckData = savedDecks.find(d => d.id === deckId)
     if (!deckData) return
     const buildDeckArray = (arr) => arr.map(c => {
-      const card = cards.find(card => card.id === c.id)
+      const card = cardsById.get(c.id)
       return card ? { ...card, qty: c.qty } : null
     }).filter(Boolean)
     const newDeck = [
@@ -1325,7 +1435,7 @@ function DeckPage({ cards, deck, setDeck, deckSearchTerm, setDeckSearchTerm, dec
       extra: collect(extraDeck),
       side: collect(sideDeck),
     })
-    const url = `${window.location.origin}/deck#deck=${code}`
+    const url = `${PUBLIC_SITE_URL}/deck#deck=${code}`
     const note = skipped > 0 ? `\n\n(${skipped} carta(s) sem código oficial ficaram de fora do link.)` : ''
     try {
       await navigator.clipboard.writeText(url)
@@ -1711,11 +1821,6 @@ function DeckPage({ cards, deck, setDeck, deckSearchTerm, setDeckSearchTerm, dec
     event.target.value = ''
   }
 
-  const getCardDeckType = (cardId) => {
-    const card = deck.find(c => c.id === cardId)
-    return card?.deckType || null
-  }
-
   const stats = getDetailedDeckStats(mainDeck)
   const extraStats = getDetailedDeckStats(extraDeck)
   const sideStats = getDetailedDeckStats(sideDeck)
@@ -1723,156 +1828,8 @@ function DeckPage({ cards, deck, setDeck, deckSearchTerm, setDeckSearchTerm, dec
     if (activeId == null) return null
     const s = String(activeId)
     const id = s.startsWith('deck:') ? s.split(':')[1] : s
-    return cards.find(c => c.id === id) || null
-  }, [activeId, cards])
-
-  const DeckCard = ({ card, qty, onClick, onRemove, dragId }) => {
-    const { attributes, listeners, setNodeRef, transform } = useDraggable({ id: dragId })
-    const banStatus = banStatusFor(card)
-    const banOver = banStatus !== 'unlimited' && qty > BAN_MAX_COPIES[banStatus]
-    const style = transform ? { transform: `translate3d(${transform.x}px, ${transform.y}px, 0)` } : undefined
-    return (
-      <div
-        className="deck-card-item"
-        ref={setNodeRef}
-        style={style}
-        {...listeners}
-        {...attributes}
-      >
-        <div className="deck-card-badges">
-          {card._rarity && (
-            <span className={`deck-card-rarity rarity-${card._rarity}`} title={`Raridade Master Duel: ${card._rarity.toUpperCase()}`}>
-              {card._rarity.toUpperCase()}
-            </span>
-          )}
-          {banStatus !== 'unlimited' && (
-            <span
-              className={`deck-card-ban ${banStatus}${banOver ? ' over' : ''}`}
-              title={`${BAN_LABELS[banStatus]} — banlist TCG ${BANLIST_EFFECTIVE} (máx ${BAN_MAX_COPIES[banStatus]} cópia(s))`}
-            >
-              {BAN_SHORT_LABELS[banStatus]}
-            </span>
-          )}
-        </div>
-        <div className="deck-card-image-wrapper" onClick={(e) => { e.stopPropagation(); onClick(card) }}>
-          <img src={card._image} alt={card._ptName} loading="lazy" />
-          {qty > 1 && <span className="deck-card-qty">{qty}</span>}
-          <div className="deck-card-tooltip">
-            <div className="tooltip-name">{card._ptName}</div>
-            <div className="tooltip-type">{card.cardType}</div>
-            {card.atk !== undefined && <div className="tooltip-stat">ATK: {card.atk}</div>}
-            {card.def !== undefined && <div className="tooltip-stat">DEF: {card.def}</div>}
-            {banStatus !== 'unlimited' && (
-              <div className="tooltip-stat ban">
-                {BAN_LABELS[banStatus]} (máx {BAN_MAX_COPIES[banStatus]})
-              </div>
-            )}
-          </div>
-        </div>
-        <button className="deck-card-remove" onClick={(e) => { e.stopPropagation(); onRemove(card.id) }}>×</button>
-      </div>
-    )
-  }
-
-  const DeckZone = ({ title, deckArray, zoneId, stats, onEmptyClick, isMobile, showDetailed = false, groupDuplicates = true }) => {
-    const { setNodeRef, isOver } = useDroppable({ id: zoneId })
-    const maxCards = title.includes('Main') ? 60 : 15
-    const isMain = title.includes('Main')
-
-    const groupedCards = useMemo(() => {
-      const map = new Map()
-      for (const card of deckArray) {
-        const key = cardNameKey(card)
-        if (map.has(key)) {
-          const g = map.get(key)
-          g.qty += card.qty
-          g.entries.push(card)
-        } else {
-          map.set(key, { key, card, qty: card.qty, entries: [card] })
-        }
-      }
-      return [...map.values()]
-    }, [deckArray])
-
-    const zoneCards = groupDuplicates
-      ? groupedCards.map(g => (
-        <DeckCard
-          key={g.entries.map(e => e.id).join('-')}
-          card={g.card}
-          qty={g.qty}
-          dragId={`deck:${g.card.id}`}
-          onClick={setModalCard}
-          onRemove={() => removeGroupedCopy(deckArray, g.key)}
-        />
-      ))
-      : deckArray.flatMap(card => Array.from({ length: card.qty }, (_, i) => (
-        <DeckCard
-          key={`${card.id}-${i}`}
-          card={card}
-          qty={1}
-          dragId={`deck:${card.id}:${i}`}
-          onClick={setModalCard}
-          onRemove={id => decrementInDeck(id)}
-        />
-      )))
-
-    return (
-      <div 
-        className={`deck-zone ${isOver ? 'drag-over' : ''} ${deckArray.length === 0 ? 'empty' : ''} ${isMobile ? 'tap-to-add' : ''}`}
-        ref={setNodeRef}
-        onClick={isMobile ? onEmptyClick : undefined}
-        role={isMobile ? 'button' : undefined}
-        title={isMobile ? 'Toque para abrir a biblioteca de cartas' : undefined}
-      >
-        <div className="deck-zone-header">
-          <h4>{title}</h4>
-          <div className="deck-zone-header-right">
-            {isMobile && (
-              <button
-                type="button"
-                className="deck-zone-add"
-                onClick={(e) => { e.stopPropagation(); onEmptyClick?.() }}
-                title="Adicionar cartas a este deck"
-              >
-                + Adicionar
-              </button>
-            )}
-            <span className={`deck-count ${stats.total > maxCards ? 'error' : isMain && stats.total >= 40 ? 'warning' : isMain && stats.total < 40 ? 'warning' : 'ok'}`}>
-              {stats.total}/{maxCards}
-            </span>
-          </div>
-        </div>
-        <div className="deck-cards-container">
-          {deckArray.length === 0 ? (
-            <p className="empty-msg">
-              {isMobile ? 'Arraste cartas aqui ou toque para abrir a biblioteca' : 'Arraste cartas aqui'}
-            </p>
-          ) : (
-            zoneCards
-          )}
-        </div>
-        {deckArray.length > 0 && (
-          <div className="deck-zone-stats">
-            {showDetailed && !isMain ? (
-              <>
-                <span>F: {stats.fusion}</span>
-                <span>S: {stats.synchro}</span>
-                <span>X: {stats.xyz}</span>
-                <span>L: {stats.link}</span>
-                <span>R: {stats.ritual}</span>
-              </>
-            ) : (
-              <>
-                <span>M: {stats.monsters}</span>
-                <span>S: {stats.spells}</span>
-                <span>T: {stats.traps}</span>
-              </>
-            )}
-          </div>
-        )}
-      </div>
-    )
-  }
+    return cardsById.get(id) || null
+  }, [activeId, cardsById])
 
   return (
     <DndContext sensors={sensors} onDragStart={handleDragStart} onDragEnd={handleDragEnd}>
@@ -1883,9 +1840,9 @@ function DeckPage({ cards, deck, setDeck, deckSearchTerm, setDeckSearchTerm, dec
               <input type="text" className="deck-name-input" placeholder="Nome do Deck" value={deckName} onChange={(e) => setDeckName(e.target.value)} />
             </div>
             
-            <DeckZone title="Main Deck (40-60)" deckArray={mainDeck} zoneId="main-deck-zone" stats={stats} onEmptyClick={() => setMobileLibraryOpen(true)} isMobile={isMobile} showDetailed={false} groupDuplicates={libraryOptions.groupDuplicates} />
-            <DeckZone title="Extra Deck (0-15)" deckArray={extraDeck} zoneId="extra-deck-zone" stats={extraStats} onEmptyClick={() => setMobileLibraryOpen(true)} isMobile={isMobile} showDetailed={true} groupDuplicates={libraryOptions.groupDuplicates} />
-            <DeckZone title="Side Deck (0-15)" deckArray={sideDeck} zoneId="side-deck-zone" stats={sideStats} onEmptyClick={() => setMobileLibraryOpen(true)} isMobile={isMobile} showDetailed={false} groupDuplicates={libraryOptions.groupDuplicates} />
+            <DeckZone title="Main Deck (40-60)" deckArray={mainDeck} zoneId="main-deck-zone" stats={stats} onEmptyClick={() => setMobileLibraryOpen(true)} isMobile={isMobile} showDetailed={false} groupDuplicates={libraryOptions.groupDuplicates} onCardClick={setModalCard} onRemoveGrouped={removeGroupedCopy} onDecrement={decrementInDeck} />
+            <DeckZone title="Extra Deck (0-15)" deckArray={extraDeck} zoneId="extra-deck-zone" stats={extraStats} onEmptyClick={() => setMobileLibraryOpen(true)} isMobile={isMobile} showDetailed={true} groupDuplicates={libraryOptions.groupDuplicates} onCardClick={setModalCard} onRemoveGrouped={removeGroupedCopy} onDecrement={decrementInDeck} />
+            <DeckZone title="Side Deck (0-15)" deckArray={sideDeck} zoneId="side-deck-zone" stats={sideStats} onEmptyClick={() => setMobileLibraryOpen(true)} isMobile={isMobile} showDetailed={false} groupDuplicates={libraryOptions.groupDuplicates} onCardClick={setModalCard} onRemoveGrouped={removeGroupedCopy} onDecrement={decrementInDeck} />
 
             <div className="deck-rules-info">
               <h4>Regras do Deck</h4>
@@ -1895,7 +1852,7 @@ function DeckPage({ cards, deck, setDeck, deckSearchTerm, setDeckSearchTerm, dec
                 </li>
                 <li className={extraStats.total <= 15 ? 'rule-ok' : 'rule-error'}>Extra Deck: {extraStats.total}/15</li>
                 <li className={sideStats.total <= 15 ? 'rule-ok' : 'rule-error'}>Side Deck: {sideStats.total}/15</li>
-                <li>Cópias por carta: máx 3</li>
+                <li>Cópias por carta: máx {MAX_COPIES} (somando Main, Extra e Side)</li>
                 <li className={deckBanInfo.issues.length ? 'rule-error' : 'rule-ok'}>
                   Banlist TCG ({BANLIST_EFFECTIVE}): {deckBanInfo.restricted} restrita(s)
                   {deckBanInfo.issues.length ? ` — ${deckBanInfo.issues.length} acima do limite` : ' ✓'}
@@ -1920,19 +1877,52 @@ function DeckPage({ cards, deck, setDeck, deckSearchTerm, setDeckSearchTerm, dec
               <button className="btn btn-danger" onClick={clearDeck}>Limpar</button>
             </div>
 
-            <div className="saved-decks-section">
-              <h4>Decks Salvos</h4>
-              {savedDecks.length === 0 ? <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem' }}>Nenhum deck salvo</p> : 
-                savedDecks.map(d => (
-                  <div key={d.id} className="saved-deck-item">
-                    <span onClick={() => loadDeck(d.id)}>{d.name}</span>
-                    <div className="saved-deck-actions">
-                      <button className="btn" style={{ padding: '0.25rem 0.5rem', fontSize: '0.7rem' }} onClick={() => loadDeck(d.id)}>Load</button>
-                      <button className="btn btn-danger" style={{ padding: '0.25rem 0.5rem', fontSize: '0.7rem' }} onClick={() => deleteDeck(d.id)}>&times;</button>
-                    </div>
-                  </div>
-                ))}
-            </div>
+            <section className="saved-decks-section" aria-labelledby="saved-decks-title">
+              <div className="saved-decks-header">
+                <h4 id="saved-decks-title">Decks Salvos</h4>
+                {savedDecks.length > 0 && <span className="saved-decks-count">{savedDecks.length}</span>}
+              </div>
+              {savedDecks.length === 0 ? (
+                <div className="saved-decks-empty">
+                  <div className="saved-decks-empty-icon" aria-hidden="true">🗂️</div>
+                  <p className="saved-decks-empty-title">Nenhum deck salvo ainda</p>
+                  <p className="saved-decks-empty-hint">Dê um nome ao deck, adicione cartas e toque em <strong>Salvar Deck</strong>. Ele fica guardado neste aparelho.</p>
+                </div>
+              ) : (
+                <ul className="saved-decks-list">
+                  {[...savedDecks].sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).map(d => {
+                    const main = deckEntriesTotal(d.main)
+                    const extra = deckEntriesTotal(d.extra)
+                    const side = deckEntriesTotal(d.side)
+                    return (
+                      <li key={d.id} className="saved-deck-card">
+                        <button type="button" className="saved-deck-main" onClick={() => loadDeck(d.id)} title={`Carregar "${d.name}"`}>
+                          <span className="saved-deck-name">{d.name}</span>
+                          <span className="saved-deck-meta">
+                            <span className="saved-deck-chip">Main {main}</span>
+                            <span className="saved-deck-chip">Extra {extra}</span>
+                            {side > 0 && <span className="saved-deck-chip">Side {side}</span>}
+                            {d.date && <span className="saved-deck-date">{new Date(d.date).toLocaleDateString('pt-BR')}</span>}
+                          </span>
+                        </button>
+                        <div className="saved-deck-actions">
+                          <button type="button" className="btn btn-primary btn-sm" onClick={() => loadDeck(d.id)}>Carregar</button>
+                          <button
+                            type="button"
+                            className="btn btn-danger btn-sm btn-icon"
+                            onClick={() => { if (confirm(`Excluir o deck "${d.name}"?`)) deleteDeck(d.id) }}
+                            aria-label={`Excluir ${d.name}`}
+                            title="Excluir deck"
+                          >
+                            ✕
+                          </button>
+                        </div>
+                      </li>
+                    )
+                  })}
+                </ul>
+              )}
+            </section>
           </div>
 
           <div className={`card-search-panel ${mobileLibraryOpen ? 'open' : ''}`}>
@@ -1954,7 +1944,7 @@ function DeckPage({ cards, deck, setDeck, deckSearchTerm, setDeckSearchTerm, dec
                 <option value="monster">Monstro</option>
                 <option value="spell">Magia</option>
                 <option value="trap">Armadilha</option>
-                <option value="token">Token</option>
+                <option value="token">Ficha (Token)</option>
               </select>
               <select className="filter-select" value={deckLevelFilter} onChange={(e) => { setDeckLevelFilter(e.target.value); setCurrentPage(1) }}>
                 <option value="">Todos os Níveis</option>
@@ -1979,32 +1969,22 @@ function DeckPage({ cards, deck, setDeck, deckSearchTerm, setDeckSearchTerm, dec
             <div className="search-results-count">{filteredCards.length} cartas encontradas</div>
             <div className={`library-grid ${libraryOptions.compactGrid ? 'compact' : ''}`}>
               {paginatedCards.map(card => {
-                const inDeck = deckIdSet.has(card.id)
-                const deckCard = deck.find(d => d.id === card.id)
-                const qty = deckCard?.qty || 0
+                const qty = deckQtyById.get(card.id) || 0
                 return (
-                  <DeckLibraryCard 
-                    key={card.id} 
-                    card={card} 
-                    onAdd={(c) => addToDeck(c)}
+                  <DeckLibraryCard
+                    key={card.id}
+                    card={card}
+                    onAdd={addToDeck}
                     onIncrement={incrementInDeck}
                     onDecrement={decrementInDeck}
-                    onRemove={removeFromDeck}
-                    isInDeck={inDeck}
+                    isInDeck={qty > 0}
                     qty={qty}
-                    deckType={getCardDeckType(card.id)}
                     onClick={setModalCard}
                   />
                 )
               })}
             </div>
-            {totalPages > 1 && (
-              <div className="pagination">
-                <button className="page-btn" disabled={currentPage === 1} onClick={() => setCurrentPage(p => p - 1)}>&laquo;</button>
-                <span className="page-info">{currentPage}/{totalPages}</span>
-                <button className="page-btn" disabled={currentPage === totalPages} onClick={() => setCurrentPage(p => p + 1)}>&raquo;</button>
-              </div>
-            )}
+            <Pagination currentPage={currentPage} totalPages={totalPages} setCurrentPage={setCurrentPage} scrollTop={false} compact />
           </div>
         </div>
       </div>
@@ -2012,7 +1992,7 @@ function DeckPage({ cards, deck, setDeck, deckSearchTerm, setDeckSearchTerm, dec
       <DragOverlay>
         {activeCard && (
           <div style={{ width: 120, borderRadius: 8, overflow: 'hidden', border: '2px solid var(--gold)', boxShadow: '0 10px 30px rgba(0,0,0,0.5)' }}>
-            <img src={activeCard._image} alt="" style={{ width: '100%', display: 'block' }} />
+            <CardImage card={activeCard} />
           </div>
         )}
       </DragOverlay>
@@ -2037,18 +2017,128 @@ function DeckPage({ cards, deck, setDeck, deckSearchTerm, setDeckSearchTerm, dec
   )
 }
 
+// Link compartilhado (#deck=<codigo>): monta o deck a partir dos passcodes.
+function parseSharedDeck(loadedCards) {
+  const params = new URLSearchParams(window.location.hash.replace(/^#/, ''))
+  const code = params.get('deck')
+  if (!code) return null
+  const parsed = decodeDeckCode(code)
+  if (!parsed) return null
+  const byPass = new Map()
+  const byId = new Map()
+  for (const card of loadedCards) {
+    byId.set(card.id, card)
+    for (const p of card.passwords || []) {
+      const key = String(p)
+      if (!byPass.has(key)) byPass.set(key, card)
+    }
+  }
+  const buildSection = (list, deckType) => {
+    const counts = new Map()
+    for (const p of list) {
+      const card = byPass.get(String(p))
+      if (card) counts.set(card.id, (counts.get(card.id) || 0) + 1)
+    }
+    return [...counts.entries()].map(([id, qty]) => ({ ...byId.get(id), qty, deckType }))
+  }
+  const shared = [
+    ...buildSection(parsed.main, 'main'),
+    ...buildSection(parsed.extra, 'extra'),
+    ...buildSection(parsed.side, 'side'),
+  ]
+  if (!shared.length) {
+    alert('O link do deck compartilhado não trouxe cartas conhecidas.')
+    return null
+  }
+  alert(`Deck compartilhado carregado: ${shared.reduce((sum, c) => sum + c.qty, 0)} carta(s).`)
+  return shared
+}
+
+function enrichCard(card) {
+  const text = card.text || {}
+  const ptName = text.pt?.name || text.en?.name || Object.values(text)[0]?.name || 'Sem nome'
+  return {
+    ...card,
+    _ptName: ptName,
+    _image: card.images?.[0]?.card || card.images?.[0]?.art || '',
+    _search: buildSearchBlob(card),
+    _cardType: getCardTypeRaw(card),
+    _rarity: card.masterDuel?.rarity?.toLowerCase() || '',
+  }
+}
+
+// Categoria usada nos filtros/grupos. Antes era deduzida do NOME em ingles
+// (ex.: "Synchro Fusionist" virava Synchro); agora usa os tipos reais.
+function getCardTypeRaw(card) {
+  const ct = card.cardType
+  if (ct !== 'monster') return ct
+  const mct = card.monsterCardTypes || []
+  if (mct.includes('link')) return 'link'
+  if (mct.includes('xyz')) return 'xyz'
+  if (mct.includes('synchro')) return 'synchro'
+  if (mct.includes('fusion')) return 'fusion'
+  if (mct.includes('ritual')) return 'ritual'
+  return 'monster'
+}
+
+const CURRENT_DECK_KEY = 'ygoCurrentDeck'
+
+// "2002-03-08" -> "08/03/2002"
+const formatDateBR = (iso) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || ''))
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : (iso || '')
+}
+
+const deckEntriesTotal = (list) => (list || []).reduce((sum, c) => sum + (Number(c.qty) || 0), 0)
+
+const readSavedDecks = () => {
+  try {
+    const parsed = JSON.parse(localStorage.getItem('ygoSavedDecks') || '[]')
+    return Array.isArray(parsed) ? parsed : []
+  } catch {
+    localStorage.removeItem('ygoSavedDecks')
+    return []
+  }
+}
+
+// Deck em montagem fica salvo (so ids/quantidades) para nao sumir ao fechar
+// o app ou recarregar a pagina.
+const readCurrentDeck = (byId) => {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(CURRENT_DECK_KEY) || '[]')
+    if (!Array.isArray(parsed)) return []
+    return parsed
+      .map(e => (byId.has(e.id) ? { ...byId.get(e.id), qty: e.qty, deckType: e.deckType || 'main' } : null))
+      .filter(Boolean)
+  } catch {
+    return []
+  }
+}
+
+// Nome/efeito no idioma escolhido (PT/EN/JP), caindo para PT e EN.
+const cardTextIn = (card, lang) => {
+  const t = card?.text || {}
+  const pick = t[lang] || {}
+  return {
+    name: pick.name || card?._ptName || t.en?.name || '',
+    effect: pick.effect || t.pt?.effect || t.en?.effect || '',
+    pendulumEffect: pick.pendulumEffect || t.pt?.pendulumEffect || t.en?.pendulumEffect || '',
+  }
+}
+
 function App() {
   const [cards, setCards] = useState([])
-  const [filteredCards, setFilteredCards] = useState([])
-  const [filteredByType, setFilteredByType] = useState({})
-  const [races, setRaces] = useState(new Set())
+  const [races, setRaces] = useState(() => new Set())
   const [loading, setLoading] = useState(true)
-  const [currentPage, setCurrentPage] = useState(1)
+  const [loadError, setLoadError] = useState(false)
+  const [reloadKey, setReloadKey] = useState(0)
   const [deck, setDeck] = useState([])
+  const [deckRestored, setDeckRestored] = useState(false)
   const [sharedDeckName, setSharedDeckName] = useState('')
-  const [savedDecks, setSavedDecks] = useState([])
+  const [savedDecks, setSavedDecks] = useState(readSavedDecks)
   const [modalCard, setModalCard] = useState(null)
   const [marketInfo, setMarketInfo] = useState(null)
+  const [printInfo, setPrintInfo] = useState(null)
   const [searchTerm, setSearchTerm] = useState('')
   const [deckSearchTerm, setDeckSearchTerm] = useState('')
   const [typeFilter, setTypeFilter] = useState('')
@@ -2060,130 +2150,65 @@ function App() {
   const [deckRarityFilter, setDeckRarityFilter] = useState(ALL_RARITY_KEYS)
   const [deckBanFilter, setDeckBanFilter] = useState(ALL_BAN_KEYS)
   const [lang, setLang] = useState('pt')
-  const [isMobile, setIsMobile] = useState(false)
+  const [isMobile, setIsMobile] = useState(() => window.innerWidth <= 768)
   const [scannerOpen, setScannerOpen] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth <= 768)
-    checkMobile()
     window.addEventListener('resize', checkMobile)
     return () => window.removeEventListener('resize', checkMobile)
   }, [])
 
-  const enrichCard = (card) => {
-    const ptName = card.text?.pt?.name || card.text?.en?.name || Object.values(card.text || {})[0]?.name || 'Unknown'
-    const enName = card.text?.en?.name || ''
-    const image = card.images?.[0]?.card || card.images?.[0]?.art || ''
-    const allNames = Object.values(card.text || {}).map(t => t?.name || '').filter(Boolean).join(' ')
-    const normalizedNames = normalizeText(allNames)
-    const searchBlob = buildSearchBlob(card)
-    
-    const cardType = getCardTypeRaw(card, enName)
-    const mdRarity = card.masterDuel?.rarity?.toLowerCase() || ''
-    
-    return {
-      ...card,
-      _ptName: ptName,
-      _enNameLower: enName.toLowerCase(),
-      _image: image,
-      _normalizedNames: normalizedNames,
-      _search: searchBlob,
-      _cardType: cardType,
-      _rarity: mdRarity
-    }
-  }
+  // Carrega o banco enxuto (cards-lite.json, gerado no build).
+  useEffect(() => {
+    let alive = true
+    fetch('/json/cards-lite.json')
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`)
+        return response.json()
+      })
+      .then((data) => {
+        if (!alive) return
+        const enriched = data.map(enrichCard)
+        const byType = { monster: [], spell: [], trap: [], xyz: [], synchro: [], fusion: [], ritual: [], link: [] }
+        const raceSet = new Set()
+        const byId = new Map()
+        for (const card of enriched) {
+          byType[card._cardType]?.push(card)
+          if (card.type) raceSet.add(card.type)
+          byId.set(card.id, card)
+        }
+        enriched._byType = byType
 
-  function getCardTypeRaw(card, enNameLower) {
-    if (card.cardType === 'spell') return 'spell'
-    if (card.cardType === 'trap') return 'trap'
-    if (card.cardType === 'monster') {
-      if (enNameLower.includes('xyz') || enNameLower.includes('-xyz')) return 'xyz'
-      if (enNameLower.includes('synchro')) return 'synchro'
-      if (enNameLower.includes('fusion') || enNameLower.includes('fusdragon')) return 'fusion'
-      if (enNameLower.includes('ritual')) return 'ritual'
-      if (enNameLower.includes(' link') || enNameLower.includes('-link') || enNameLower.endsWith('link')) return 'link'
-      return 'monster'
-    }
-    return card.cardType
-  }
+        const shared = parseSharedDeck(enriched)
+        setCards(enriched)
+        setRaces(raceSet)
+        if (shared) {
+          setDeck(shared)
+          setSharedDeckName('Deck Compartilhado')
+        } else {
+          setDeck(readCurrentDeck(byId))
+        }
+        setDeckRestored(true)
+        setLoadError(false)
+        setLoading(false)
+      })
+      .catch((error) => {
+        console.error('Erro ao carregar cartas:', error)
+        if (!alive) return
+        setLoadError(true)
+        setLoading(false)
+      })
+    return () => { alive = false }
+  }, [reloadKey])
 
-  // Link compartilhado (#deck=<codigo>): monta o deck a partir dos passcodes.
-  const importSharedDeck = (loadedCards) => {
-    const params = new URLSearchParams(window.location.hash.replace(/^#/, ''))
-    const code = params.get('deck')
-    if (!code) return
-    const parsed = decodeDeckCode(code)
-    if (!parsed) return
-    const byPass = new Map()
-    const byId = new Map()
-    for (const card of loadedCards) {
-      byId.set(card.id, card)
-      for (const p of card.passwords || []) {
-        const key = String(p)
-        if (!byPass.has(key)) byPass.set(key, card)
-      }
-    }
-    const buildSection = (list, deckType) => {
-      const counts = new Map()
-      for (const p of list) {
-        const card = byPass.get(String(p))
-        if (card) counts.set(card.id, (counts.get(card.id) || 0) + 1)
-      }
-      return [...counts.entries()].map(([id, qty]) => ({ ...byId.get(id), qty, deckType }))
-    }
-    const shared = [
-      ...buildSection(parsed.main, 'main'),
-      ...buildSection(parsed.extra, 'extra'),
-      ...buildSection(parsed.side, 'side'),
-    ]
-    if (!shared.length) {
-      alert('O link do deck compartilhado não trouxe cartas conhecidas.')
-      return
-    }
-    setDeck(shared)
-    setSharedDeckName('Deck Compartilhado')
-    alert(`Deck compartilhado carregado: ${shared.reduce((sum, c) => sum + c.qty, 0)} carta(s).`)
-  }
-
-  const loadCards = async () => {
+  useEffect(() => {
+    if (!deckRestored) return
     try {
-      const response = await fetch('/json/cards.json')
-      const data = await response.json()
-      const enriched = data.map(enrichCard)
-      
-      const byType = { monster: [], spell: [], trap: [], xyz: [], synchro: [], fusion: [], ritual: [], link: [] }
-      for (const card of enriched) {
-        const t = card._cardType
-        if (byType[t]) byType[t].push(card)
-      }
-      enriched._byType = byType
-      
-      setCards(enriched)
-      importSharedDeck(enriched)
-      
-      const raceSet = new Set()
-      for (const card of data) { if (card.type) raceSet.add(card.type) }
-      setRaces(raceSet)
-      setLoading(false)
-    } catch (error) {
-      console.error('Erro ao carregar cartas:', error)
-      setLoading(false)
-    }
-  }
-
-  const loadSavedDecks = () => {
-    try {
-      const saved = localStorage.getItem('ygoSavedDecks')
-      if (!saved) return
-      const parsed = JSON.parse(saved)
-      if (Array.isArray(parsed)) setSavedDecks(parsed)
-    } catch {
-      localStorage.removeItem('ygoSavedDecks')
-    }
-  }
-
-  useEffect(() => { loadCards(); loadSavedDecks() }, [])
+      localStorage.setItem(CURRENT_DECK_KEY, JSON.stringify(deck.map(c => ({ id: c.id, qty: c.qty, deckType: c.deckType || 'main' }))))
+    } catch { /* armazenamento cheio: segue sem salvar */ }
+  }, [deck, deckRestored])
 
   useEffect(() => {
     if (!modalCard) return
@@ -2192,61 +2217,89 @@ function App() {
     let alive = true
     fetchMarketInfo(passcode)
       .then((info) => { if (alive) setMarketInfo({ cardId: modalCard.id, ...info }) })
-      .catch(() => { if (alive) setMarketInfo({ cardId: modalCard.id, error: true }) })
+      .catch((err) => { if (alive) setMarketInfo({ cardId: modalCard.id, error: true, offline: !!err?.offline }) })
     return () => { alive = false }
   }, [modalCard])
 
-  const getAttributeName = (attr) => translateAttribute(attr)
+  // Codigo de set (ex.: LOB-EN001) e ano da 1a impressao, do printings.json
+  // local (funciona offline; carregado so quando um modal abre).
+  useEffect(() => {
+    if (!modalCard) return
+    let alive = true
+    import('./printingsData')
+      .then((m) => m.loadPrintings().then(() => {
+        if (!alive) return
+        const all = m.printingsForCard(modalCard.id)
+        const def = m.defaultPrinting(modalCard.id) || all[0] || null
+        const years = all.map(p => p.year).filter(Boolean)
+        setPrintInfo({
+          cardId: modalCard.id,
+          code: def?.code || '',
+          setName: def?.setName || '',
+          firstYear: years.length ? Math.min(...years) : null,
+          total: all.length,
+        })
+      }))
+      .catch(() => { if (alive) setPrintInfo({ cardId: modalCard.id, error: true }) })
+    return () => { alive = false }
+  }, [modalCard])
 
-  const getAttributeNamePT = getAttributeName
+  const getAttributeNamePT = (attr) => translateAttribute(attr)
 
   const getRacePT = (race) => translateRacePT(race)
 
   const debouncedSearchTerm = useDebounce(searchTerm, 200)
 
-  useEffect(() => {
-    if (!cards.length) return
-    
-    const terms = searchTerms(debouncedSearchTerm)
-    const hasSearch = terms.length > 0
-    const hasType = !!typeFilter
-    const hasRace = !!raceFilter
-    const hasAttr = !!attrFilter
-    const hasBan = !!banFilter
-    
-    const lowerAttr = attrFilter?.toLowerCase()
-    
+  // Filtro derivado (useMemo) em vez de effect + setState: um render a menos
+  // a cada tecla.
+  const { filteredByType, filteredCards } = useMemo(() => {
     const result = { monster: [], spell: [], trap: [], xyz: [], synchro: [], fusion: [], ritual: [], link: [] }
     const flat = []
-    
+    if (!cards.length) return { filteredByType: result, filteredCards: flat }
+
+    const terms = searchTerms(debouncedSearchTerm)
+    const hasSearch = terms.length > 0
+    const lowerAttr = attrFilter?.toLowerCase()
+
     for (const card of cards) {
       if (hasSearch && !cardSearchScore(card, terms)) continue
-      if (hasType && card._cardType !== typeFilter) continue
-      if (hasRace && card.type !== raceFilter) continue
-      if (hasAttr && card.attribute?.toLowerCase() !== lowerAttr) continue
-      if (hasBan && banStatusFor(card) !== banFilter) continue
-      
-      const t = card._cardType
-      if (result[t]) {
-        result[t].push(card)
-      }
+      if (typeFilter && card._cardType !== typeFilter) continue
+      if (raceFilter && card.type !== raceFilter) continue
+      if (attrFilter && card.attribute?.toLowerCase() !== lowerAttr) continue
+      if (banFilter && banStatusFor(card) !== banFilter) continue
+      result[card._cardType]?.push(card)
       flat.push(card)
     }
-    
+
     if (hasSearch) {
       sortBySearchScore(flat)
       for (const key of Object.keys(result)) sortBySearchScore(result[key])
     }
-    setFilteredByType(result)
-    setFilteredCards(flat)
-    setCurrentPage(1)
+    return { filteredByType: result, filteredCards: flat }
   }, [cards, debouncedSearchTerm, typeFilter, raceFilter, attrFilter, banFilter])
+
+  // Pagina volta para 1 sempre que os filtros mudam (sem effect).
+  const filterKey = `${debouncedSearchTerm}|${typeFilter}|${raceFilter}|${attrFilter}|${banFilter}`
+  const [pageState, setPageState] = useState({ key: '', page: 1 })
+  const currentPage = pageState.key === filterKey ? pageState.page : 1
+  const setCurrentPage = useCallback((value) => {
+    setPageState((prev) => {
+      const base = prev.key === filterKey ? prev.page : 1
+      return { key: filterKey, page: typeof value === 'function' ? value(base) : value }
+    })
+  }, [filterKey])
 
   const deckIdSet = useMemo(() => {
     const set = new Set()
     for (const d of deck) set.add(d.id)
     return set
   }, [deck])
+
+  const addCardFromModal = (card) => {
+    const result = tryAddToDeck(deck, card)
+    if (result.error) { alert(result.error); return }
+    setDeck(result.deck)
+  }
 
   const handleTranslate = () => {
     window.open(`https://translate.google.com/translate?sl=auto&tl=pt&u=${encodeURIComponent(window.location.href)}`, '_blank')
@@ -2257,6 +2310,15 @@ function App() {
       <div className="loading-overlay">
         <img src="/loading-kaiba.gif" alt="Kaiba" className="loading-kaiba" />
         <div className="loading-text">Carregando as Cartas...</div>
+      </div>
+    )
+  }
+
+  if (loadError) {
+    return (
+      <div className="loading-overlay">
+        <div className="loading-text">Não foi possível carregar o banco de cartas.</div>
+        <button className="btn btn-primary" onClick={() => { setLoading(true); setReloadKey(k => k + 1) }}>Tentar novamente</button>
       </div>
     )
   }
@@ -2283,20 +2345,20 @@ function App() {
                   <span></span>
                 </button>
                 <nav className={`nav-tabs mobile-menu ${menuOpen ? 'open' : ''}`}>
-                  <Link to="/" className="nav-tab" onClick={() => setMenuOpen(false)}>Cartas</Link>
-                  <Link to="/deck" className="nav-tab" onClick={() => setMenuOpen(false)}>Monte seu Deck</Link>
-                  <Link to="/batalha" className="nav-tab" onClick={() => setMenuOpen(false)}>Pontos de Vida</Link>
-                  <Link to="/criar-card" className="nav-tab" onClick={() => setMenuOpen(false)}>Criação de Cards</Link>
-                  <Link to="/noite-da-rapaziada" className="nav-tab" onClick={() => setMenuOpen(false)}>Noite da Rapaziada</Link>
+                  <NavLink end to="/" className="nav-tab" onClick={() => setMenuOpen(false)}>Cartas</NavLink>
+                  <NavLink to="/deck" className="nav-tab" onClick={() => setMenuOpen(false)}>Monte seu Deck</NavLink>
+                  <NavLink to="/batalha" className="nav-tab" onClick={() => setMenuOpen(false)}>Pontos de Vida</NavLink>
+                  <NavLink to="/criar-card" className="nav-tab" onClick={() => setMenuOpen(false)}>Criação de Cards</NavLink>
+                  <NavLink to="/noite-da-rapaziada" className="nav-tab" onClick={() => setMenuOpen(false)}>Noite da Rapaziada</NavLink>
                 </nav>
               </>
             ) : (
               <nav className="nav-tabs">
-                <Link to="/" className="nav-tab">Cartas</Link>
-                <Link to="/deck" className="nav-tab">Monte seu Deck</Link>
-                <Link to="/batalha" className="nav-tab">Pontos de Vida</Link>
-                <Link to="/criar-card" className="nav-tab">Criação de Cards</Link>
-                <Link to="/noite-da-rapaziada" className="nav-tab">Noite da Rapaziada</Link>
+                <NavLink end to="/" className="nav-tab">Cartas</NavLink>
+                <NavLink to="/deck" className="nav-tab">Monte seu Deck</NavLink>
+                <NavLink to="/batalha" className="nav-tab">Pontos de Vida</NavLink>
+                <NavLink to="/criar-card" className="nav-tab">Criação de Cards</NavLink>
+                <NavLink to="/noite-da-rapaziada" className="nav-tab">Noite da Rapaziada</NavLink>
               </nav>
             )}
           </div>
@@ -2304,142 +2366,155 @@ function App() {
         </header>
 
         <main className="main-content">
+          <Suspense fallback={<PageFallback />}>
           <Routes>
-            <Route path="/" element={<CardsView cards={cards} filteredCards={filteredCards} filteredByType={filteredByType} currentPage={currentPage} setCurrentPage={setCurrentPage} deck={deck} setModalCard={setModalCard} searchTerm={searchTerm} setSearchTerm={setSearchTerm} typeFilter={typeFilter} setTypeFilter={setTypeFilter} raceFilter={raceFilter} setRaceFilter={setRaceFilter} attrFilter={attrFilter} setAttrFilter={setAttrFilter} banFilter={banFilter} setBanFilter={setBanFilter} races={races} lang={lang} setLang={setLang} onOpenScanner={() => setScannerOpen(true)} />} />
+            <Route path="/" element={<CardsView cards={cards} filteredCards={filteredCards} filteredByType={filteredByType} currentPage={currentPage} setCurrentPage={setCurrentPage} setModalCard={setModalCard} searchTerm={searchTerm} setSearchTerm={setSearchTerm} typeFilter={typeFilter} setTypeFilter={setTypeFilter} raceFilter={raceFilter} setRaceFilter={setRaceFilter} attrFilter={attrFilter} setAttrFilter={setAttrFilter} banFilter={banFilter} setBanFilter={setBanFilter} races={races} lang={lang} setLang={setLang} onOpenScanner={() => setScannerOpen(true)} />} />
             <Route path="/deck" element={<DeckPage cards={cards} deck={deck} setDeck={setDeck} deckSearchTerm={deckSearchTerm} setDeckSearchTerm={setDeckSearchTerm} deckTypeFilter={deckTypeFilter} setDeckTypeFilter={setDeckTypeFilter} deckLevelFilter={deckLevelFilter} setDeckLevelFilter={setDeckLevelFilter} deckRarityFilter={deckRarityFilter} setDeckRarityFilter={setDeckRarityFilter} deckBanFilter={deckBanFilter} setDeckBanFilter={setDeckBanFilter} setModalCard={setModalCard} savedDecks={savedDecks} setSavedDecks={setSavedDecks} lang={lang} setLang={setLang} isMobile={isMobile} deckIdSet={deckIdSet} onOpenScanner={() => setScannerOpen(true)} sharedDeckName={sharedDeckName} />} />
             <Route path="/batalha" element={<BattlePage cards={cards} />} />
             <Route path="/criar-card" element={<CardMakerPage cards={cards} />} />
             <Route path="/noite-da-rapaziada" element={<NoiteDaRapaziada />} />
           </Routes>
+          </Suspense>
         </main>
 
         <div className={`modal ${modalCard ? 'active' : ''}`} onClick={() => setModalCard(null)}>
-          {modalCard && (
-            <div className="modal-content" onClick={e => e.stopPropagation()}>
-              <button className="modal-close" onClick={() => setModalCard(null)}>&times;</button>
+          {modalCard && (() => {
+            const shown = cardTextIn(modalCard, lang)
+            const subtitle = lang === 'en' ? modalCard._ptName : modalCard.text?.en?.name
+            const isMonster = modalCard.cardType === 'monster'
+            const linkRating = modalCard.linkArrows?.length || 0
+            const qty = copiesInDeck(deck, modalCard.id)
+            const info = marketInfo && marketInfo.cardId === modalCard.id ? marketInfo : null
+            const typeLine = isMonster
+              ? translateMonsterType(modalCard.type, modalCard.classifications) || getTypeLabelPT(modalCard._cardType)
+              : [getTypeLabelPT(modalCard._cardType), SUBCATEGORY_PT[modalCard.subcategory]].filter(Boolean).join(' · ')
+            return (
+              <div className="modal-content" onClick={e => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={shown.name}>
+                <button className="modal-close" onClick={() => setModalCard(null)} aria-label="Fechar">&times;</button>
                 <div className="card-detail">
-                <div style={{ display: 'flex', justifyContent: 'center' }}>
-                  <img 
-                    src={modalCard._image} 
-                    alt={modalCard._ptName}
-                    style={{ maxWidth: '280px', width: '100%', height: 'auto', aspectRatio: '2.5/3.5', objectFit: 'contain', borderRadius: '8px', border: '3px solid var(--gold)' }}
-                  />
-                </div>
-                <div className="card-detail-info">
-                  <h2>{modalCard._ptName}</h2>
-                  {modalCard.text?.en?.name && modalCard.text?.en?.name !== modalCard.text?.pt?.name && (
-                    <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', marginBottom: '0.5rem' }}>({modalCard.text.en.name})</p>
-                  )}
-                  <div className="card-detail-meta">
-                    <div className="meta-item"><span className="meta-label">Tipo:</span><span className="meta-value">{modalCard._cardType === 'monster' ? 'Monstro' : modalCard._cardType === 'spell' ? 'Magia' : modalCard._cardType === 'trap' ? 'Armadilha' : modalCard._cardType}</span></div>
-                    {modalCard.level && <div className="meta-item"><span className="meta-label">Nível:</span><span className="meta-value">{'★'.repeat(modalCard.level)} ({modalCard.level})</span></div>}
-                    {modalCard.attribute && <div className="meta-item"><span className="meta-label">Atributo:</span><span className="meta-value">{getAttributeNamePT(modalCard.attribute)}</span></div>}
-                    {modalCard.type && <div className="meta-item"><span className="meta-label">Raça:</span><span className="meta-value">{getRacePT(modalCard.type)}</span></div>}
-                    {modalCard.atk !== undefined && <div className="meta-item"><span className="meta-label">ATK:</span><span className="meta-value">{modalCard.atk}</span></div>}
-                    {modalCard.def !== undefined && <div className="meta-item"><span className="meta-label">DEF:</span><span className="meta-value">{modalCard.def}</span></div>}
+                  <div className="card-detail-image">
+                    <CardImage card={modalCard} alt={shown.name} />
                   </div>
-                  <div className="card-effect">
-                    <h4>Efeito</h4>
-                    <p>{modalCard.text?.pt?.effect || modalCard.text?.en?.effect || 'Sem efeito disponível'}</p>
-                  </div>
-                  {(() => {
-                    if (!cardPasscode(modalCard)) return null
-                    const info = marketInfo && marketInfo.cardId === modalCard.id ? marketInfo : null
-                    return (
-                      <div className="card-market">
-                        <h4>Mercado (YGOPRODeck)</h4>
-                        {!info ? (
-                          <p className="market-loading">Consultando preço...</p>
-                        ) : info.error ? (
-                          <p className="market-error">Não foi possível obter o preço agora.</p>
-                        ) : (
-                          <div className="market-grid">
-                            <span>TCGPlayer</span>
-                            <strong>{formatUsd(info.priceTcg) || '—'}</strong>
-                            <span>Cardmarket</span>
-                            <strong>{formatEur(info.priceCardmarket) || '—'}</strong>
-                            <span>Lançamento TCG</span>
-                            <strong>{info.tcgDate || '—'}</strong>
-                          </div>
-                        )}
+                  <div className="card-detail-info">
+                    <div className="lang-toggle modal-lang">
+                      <button className={lang === 'pt' ? 'active' : ''} onClick={() => setLang('pt')}>PT</button>
+                      <button className={lang === 'en' ? 'active' : ''} onClick={() => setLang('en')}>EN</button>
+                      <button className={lang === 'ja' ? 'active' : ''} onClick={() => setLang('ja')}>JP</button>
+                    </div>
+                    <h2>{shown.name}</h2>
+                    {subtitle && subtitle !== shown.name && <p className="card-detail-subtitle">({subtitle})</p>}
+                    <div className="card-detail-meta">
+                      <div className="meta-item"><span className="meta-label">Tipo:</span><span className="meta-value">{typeLine}</span></div>
+                      {isMonster && <div className="meta-item"><span className="meta-label">Categoria:</span><span className="meta-value">{getTypeLabelPT(modalCard._cardType)}</span></div>}
+                      {modalCard.level ? <div className="meta-item"><span className="meta-label">Nível:</span><span className="meta-value">{'★'.repeat(Math.min(modalCard.level, 13))} ({modalCard.level})</span></div> : null}
+                      {modalCard.rank ? <div className="meta-item"><span className="meta-label">Classe:</span><span className="meta-value">{modalCard.rank}</span></div> : null}
+                      {linkRating ? <div className="meta-item"><span className="meta-label">Link:</span><span className="meta-value">{linkRating}</span></div> : null}
+                      {modalCard.scale !== undefined && <div className="meta-item"><span className="meta-label">Escala:</span><span className="meta-value">{modalCard.scale}</span></div>}
+                      {modalCard.attribute && <div className="meta-item"><span className="meta-label">Atributo:</span><span className="meta-value">{getAttributeNamePT(modalCard.attribute)}</span></div>}
+                      {modalCard.type && <div className="meta-item"><span className="meta-label">Raça:</span><span className="meta-value">{getRacePT(modalCard.type)}</span></div>}
+                      {modalCard.atk !== undefined && <div className="meta-item"><span className="meta-label">ATK:</span><span className="meta-value">{modalCard.atk}</span></div>}
+                      {modalCard.def !== undefined && !linkRating && <div className="meta-item"><span className="meta-label">DEF:</span><span className="meta-value">{modalCard.def}</span></div>}
+                    </div>
+                    {shown.pendulumEffect && (
+                      <div className="card-effect">
+                        <h4>Efeito de Pêndulo</h4>
+                        <p>{shown.pendulumEffect}</p>
                       </div>
-                    )
-                  })()}
-                  {(() => {
-                    const cardInDeck = deck.find(c => c.id === modalCard.id)
-                    const qty = cardInDeck?.qty || 0
-                    return (
-                      <div className="deck-modal-actions" style={{ marginTop: '1rem', display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
-                        {qty > 0 ? (
-                          <>
-                            <button 
-                              className="btn" 
-                              style={{ flex: 1 }}
-                              onClick={() => {
-                                if (qty <= 1) {
-                                  setDeck(prev => prev.filter(c => c.id !== modalCard.id))
-                                } else {
-                                  setDeck(prev => prev.map(c => c.id === modalCard.id ? { ...c, qty: c.qty - 1 } : c))
-                                }
-                              }}
-                            >
-                              {qty <= 1 ? 'Remover' : '-1'}
-                            </button>
-                            <span style={{ color: 'var(--gold)', fontWeight: 'bold', minWidth: '30px', textAlign: 'center' }}>{qty}</span>
-                            <button 
-                              className="btn btn-primary" 
-                              style={{ flex: 1 }}
-                              disabled={qty >= 3}
-                              onClick={() => {
-                                if (qty >= 3) { alert('Máximo 3 cópias por carta!'); return }
-                                setDeck(prev => prev.map(c => c.id === modalCard.id ? { ...c, qty: c.qty + 1 } : c))
-                              }}
-                            >
-                              +1
-                            </button>
-                          </>
-                        ) : (
-                          <button 
-                            className="btn btn-primary" 
-                            style={{ width: '100%' }}
-                            onClick={() => {
-                              let deckType = 'main'
-                              if (['fusion', 'synchro', 'xyz', 'link', 'ritual'].includes(modalCard.cardType)) {
-                                deckType = 'extra'
-                              }
-                              const totalCards = deck.reduce((sum, c) => sum + c.qty, 0)
-                              if (totalCards >= 60) alert('Deck cheio! (máx 60)')
-                              setDeck(prev => [...prev, { ...modalCard, qty: 1, deckType }])
-                            }}
-                          >
-                            Adicionar ao Deck
+                    )}
+                    <div className="card-effect">
+                      <h4>{modalCard.classifications?.includes('normal') ? 'Descrição' : 'Efeito'}</h4>
+                      <p>{shown.effect || 'Sem efeito disponível'}</p>
+                    </div>
+                    {(() => {
+                      const passcode = cardPasscode(modalCard)
+                      const prints = printInfo && printInfo.cardId === modalCard.id ? printInfo : null
+                      const banStatus = banStatusFor(modalCard)
+                      const banChange = banChangeFor(modalCard)
+                      const releaseDate = info?.tcgDate
+                        ? formatDateBR(info.tcgDate)
+                        : !passcode || info
+                          ? (prints?.firstYear ? `${prints.firstYear} (1ª impressão)` : '—')
+                          : 'Consultando...'
+                      return (
+                        <div className="card-info-panel">
+                          <h4>Informações da carta</h4>
+                          <dl className="card-info-grid">
+                            <dt>Lançamento (TCG)</dt>
+                            <dd>{releaseDate}</dd>
+                            <dt>Código (senha)</dt>
+                            <dd className="mono">{passcode || '—'}</dd>
+                            <dt>Código do set</dt>
+                            <dd className="mono">
+                              {prints ? (prints.code || '—') : 'Carregando...'}
+                              {prints?.setName && <span className="card-info-sub">{prints.setName}</span>}
+                            </dd>
+                            <dt>Banlist TCG</dt>
+                            <dd>
+                              <span className={`ban-pill ${banStatus}`}>
+                                {BAN_LABELS[banStatus] || banStatus}
+                                {banStatus in BAN_MAX_COPIES && ` · máx ${BAN_MAX_COPIES[banStatus]}`}
+                              </span>
+                              <span className="card-info-sub">Lista de {BANLIST_EFFECTIVE}</span>
+                              {banChange && (
+                                <span className="card-info-sub ban-change">
+                                  Mudou: era {BAN_LABELS[banChange.from] || banChange.from} (lista de {BANLIST_PREVIOUS_EFFECTIVE})
+                                </span>
+                              )}
+                            </dd>
+                          </dl>
+                        </div>
+                      )
+                    })()}
+                    <div className="deck-modal-actions">
+                      {qty > 0 ? (
+                        <>
+                          <button className="btn" onClick={() => setDeck(prev => removeOneFromDeck(prev, modalCard.id))}>
+                            {qty <= 1 ? 'Remover' : '−1'}
                           </button>
-                        )}
-                      </div>
-                    )
-                  })()}
+                          <span className="deck-modal-qty">{qty}/{MAX_COPIES}</span>
+                          <button className="btn btn-primary" disabled={qty >= MAX_COPIES} onClick={() => {
+                            const entry = deck.find(c => c.id === modalCard.id)
+                            const result = tryAddToDeck(deck, modalCard, entry ? sectionOf(entry) : undefined)
+                            if (result.error) { alert(result.error); return }
+                            setDeck(result.deck)
+                          }}>
+                            +1
+                          </button>
+                        </>
+                      ) : (
+                        <button className="btn btn-primary deck-modal-add" onClick={() => addCardFromModal(modalCard)}>
+                          Adicionar ao Deck
+                        </button>
+                      )}
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
+            )
+          })()}
         </div>
 
         {scannerOpen && (
-          <CardScanner
-            cards={cards}
-            onSelect={(card) => {
-              setSearchTerm(card._ptName || card.text?.en?.name || '')
-              setScannerOpen(false)
-            }}
-            onClose={() => setScannerOpen(false)}
-          />
+          <Suspense fallback={null}>
+            <CardScanner
+              cards={cards}
+              onSelect={(card) => {
+                setSearchTerm(card._ptName || card.text?.en?.name || '')
+                setScannerOpen(false)
+              }}
+              onClose={() => setScannerOpen(false)}
+            />
+          </Suspense>
         )}
 
-        <button className="translate-btn" onClick={handleTranslate} title="Traduzir página">
+        {!isNativeApp && (
+          <button className="translate-btn" onClick={handleTranslate} title="Traduzir página">
+
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/>
           </svg>
-        </button>
+          </button>
+        )}
 
         <div className="pyramid-bg"></div>
       </div>

@@ -1,0 +1,208 @@
+{
+ "Northern Cross Fire": {
+  "name": "Fogo do Cruzeiro do Norte",
+  "effect": "Se a soma dos Níveis dos monstros que você controla for 10 ou mais: pegue 1 monstro de Nível 10 da sua mão ou Deck e adicione-o à sua mão ou Invoque-o por Invocação-Especial. Se a soma dos Níveis dos monstros que seu oponente controla for 10 ou mais: você pode banir este card e 1 monstro de Nível 10 do seu Cemitério e, depois, escolher 1 card que seu oponente controla; bana-o. Você só pode usar 1 efeito de \"Fogo do Cruzeiro do Norte\" por turno, e apenas uma vez naquele turno."
+ },
+ "Null Power Patron Realm - Vidria": {
+  "name": "Reino Nulo do Patrono do Poder - Vidria",
+  "effect": "Você pode revelar 1 monstro \"Patrono do Poder\" no seu Deck Adicional; bana (com a face para baixo) 1 card da sua mão e, depois, adicione à sua mão, ou Invoque por Invocação-Especial, 1 monstro do seu Deck que mencione o monstro revelado. Você só pode usar este efeito de \"Reino Nulo do Patrono do Poder - Vidria\" uma vez por turno. Os monstros que seu oponente controla perdem 100 de ATK para cada card banido. Seu oponente não pode ativar efeitos de card no Cemitério enquanto você controlar \"Nerva, a Patrona do Poder da Criação\", \"Júpiter, o Patrono do Poder da Destruição\" e \"Junora, a Patrona do Poder das Regulações\"."
+ },
+ "Number 39: Utopia the Envoy of Light": {
+  "name": "Número 39: Utopia, o Emissário da Luz",
+  "effect": "2 monstros de Nível 4\nNão pode ser destruído em batalha, exceto com um monstro \"Número\". (Efeito Rápido): você pode desassociar 1 matéria deste card e, depois, escolher 1 monstro que você controla; na primeira vez em que ele seria destruído em batalha ou por efeito de card neste turno, ele não é destruído. Quando o segundo ataque deste turno for declarado: você pode fazer este card ganhar 2500 de ATK e, se isso acontecer, ele ganha este efeito.\n● Quando este card destruir um monstro em batalha e enviá-lo para o Cemitério: você pode Invocá-lo por Invocação-Especial no seu campo."
+ },
+ "Odd-Eyes Pendulum Dragon of the Four Heavenly Dragons": {
+  "name": "Dragão Pêndulo de Olhos Anômalos dos Quatro Dragões Celestiais",
+  "effect": "Este card Invocado por Invocação-Pêndulo ganha estes efeitos.\n● Ganha ATK igual à diferença entre as Escalas Pêndulo dos 2 cards nas suas Zonas de Pêndulo x 300.\n● Qualquer dano de batalha que seu oponente receber de batalhas envolvendo este card é dobrado.\nSe este card na Zona de Monstros for destruído em batalha ou por efeito de card: você pode adicionar este card à sua mão e, depois, se ele foi destruído pelo seu oponente, você pode Invocá-lo por Invocação-Especial. Você só pode usar este efeito de \"Dragão Pêndulo de Olhos Anômalos dos Quatro Dragões Celestiais\" uma vez por turno.",
+  "pendulumEffect": "Durante sua Fase Principal: você pode destruir este card e, se isso acontecer, adicione 1 Monstro Pêndulo com 1500 ou menos de ATK do seu Deck à sua mão e, além disso, pelo resto deste turno, a menos que você Invoque por Invocação-Pêndulo depois que este efeito for resolvido, você não pode ativar efeitos de monstros no campo. Você só pode usar este efeito de \"Dragão Pêndulo de Olhos Anômalos dos Quatro Dragões Celestiais\" uma vez por turno."
+ },
+ "Oh my Trap Hole!": {
+  "name": "Ai, Meu Buraco Armadilha!",
+  "effect": "Quando um efeito de monstro for ativado no campo do seu oponente durante o turno em que ele Invocou um ou mais monstros por Invocação-Especial: destrua o monstro que ativou esse efeito e, depois, destrua todos os cards do oponente nas Zonas de Monstros e Zonas de Magias & Armadilhas adjacentes a ele (se houver)."
+ },
+ "One of Two": {
+  "name": "Um de Dois",
+  "effect": "Revele 1 monstro e 2 Armadilhas do seu Deck, seu oponente escolhe 1 aleatoriamente, você olha o resto e bane 1 Armadilha e, depois, seu oponente escolhe 1 destes efeitos para você aplicar.\n● Mostre o card escolhido e, se for um monstro, adicione-o à sua mão ou Invoque-o por Invocação-Especial. Caso contrário, bana-o. Embaralhe o card restante no Deck.\n● Mostre o card que não foi escolhido nem banido e, se for um monstro, adicione-o à sua mão. Caso contrário, bana-o. Embaralhe o card restante no Deck."
+ },
+ "Orichalcos Sword of Sealing": {
+  "name": "Espada Selante de Oricalco",
+  "effect": "Os efeitos do monstro equipado são negados. Se você tiver um card na sua Zona de Campo: você pode escolher 1 Monstro de Efeito que você controla; esse Monstro de Efeito ganha este efeito até o final do turno do seu oponente. Você só pode usar o efeito anterior de \"Espada Selante de Oricalco\" uma vez por turno.\n● Uma vez por turno (Efeito Rápido): você pode enviar 1 card da sua mão para o Cemitério e, depois, escolher 1 card com a face para cima no campo; destrua esse alvo."
+ },
+ "Over Tuning": {
+  "name": "Sobrerregulação",
+  "effect": "Se você controlar um Regulador: Invoque por Invocação-Especial 1 Regulador da sua mão, Deck ou Cemitério e, além disso, você não pode Invocar por Invocação-Especial do Deck Adicional pelo resto deste turno após este card ser resolvido, exceto Monstros Sincro. Você só pode ativar 1 \"Sobrerregulação\" por turno."
+ },
+ "Pair Bear Scare!!": {
+  "name": "Que Medo do Par de Ursos!!",
+  "effect": "Seu oponente pode revelar 1 \"Que Medo do Par de Ursos!!\" na mão ou no Deck dele e, se isso acontecer, cada jogador ganha 2000 PV. Caso contrário, você destrói 1 monstro que seu oponente controla. Se este card for enviado do campo para o Cemitério: adicione este card à mão do seu oponente. Você só pode usar este efeito de \"Que Medo do Par de Ursos!!\" uma vez por Duelo. Você só pode ativar 1 \"Que Medo do Par de Ursos!!\" por turno."
+ },
+ "Penetration Fusion": {
+  "name": "Fusão Penetrante",
+  "effect": "Se um ou mais monstros foram destruídos em batalha neste turno: Invoque por Invocação-Fusão 1 Monstro de Fusão do seu Deck Adicional, usando monstros da sua mão ou campo e, se isso acontecer, ele ganha este efeito.\n● (Efeito Rápido): você pode oferecer este card como Tributo e, depois, escolher 1 monstro com a face para cima que você controla; ele ganha 500 de ATK.\nVocê só pode ativar 1 \"Fusão Penetrante\" por turno."
+ },
+ "Perfectron Hydradrive Dragon": {
+  "name": "Dragão Hidradrive Perfectron",
+  "effect": "1+ Monstros Link\nSe este card for Invocado por Invocação-Link, ou no final da Etapa de Dano se este card batalhou: destrua o máximo possível de monstros que seu oponente controla e, depois, cause 300 de dano ao seu oponente para cada Monstro Link no seu Cemitério. Enquanto estiver com a face para cima no campo, este card também é de Atributo LUZ, ÁGUA, FOGO e VENTO. Não é afetado pelos efeitos ativados de monstros que compartilhem um Atributo com este card. Se este card com 1000 ou mais de ATK for ser destruído em batalha ou por efeito de card, em vez disso, você pode reduzir o ATK dele em 1000."
+ },
+ "Phantasmal Sacred Beasts of Chaos": {
+  "name": "Bestas Sagradas Fantasmais do Caos",
+  "effect": "3 monstros de Nível 10 que não podem ser Invocados por Invocação-Normal/Baixados\nDeve ser Invocado por Invocação-Fusão ou Invocado por Invocação-Especial (do seu Deck Adicional) enviando os cards acima que você controla para o Cemitério. Você só pode Invocar \"Bestas Sagradas Fantasmais do Caos\" por Invocação-Especial uma vez por turno desta forma, não importa o método usado. Nas duas primeiras vezes em que este card seria destruído por efeito de card em cada turno, ele não é destruído. Uma vez por Corrente e três vezes por turno (Efeito Rápido): você pode escolher 1 monstro com a face para cima que seu oponente controla; negue os efeitos dele (até o final deste turno) e, depois, você pode ganhar PV igual à metade do ATK dele."
+ },
+ "Poisonous Viper": {
+  "name": "Víbora Venenosa",
+  "effect": "Você pode revelar este card na sua mão; Invoque-o por Invocação-Especial ou, se seu oponente não controlar monstros, em vez disso, Invoque-o por Invocação-Especial no campo dele em Posição de Defesa. Uma vez por turno, durante sua Fase de Apoio: receba 500 de dano. Se este card for banido, ou enviado para o Cemitério por efeito de card: você pode escolher 1 Magia/Armadilha Baixada que seu oponente controla; destrua-a. Ela não pode ser ativada em resposta à ativação deste efeito. Você só pode usar este efeito de \"Víbora Venenosa\" uma vez por turno."
+ },
+ "Possessed Resonance": {
+  "name": "Ressonância Possuída",
+  "effect": "Escolha 1 monstro com a face para cima no campo; Invoque por Invocação-Especial 1 monstro \"Encantador\" ou \"Espírito-Possuído\" com o mesmo Atributo da sua mão, Deck ou Cemitério em Posição de Ataque ou em Posição de Defesa com a face para baixo e, depois, você pode mudar o monstro escolhido para Posição de Defesa com a face para baixo. Você pode banir este card do seu Cemitério e, depois, escolher 1 monstro que você controla; mude a posição de batalha dele. Você só pode usar cada efeito de \"Ressonância Possuída\" uma vez por turno."
+ },
+ "Possessed Resonance - Wynn": {
+  "name": "Ressonância Possuída - Wynn",
+  "effect": "1 monstro Mago + 1 monstro de VENTO\n(Este card é sempre tratado como um card \"Espírito-Possuído\".)\nSe este card for Invocado por Invocação-Fusão: você pode colocar 1 monstro de VENTO do seu Cemitério no fundo do Deck e, depois, escolher 1 monstro que seu oponente controla; assuma o controle dele. Durante o turno do seu oponente (Efeito Rápido): você pode escolher 2 cards no campo, incluindo um monstro de VENTO que você controla; coloque-os no fundo do Deck em qualquer ordem. Você só pode usar 1 efeito de \"Ressonância Possuída - Wynn\" por turno, e apenas uma vez naquele turno."
+ },
+ "Power Patron Shadow Beast Nervedo": {
+  "name": "Nervedo, a Fera Sombria Patrona do Poder",
+  "effect": "(Este card é sempre tratado como um card \"Artmage\".)\nVocê pode banir (com a face para baixo) os 3 cards do topo do seu Deck; destrua este card e, se isso acontecer, Invoque por Invocação-Especial 1 \"Nerva, a Patrona do Poder da Criação\" do seu Deck Adicional (isto é tratado como uma Invocação-Fusão). Se este card for adicionado ao seu Deck Adicional com a face para cima: você pode Invocar por Invocação-Especial 1 monstro \"Patrono do Poder\" ou \"Artmage\" do seu Deck ou do seu Deck Adicional com a face para cima, exceto \"Nervedo, a Fera Sombria Patrona do Poder\". Você só pode usar cada efeito de \"Nervedo, a Fera Sombria Patrona do Poder\" uma vez por turno.",
+  "pendulumEffect": "Quando um efeito de monstro ativado pelo seu oponente em resposta à ativação do efeito do seu monstro \"Patrono do Poder\" ou \"Artmage\" for resolvido, você pode negar esse efeito e, depois, destruir este card. Você só pode usar este efeito de \"Nervedo, a Fera Sombria Patrona do Poder\" uma vez por turno."
+ },
+ "Power Patron Shadow Machine Zegredo": {
+  "name": "Zegredo, a Máquina Sombria Patrona do Poder",
+  "effect": "(Este card é sempre tratado como um card \"DoomZ\".)\nVocê pode banir (com a face para baixo) os 3 cards do topo do seu Deck; destrua este card e, se isso acontecer, Invoque por Invocação-Especial 1 \"Júpiter, o Patrono do Poder da Destruição\" do seu Deck Adicional (isto é tratado como uma Invocação-Xyz) e, depois, você pode anexar 1 card da sua mão a ele. Se este card for adicionado ao seu Deck Adicional com a face para cima: você pode adicionar 1 Magia/Armadilha \"Patrono do Poder\" ou \"DoomZ\" do seu Deck à sua mão. Você só pode usar cada efeito de \"Zegredo, a Máquina Sombria Patrona do Poder\" uma vez por turno.",
+  "pendulumEffect": "Durante sua Fase Principal: você pode destruir este card e 1 monstro \"Patrono do Poder\" ou \"DoomZ\" na sua mão ou campo com a face para cima e, depois, você pode destruir 1 card no campo. Você só pode usar este efeito de \"Zegredo, a Máquina Sombria Patrona do Poder\" uma vez por turno."
+ },
+ "Power Patron Shadow Spirit Junordo": {
+  "name": "Junordo, o Espírito Sombrio Patrono do Poder",
+  "effect": "(Este card é sempre tratado como um card \"Elfnote\".)\nVocê pode banir (com a face para baixo) os 3 cards do topo do seu Deck; destrua este card e, se isso acontecer, Invoque por Invocação-Especial 1 \"Junora, a Patrona do Poder das Regulações\" do seu Deck Adicional (isto é tratado como uma Invocação-Sincro). Se este card for adicionado ao seu Deck Adicional com a face para cima: você pode adicionar 1 card \"Patrono do Poder\" ou \"Elfnote\" do seu Deck Adicional com a face para cima ou Cemitério à sua mão, exceto \"Junordo, o Espírito Sombrio Patrono do Poder\". Você só pode usar cada efeito de \"Junordo, o Espírito Sombrio Patrono do Poder\" uma vez por turno.",
+  "pendulumEffect": "Se um ou mais monstros \"Patrono do Poder\" e/ou \"Elfnote\" forem Invocados por Invocação-Especial no seu campo enquanto este card estiver na Zona de Pêndulo: você pode destruir este card e, se isso acontecer, compre 2 cards e, depois, descarte 1 card. Você só pode usar este efeito de \"Junordo, o Espírito Sombrio Patrono do Poder\" uma vez por turno."
+ },
+ "Power Vice Dragon": {
+  "name": "Dragão do Vício de Poder",
+  "effect": "Um \"Dragão Vermelho Arquidemônio\" que foi Invocado por Invocação-Sincro usando este card como matéria não pode ser destruído em batalha. Você só pode usar cada um dos seguintes efeitos de \"Dragão do Vício de Poder\" uma vez por turno. Se você não controlar monstros, ou se todos os monstros que você controla forem Monstros Sincro de TREVAS: você pode Invocar este card por Invocação-Especial da sua mão. Se este card for Invocado por Invocação-Especial: você pode adicionar 1 monstro \"Ressonador\" do seu Deck à sua mão e, além disso, você não pode Invocar por Invocação-Especial do Deck Adicional pelo resto deste turno, exceto Monstros Sincro de TREVAS."
+ },
+ "Predaplant Baalthea": {
+  "name": "Predaplanta Baalthea",
+  "effect": "1 Regulador + 1+ monstros não-Reguladores\nSe este card for Invocado por Invocação-Sincro: você pode Invocar por Invocação-Especial 1 monstro \"Predaplanta\" ou \"Peçonha Insaciável\" do seu Deck Adicional com a face para cima ou Cemitério. Se um ou mais monstros forem Invocados por Invocação-Especial no campo do seu oponente (exceto durante a Etapa de Dano): você pode banir este card e 1 \"Polimerização\" do seu Cemitério; Invoque por Invocação-Fusão 1 Monstro de Fusão do seu Deck Adicional, usando monstros da sua mão ou campo. Você só pode usar cada efeito de \"Predaplanta Baalthea\" uma vez por turno."
+ },
+ "Predaplant Dheadevil": {
+  "name": "Predaplanta Dheadevil",
+  "effect": "1 monstro \"Predaplanta\" + 1 monstro de Nível 1\nPrimeiro deve ser Invocado por Invocação-Fusão ou Invocado por Invocação-Especial (do seu Deck Adicional) oferecendo como Tributo 1 monstro em qualquer campo com um Marcador de Predador e 1 monstro \"Predaplanta\". Durante a Fase Principal, se este card foi Invocado por Invocação-Especial neste turno (Efeito Rápido): você pode escolher Magias/Armadilhas no campo, até o número de monstros com um Marcador de Predador; destrua-as. Você só pode usar este efeito de \"Predaplanta Dheadevil\" uma vez por turno."
+ },
+ "Predaplant Lilizard": {
+  "name": "Predaplanta Lilizard",
+  "effect": "Se você controlar um monstro \"Predaplanta\" ou \"Peçonha Insaciável\": você pode Invocar este card por Invocação-Especial da sua mão e, depois, você pode adicionar 1 \"Polimerização\" do seu Deck à sua mão. Você pode escolher 1 monstro com a face para cima no campo; ele se torna de TREVAS até o final deste turno. Se este card for Invocado por Invocação-Especial do Cemitério: você pode comprar 1 card. Você só pode usar cada efeito de \"Predaplanta Lilizard\" uma vez por turno."
+ },
+ "Predaplant Longinephila": {
+  "name": "Predaplanta Longinephila",
+  "effect": "Se este card for Invocado por Invocação-Normal ou Especial: você pode adicionar 1 card \"Predap\" do seu Deck à sua mão, exceto \"Predaplanta Longinephila\". Você pode banir este card do seu Cemitério e, depois, ativar 1 destes efeitos;\n● Coloque 1 Marcador de Predador em 1 monstro com a face para cima no campo e, se ele for de Nível 2 ou maior, ele se torna Nível 1 enquanto tiver um Marcador de Predador.\n● Baixe 1 \"Polimerização\" do seu Cemitério ou que esteja banida.\nVocê só pode usar cada efeito de \"Predaplanta Longinephila\" uma vez por turno."
+ },
+ "Predaprimitive": {
+  "name": "Predaprimitivo",
+  "effect": "Envie 1 card \"Predap\" do seu Deck para o Cemitério, exceto \"Predaprimitivo\"; adicione 1 Magia \"Polimerização\" ou Magia \"Fusão\" do seu Deck à sua mão e, além disso, você não pode Invocar por Invocação-Especial pelo resto deste turno após este card ser resolvido, exceto monstros Planta e Dragão. Se um ou mais monstros forem Invocados por Invocação-Especial no campo do seu oponente (exceto durante a Etapa de Dano): você pode banir este card do seu Cemitério e, depois, escolher 1 Monstro de Fusão que você controla; destrua-o. Você só pode ativar 1 \"Predaprimitivo\" por turno."
+ },
+ "Protective Stone Gardenscaping": {
+  "name": "Paisagismo de Pedras Protetoras",
+  "effect": "Enquanto você tiver 5 cards na sua Zona de Magias & Armadilhas, qualquer dano de batalha que um jogador receber é reduzido à metade e, além disso, uma vez por turno, você pode ativar 1 Card de Armadilha Contínua no turno em que foi Baixado. Durante a Fase de Apoio: você pode revelar 5 Armadilhas Contínuas com nomes diferentes do seu Deck, seu oponente escolhe 1 aleatoriamente para você Baixar no seu campo e, além disso, embaralhe o resto no Deck. Você só pode usar este efeito de \"Paisagismo de Pedras Protetoras\" uma vez por turno."
+ },
+ "Rainbow Bridge Bifrost": {
+  "name": "Ponte Arco-Íris Bifrost",
+  "effect": "(Este card não é tratado como um card \"Ponte Arco-Íris\".)\nBana 3 monstros de Nível 10 ou maior do seu Deck Adicional, incluindo um Monstro Sincro de LUZ; adicione 1 Magia de Campo do seu Deck à sua mão. Você só pode ativar 1 \"Ponte Arco-Íris Bifrost\" por turno."
+ },
+ "Raviel, Lord of Phantasms - Sacred Beast of Endless Eternity": {
+  "name": "Raviel, o Senhor dos Fantasmas - Besta Sagrada da Eternidade Infinita",
+  "effect": "Não pode ser Invocado por Invocação-Normal/Baixado. Deve ser Invocado por Invocação-Especial com um card \"Besta Sagrada\". Você pode revelar este card na sua mão; adicione 1 monstro \"Besta Sagrada\" do seu Deck à sua mão, exceto \"Raviel, o Senhor dos Fantasmas - Besta Sagrada da Eternidade Infinita\" e, depois, descarte 1 card. Você só pode usar este efeito de \"Raviel, o Senhor dos Fantasmas - Besta Sagrada da Eternidade Infinita\" uma vez por turno. Uma vez por turno (Efeito Rápido): você pode oferecer como Tributo 2 outros monstros \"Besta Sagrada\"; destrua o máximo possível de monstros que seu oponente controla e, se isso acontecer, este card ganha 1000 de ATK para cada card destruído por este efeito."
+ },
+ "Rayrage, the Twilight Fiend": {
+  "name": "Rayrage, o Demônio do Crepúsculo",
+  "effect": "Se este card estiver na sua mão: você pode escolher 1 Monstro Pêndulo que você controla; coloque esse Monstro Pêndulo na sua Zona de Pêndulo (mas ele não pode ativar seus Efeitos de Pêndulo neste turno) e, se isso acontecer, Invoque este card por Invocação-Especial. (Efeito Rápido): você pode oferecer este card como Tributo e, depois, escolher 1 card na sua Zona de Pêndulo; ele não pode ser destruído por efeitos de card do seu oponente neste turno. Você só pode usar cada efeito de \"Rayrage, o Demônio do Crepúsculo\" uma vez por turno.",
+  "pendulumEffect": "Se um ou mais Monstros Pêndulo que você controla forem ser destruídos por efeito de card do oponente, em vez de 1 desses Monstros Pêndulo, você pode destruir este card. Você só pode usar este efeito de \"Rayrage, o Demônio do Crepúsculo\" uma vez por turno."
+ },
+ "Red Dragon Archfiend's Chain": {
+  "name": "Corrente do Dragão Vermelho Arquidemônio",
+  "effect": "Você pode ativar este card no turno em que ele foi Baixado, revelando 1 \"Dragão Vermelho Arquidemônio\" no seu Deck Adicional. Ative este card revelando qualquer número de monstros na sua mão e, depois, escolha Monstros de Efeito que seu oponente controla igual ao número de Reguladores revelados +1; eles perdem 100 de ATK para cada card que você revelou na mão para ativar este card e, além disso, os efeitos deles são negados. Se o último desses monstros não estiver no campo, destrua este card. Você só pode ativar 1 \"Corrente do Dragão Vermelho Arquidemônio\" por turno."
+ },
+ "Red Hypernova Dragon": {
+  "name": "Dragão Vermelho Hipernova",
+  "effect": "4 Reguladores + 1+ Monstros Sincro não-Reguladores\nPrimeiro deve ser Invocado por Invocação-Sincro com as matérias acima. Ganha 500 de ATK para cada Regulador no seu Cemitério. Seu oponente não pode escolher este card como alvo com efeitos de card e, além disso, ele não pode ser destruído por efeitos de card do seu oponente. Uma vez por turno (Efeito Rápido): você pode ativar este efeito; bana este card e, além disso, bana o máximo possível de cards do campo e do Cemitério do seu oponente e, depois, você pode Invocar por Invocação-Especial 1 \"Dragão Vermelho Nova\" do seu Deck Adicional (isto é tratado como uma Invocação-Sincro)."
+ },
+ "Red Nova Dragon - Burning Soul": {
+  "name": "Dragão Vermelho Nova - Alma Ardente",
+  "effect": "2 Reguladores + 1 monstro não-Regulador\nDeve ser Invocado por Invocação-Sincro ou Invocado por Invocação-Especial (do seu Deck Adicional) banindo 2 Reguladores e 1 \"Dragão Vermelho Arquidemônio\" do seu Cemitério. Se este card for Invocado por Invocação-Especial: você pode adicionar 1 card do seu Cemitério à sua mão e, se isso acontecer, este card ganha 2000 de ATK. Você só pode usar este efeito de \"Dragão Vermelho Nova - Alma Ardente\" uma vez por Duelo, e apenas durante um Duelo em que você Invocou \"Dragão Vermelho Arquidemônio\" por Invocação-Sincro. Não pode ser destruído por efeitos de card."
+ },
+ "Red Nova Dragon/Assault Mode": {
+  "name": "Dragão Vermelho Nova/Modo de Ataque",
+  "effect": "Não pode ser Invocado por Invocação-Normal/Baixado. Deve ser Invocado por Invocação-Especial com \"Ativar Modo de Ataque\". Quando seu oponente ativar um card ou efeito (Efeito Rápido): você pode banir este card até a Fase Final; bana cards que seu oponente controla, até o número de Reguladores no seu Cemitério. Quando um monstro do oponente declarar um ataque: você pode banir este card até a Fase Final; negue o ataque e, depois, encerre a Fase de Batalha. Se este card for destruído: você pode Invocar por Invocação-Especial 1 \"Dragão Vermelho Nova\" do seu Cemitério."
+ },
+ "Regulus' Arrow": {
+  "name": "Flecha de Regulus",
+  "effect": "Se você controlar \"Regulus, o Príncipe de Endymion\": ative 1 destes efeitos;\n● Destrua 1 monstro que seu oponente controla que batalhou neste turno.\n● Quando um Card de Magia Normal ou Rápida for ativado: negue esse efeito.\nDurante sua Fase Principal: você pode banir este card do seu Cemitério e, depois, escolher 1 \"Regulus, o Príncipe de Endymion\" ou 1 monstro que o mencione no seu Cemitério; Invoque-o por Invocação-Especial. Você só pode usar cada efeito de \"Flecha de Regulus\" uma vez por turno."
+ },
+ "Regulus, the Prince of Endymion": {
+  "name": "Regulus, o Príncipe de Endymion",
+  "effect": "Na primeira vez em que este card seria destruído em batalha em cada turno, ele não é destruído. Você só pode usar cada um dos seguintes efeitos de \"Regulus, o Príncipe de Endymion\" uma vez por turno. Se este card estiver na sua mão: você pode revelar 1 outro monstro Mago na sua mão; você perde PV igual ao Nível do monstro revelado x 300 e, se isso acontecer, Invoque este card por Invocação-Especial. Se este card for Invocado por Invocação-Especial: você pode adicionar 1 Magia que mencione \"Regulus, o Príncipe de Endymion\" do seu Deck à sua mão."
+ },
+ "Revolution Cyber Dragon": {
+  "name": "Dragão Cibernético Revolução",
+  "effect": "Se você não controlar monstros, você pode Invocar este card por Invocação-Especial (da sua mão). Você só pode usar cada um dos seguintes efeitos de \"Dragão Cibernético Revolução\" uma vez por turno. Se este card for Invocado por Invocação-Especial: você pode escolher 1 monstro com a face para cima que seu oponente controla; negue os efeitos dele até o final deste turno. Durante sua Fase Principal: você pode Invocar por Invocação-Fusão 1 Monstro de Fusão Máquina do seu Deck Adicional, usando este card que você controla e monstros da sua mão ou campo."
+ },
+ "Ritual Sanctuary (alternate password)": {
+  "name": "Santuário do Ritual (senha alternativa)",
+  "effect": "Você pode descartar 1 Magia; adicione 1 Monstro de Ritual de LUZ ou 1 Magia de Ritual do seu Deck à sua mão. Você pode embaralhar qualquer número de Magias do seu Cemitério no Deck e, depois, escolher 1 monstro Fada de LUZ no seu Cemitério cujo Nível seja igual ao número de cards que você embaralhou no Deck; Invoque-o por Invocação-Especial. Você só pode usar cada efeito de \"Santuário do Ritual\" uma vez por turno."
+ },
+ "Ritual of Light and Darkness": {
+  "name": "Ritual de Luz e Trevas",
+  "effect": "Este card pode ser usado para Invocar por Invocação-Ritual \"Caos Negro, o Mago do Caos Sombrio\" ou \"Soldado do Lustro Negro - Soldado da Luz e das Trevas\". Você também deve oferecer como Tributo monstros da sua mão ou campo e/ou banir monstros do seu Cemitério, cuja soma dos Níveis seja igual ou exceda o Nível do monstro que você Invocar por Invocação-Ritual. Se este card estiver no seu Cemitério: você pode adicionar à sua mão ele e 1 outro card que mencione \"Ritual de Luz e Trevas\" do seu Cemitério. Você só pode usar este efeito de \"Ritual de Luz e Trevas\" uma vez por turno."
+ },
+ "Rokket Barrage": {
+  "name": "Barragem Foguette",
+  "effect": "Você pode enviar 1 monstro Dragão de TREVAS do seu Deck para o Cemitério, exceto um monstro de Nível 5; Invoque este card por Invocação-Especial da sua mão e, além disso, você não pode Invocar por Invocação-Especial do Deck Adicional pelo resto deste turno, exceto monstros de TREVAS. Quando o efeito de um Monstro Link for ativado e escolher este card no campo como alvo (Efeito Rápido): você pode destruir este card e, depois, Invoque por Invocação-Especial até 1 monstro \"Foguette\" de cada um destes locais: sua mão, Deck, Cemitério e/ou cards banidos, exceto \"Barragem Foguette\". Você só pode usar cada efeito de \"Barragem Foguette\" uma vez por turno."
+ },
+ "Saber Combination": {
+  "name": "Combinação Sabre",
+  "effect": "Enquanto houver 10 ou mais monstros \"X-Sabre\" no seu campo, Cemitério e/ou entre seus cards banidos, monstros \"X-Sabre\" que você controla ganham ATK igual à DEF original deles. Você só pode usar cada um dos seguintes efeitos de \"Combinação Sabre\" uma vez por turno. Se você Invocar um ou mais monstros \"X-Sabre\" por Invocação-Especial do Deck Adicional (exceto durante a Etapa de Dano): você pode Invocar por Invocação-Especial 1 monstro \"X-Sabre\" da sua mão ou Deck. Quando um monstro do oponente declarar um ataque: você pode Invocar por Invocação-Especial 1 monstro \"X-Sabre\" da sua mão."
+ },
+ "Skull Archfiend of Chaos": {
+  "name": "Arquidemônio Caveira do Caos",
+  "effect": "Se este card estiver na sua mão ou Cemitério: você pode escolher 3 outros cards nos Cemitérios e/ou banidos com a face para cima, incluindo um card que mencione \"Ritual de Luz e Trevas\"; coloque-os no fundo do Deck em qualquer ordem e, se isso acontecer, Invoque este card por Invocação-Especial. Se este card for enviado para o Cemitério: você pode enviar 1 Magia de Ritual da sua mão ou Deck para o Cemitério; adicione 1 Monstro de Ritual mencionado nesse card do seu Deck à sua mão. Você só pode usar cada efeito de \"Arquidemônio Caveira do Caos\" uma vez por turno."
+ },
+ "Sky Striker Mecha - Adil Saber": {
+  "name": "Força Celeste - Mecha - Sabre Adil",
+  "effect": "Durante a Fase de Batalha (Efeito Rápido): você pode descartar este card e, depois, escolher 1 monstro \"Força Celeste\" no campo; ele ganha 1500 de ATK até o final deste turno. Se um ou mais monstros forem Invocados por Invocação-Especial, enquanto este card estiver no seu Cemitério (exceto durante a Etapa de Dano): você pode escolher 1 Monstro Link \"Força Celeste\" que você controla; equipe este card a ele como uma Magia de Equipamento que lhe dá 1500 de ATK. Você só pode usar cada efeito de \"Força Celeste - Mecha - Sabre Adil\" uma vez por turno."
+ },
+ "Skyfire of the Sacred Beast": {
+  "name": "Fogo Celeste da Besta Sagrada",
+  "effect": "Durante sua Fase Principal: você pode colocar 2 \"Fogo Celeste da Besta Sagrada\" da sua mão, Deck e/ou Cemitério com a face para cima no seu campo e, depois, você pode revelar 1 monstro \"Besta Sagrada\" de Nível 10 na sua mão e, depois, coloque 1 \"Paraíso Caído das Bestas Sagradas\" do seu Deck com a face para cima na sua Zona de Campo. Durante a Fase Final do seu oponente, se este card estiver no seu Cemitério: você pode adicioná-lo à sua mão. Você só pode usar cada efeito de \"Fogo Celeste da Besta Sagrada\" uma vez por turno."
+ },
+ "Solemn Report": {
+  "name": "Relato Solene",
+  "effect": "Você pode ativar este card no turno em que ele foi Baixado, revelando 1 outra Armadilha Baixada que você controla. Quando um Card de Magia/Armadilha for ativado: ative 1 destes efeitos;\n● Pague 1500 PV; negue a ativação e, se isso acontecer, destrua esse card e, se isso acontecer, pelo resto deste turno, nenhum jogador pode ativar cards, ou os efeitos de cards, com o mesmo nome original dele.\n● Pague 3000 PV; negue a ativação e, se isso acontecer, bana esse card e, depois, seu oponente bane todos os cards com o mesmo nome original dele da mão e do Deck dele."
+ },
+ "Spiritual Power Recovery Potion": {
+  "name": "Poção de Recuperação do Poder Espiritual",
+  "effect": "(Este card é sempre tratado como um card \"Possuído\".)\nBana qualquer número de monstros Mago e/ou Magias do seu Cemitério; todos os monstros que você controla no momento ganham 200 de ATK para cada card banido desta forma e, se isso acontecer, você ganha 400 PV para cada card banido desta forma. Durante sua Fase Principal: você pode banir este card do seu Cemitério; Invoque por Invocação-Especial qualquer número de monstros Mago com Atributos diferentes da sua mão. Você só pode usar 1 efeito de \"Poção de Recuperação do Poder Espiritual\" por turno, e apenas uma vez naquele turno."
+ },
+ "Stardust Dragon - Victim Sanctuary": {
+  "name": "Dragão da Poeira Estelar - Santuário da Vítima",
+  "effect": "1 Regulador + 1+ monstros não-Reguladores\nQuando seu oponente ativar um card ou efeito em resposta à ativação do seu card ou efeito (Efeito Rápido): você pode oferecer este card como Tributo; negue esse efeito do oponente e, se isso acontecer, destrua esse card. Se um ou mais monstros em sua posse foram oferecidos como Tributo neste turno (Efeito Rápido): você pode banir este card do seu Cemitério; Invoque por Invocação-Especial 1 Monstro Sincro \"Poeira Estelar\" do seu Deck Adicional. Você só pode usar cada efeito de \"Dragão da Poeira Estelar - Santuário da Vítima\" uma vez por turno, e não pode ativar mais de 1 na mesma Corrente."
+ },
+ "Starjunk Synchron": {
+  "name": "Sincron Sucata Estelar",
+  "effect": "Para uma Invocação-Sincro, você pode substituir qualquer 1 Regulador \"Sincron\" por este card. Você só pode usar cada um dos seguintes efeitos de \"Sincron Sucata Estelar\" uma vez por turno. Se este card estiver na sua mão: você pode escolher 1 monstro de Nível 2 ou menor no seu Cemitério; Invoque este card por Invocação-Especial e, se isso acontecer, Invoque esse monstro por Invocação-Especial, mas negue os efeitos dele e, além disso, você não pode Invocar por Invocação-Especial do Deck Adicional pelo resto deste turno, exceto Monstros Sincro. Você pode banir este card do seu Cemitério; \"Guerreiro Sucata\" que você controla não pode ser destruído por efeitos de card do seu oponente neste turno."
+ },
+ "Starving Venom Fusion Dragon of the Four Heavenly Dragons": {
+  "name": "Dragão Fusão de Peçonha Insaciável dos Quatro Dragões Celestiais",
+  "effect": "2 monstros de TREVAS no campo\n(Este card é sempre tratado como um card \"Predaplanta\".)\nSe este card for Invocado por Invocação-Especial: você pode escolher 1 outro monstro com a face para cima no campo; mude o ATK dele para 0, negue os efeitos dele e, além disso, ele se torna de TREVAS. Quando seu oponente ativar um card ou efeito (Efeito Rápido): você pode Invocar por Invocação-Fusão 1 Monstro de Fusão de TREVAS do seu Deck Adicional, usando monstros de TREVAS em qualquer campo, incluindo este card. Você só pode usar cada efeito de \"Dragão Fusão de Peçonha Insaciável dos Quatro Dragões Celestiais\" uma vez por turno."
+ },
+ "Starving Venom Wing Dragon": {
+  "name": "Dragão Alado de Peçonha Insaciável",
+  "effect": "1 Monstro de Fusão + 1 monstro \"Asas Transparentes\"\nUma vez por turno, se seu oponente Invocar um ou mais monstros por Invocação-Especial com a face para cima (exceto durante a Etapa de Dano): você pode escolher 1 deles; até o final deste turno, este card ganha ATK igual ao desse monstro e, se isso acontecer, negue os efeitos desse monstro. Uma vez por turno, quando outro card ou efeito for ativado no campo (Efeito Rápido): você pode destruir 1 card no campo. Se este card na Zona de Monstros for destruído: você pode colocar este card na sua Zona de Pêndulo.",
+  "pendulumEffect": "Cada vez que um ou mais monstros forem Invocados por Invocação-Especial no campo do seu oponente, coloque 1 Marcador de Predador em cada um deles e, se isso acontecer, qualquer um desses monstros que seja de Nível 2 ou maior se torna Nível 1 enquanto tiver um Marcador de Predador."
+ },
+ "Stealth Angecradle": {
+  "name": "Angecradle Furtivo",
+  "effect": "Uma entidade misteriosa conhecida como \"o anjo que traz a salvação às almas hereges\". A única coisa que resta depois que \"aquilo\" passa é o silêncio eterno... Ange Passe."
+ },
+ "Stellarnova Bonds": {
+  "name": "Laços Estelarnova",
+  "effect": "Ative 1 destes efeitos e, além disso, você não pode Invocar por Invocação-Especial do Deck Adicional pelo resto deste turno, exceto Monstros Xyz.\n● Descarte 1 card e, se isso acontecer, Invoque por Invocação-Especial 1 monstro \"tellarknight\" ou \"Constelar\" do seu Deck com um Tipo diferente dos monstros que você controla.\n● Escolha monstros com a face para cima que seu oponente controla, até o número de monstros \"tellarknight\" e \"Constelar\" que você controla; negue os efeitos deles até o final deste turno.\nVocê só pode ativar 1 \"Laços Estelarnova\" por turno."
+ }
+}

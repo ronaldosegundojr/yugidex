@@ -1,0 +1,204 @@
+{
+ "Apex Polymerization": {
+  "name": "Polimerização Ápice",
+  "effect": "Nenhum jogador pode ativar cards ou efeitos em resposta à ativação deste card. Pague 2000 PV e, depois, escolha 1 Monstro de Efeito no campo; Invoque por Invocação-Especial 1 monstro do seu Deck Adicional com o mesmo Tipo e Atributo, mas com Nível diferente (seus efeitos são negados) e, depois, aplique 1 destes efeitos.\n● Invoque por Invocação-Fusão 1 Monstro de Fusão do seu Deck Adicional, usando o monstro Invocado e o monstro escolhido.\n● Envie o monstro Invocado para o Cemitério.\nVocê só pode ativar 1 \"Polimerização Ápice\" por turno."
+ },
+ "Archfiend Usurpation": {
+  "name": "Usurpação do Arquidemônio",
+  "effect": "Ative 1 destes efeitos;\n● Baixe 1 Armadilha \"Arquidemônio\" do seu Deck ou Cemitério. Ela pode ser ativada neste turno.\n● Invoque por Invocação-Ritual 1 Monstro de Ritual \"Arquidemônio\" da sua mão ou do seu Deck Adicional com a face para cima, oferecendo como Tributo monstros da sua mão ou campo cuja soma dos Níveis seja igual ou exceda o Nível dele.\nVocê só pode ativar 1 \"Usurpação do Arquidemônio\" por turno."
+ },
+ "Armament Reincarnation": {
+  "name": "Reencarnação do Armamento",
+  "effect": "Invoque por Invocação-Especial \"Fichas de Reencarnação do Armamento\" (Guerreiro/LUZ/Nível 1/ATK 500/DEF 500) até o número de Magias de Equipamento, e Armadilhas com um efeito que as equipa a um monstro, no seu Cemitério e, depois, você pode destruir o máximo possível de cards na sua Zona de Magias & Armadilhas, incluindo este card e, depois, Baixe o máximo possível de Magias de Equipamento, e Armadilhas com um efeito que as equipa a um monstro, do seu Cemitério. Essas Armadilhas podem ser ativadas neste turno. Pelo resto deste turno, você não pode Invocar por Invocação-Especial."
+ },
+ "Artmage Impasto -Recapture-": {
+  "name": "Impasto de Artmage -Recaptura-",
+  "effect": "Se você controlar um monstro \"Artmage\", você pode ativar este card no turno em que ele foi Baixado. Quando seu oponente ativar um efeito de monstro: bana 1 Monstro de Fusão que você controla (até a Fase Final) e, se isso acontecer, negue a ativação e, se isso acontecer, destrua esse card e, depois, se você tiver 3 ou mais Tipos de Monstro diferentes no seu campo, você pode devolver todas as Magias/Armadilhas que seu oponente controla para a mão. Você só pode ativar 1 \"Impasto de Artmage -Recaptura-\" por turno."
+ },
+ "Assault Blackwing - Kusanagi the Gathering Storm": {
+  "name": "Asanegra Agressor - Kusanagi, a Tempestade Iminente",
+  "effect": "1 Regulador + 1+ monstros não-Reguladores\nSe este card for Invocado por Invocação-Sincro usando um monstro \"Asanegra\" como matéria, ele é tratado como um Regulador enquanto estiver com a face para cima no campo. Depois que este card for Invocado por Invocação-Sincro, pelo resto deste turno, ele ganha ATK igual ao ATK original combinado dos Monstros Sincro usados como matéria dele. Pode atacar todos os monstros do seu oponente, uma vez cada. Se este card atacar um monstro em Posição de Defesa, cause dano de batalha perfurante ao seu oponente."
+ },
+ "Assault Sonic Warrior": {
+  "name": "Guerreiro Sônico Agressor",
+  "effect": "Se você controlar \"Guerreiro Sucata\", \"Ativar Modo de Ataque\" ou um card que mencione qualquer um desses cards: você pode Invocar este card por Invocação-Especial da sua mão. Se este card for Invocado por Invocação-Normal ou Especial: você pode adicionar 1 monstro \"Sincron\" ou 1 \"Ativar Modo de Ataque\" do seu Deck à sua mão. Se este card for enviado para o Cemitério como Matéria de Sincro: você pode fazer todos os monstros que você controla ganharem 500 de ATK, pelo resto deste turno. Você só pode usar cada efeito de \"Guerreiro Sônico Agressor\" uma vez por turno."
+ },
+ "Astrograph Sorcerer, the Star Magician": {
+  "name": "Feiticeiro Astrógrafo, o Mago Estelar",
+  "effect": "Se um ou mais Cards de Monstro com a face para cima que você controla forem destruídos em batalha ou por efeito de card: você pode Invocar este card por Invocação-Especial da sua mão e, depois, você pode Invocar por Invocação-Especial 1 desses monstros destruídos do seu Cemitério ou do seu Deck Adicional com a face para cima. Durante a Fase Principal (Efeito Rápido): você pode oferecer este card como Tributo e, depois, você pode Invocar por Invocação-Fusão 1 Monstro de Fusão Dragão do seu Deck Adicional, embaralhando no Deck as matérias dele do seu campo e/ou do seu Deck Adicional com a face para cima. Você só pode usar cada efeito de \"Feiticeiro Astrógrafo, o Mago Estelar\" uma vez por turno.",
+  "pendulumEffect": "Durante sua Fase Principal: você pode destruir este card e, se isso acontecer, coloque 1 Monstro Pêndulo com Escala Pêndulo 1 da sua mão ou Deck na sua Zona de Pêndulo, exceto \"Feiticeiro Astrógrafo, o Mago Estelar\", mas ele não pode ativar seus Efeitos de Pêndulo neste turno. Você só pode usar este efeito de \"Feiticeiro Astrógrafo, o Mago Estelar\" uma vez por turno."
+ },
+ "Astrolasma Urania": {
+  "name": "Astrolasma Urânia",
+  "effect": "Você pode Invocar este card por Invocação-Especial (da sua mão) devolvendo até 2 monstros que você controla para a mão. Você só pode Invocar \"Astrolasma Urânia\" por Invocação-Especial uma vez por turno desta forma. Você só pode usar cada um dos seguintes efeitos de \"Astrolasma Urânia\" uma vez por turno. Se este card for Invocado por Invocação-Especial: você pode revelar qualquer número de monstros com Níveis diferentes na sua mão e, depois, escolher essa mesma quantidade de cards com a face para cima que seu oponente controla; negue os efeitos deles. Se este card no campo for destruído por efeito de card e enviado para o Cemitério: você pode adicionar este card à sua mão."
+ },
+ "Bayt'al-Hecahands": {
+  "name": "Bayt'al-Hecamãos",
+  "effect": "Você pode oferecer como Tributo 1 monstro que você controla que seja um monstro \"Hecamãos\" ou um monstro que pertença ao seu oponente; assuma o controle de 1 monstro que seu oponente controla. Você só pode usar este efeito de \"Bayt'al-Hecamãos\" uma vez por turno. Uma vez por turno, durante sua Fase Final: envie 1 card que você controla para o Cemitério."
+ },
+ "Black Chaos the Dark Chaos Magician": {
+  "name": "Caos Negro, o Mago do Caos Sombrio",
+  "effect": "Você pode Invocar este card por Invocação-Ritual com \"Ritual de Luz e Trevas\". Não é afetado pelos efeitos ativados do seu oponente, a menos que eles escolham este card como alvo. Magias/Armadilhas que você controla não podem ser destruídas, nem banidas, por efeitos de card do seu oponente. Você só pode usar cada um dos seguintes efeitos de \"Caos Negro, o Mago do Caos Sombrio\" uma vez por turno. Se este card for Invocado por Invocação-Especial: você pode adicionar 1 Magia do seu Cemitério à sua mão. Você pode escolher 1 card que seu oponente controla; bana-o (com a face para baixo)."
+ },
+ "Black Chaos the Ultimate Magical Swordsman": {
+  "name": "Caos Negro, o Espadachim Mágico Supremo",
+  "effect": "Não pode ser Invocado por Invocação-Normal/Baixado. Deve ser Invocado por Invocação-Especial (da sua mão) embaralhando no Deck 1 Monstro de Ritual (Mago ou Guerreiro) da sua mão ou Cemitério. Você só pode Invocar \"Caos Negro, o Espadachim Mágico Supremo\" por Invocação-Especial uma vez por turno desta forma. Você pode descartar este card; coloque 1 Armadilha Contínua que mencione \"Ritual de Luz e Trevas\" do seu Deck ou Cemitério, com a face para cima no seu campo. Não é afetado pelos efeitos ativados do seu oponente enquanto você tiver uma Magia de Ritual no seu Cemitério. Uma vez por turno: você pode banir 2 cards que seu oponente controla."
+ },
+ "Black Jack the Shadow-Armored Knight": {
+  "name": "Valete Negro, o Cavaleiro da Armadura Sombria",
+  "effect": "1 Regulador + 1+ monstros não-Reguladores\nNão pode ser destruído em batalha. Cada vez que um ou mais cards forem colocados na Zona de Magias & Armadilhas do seu oponente: escave cards do topo do seu Deck até escavar um monstro, equipe-o a este card como uma Magia de Equipamento e, além disso, coloque o resto no fundo do Deck em qualquer ordem. Ganha ATK/DEF igual à soma dos Níveis dos monstros equipados a este card x 300. Se a soma dos Níveis dos monstros equipados a este card for maior que 21, destrua este card."
+ },
+ "Black Luster Soldier - Soldier of Light and Darkness": {
+  "name": "Soldado do Lustro Negro - Soldado da Luz e das Trevas",
+  "effect": "Você pode Invocar este card por Invocação-Ritual com \"Ritual de Luz e Trevas\". Não pode ser destruído em batalha. Não é afetado pelos efeitos ativados do seu oponente, a menos que eles escolham este card como alvo. Você só pode usar cada um dos seguintes efeitos de \"Soldado do Lustro Negro - Soldado da Luz e das Trevas\" uma vez por turno. Se este card for Invocado por Invocação-Especial: você pode escolher 1 card que seu oponente controla; bana-o. Quando este card destruir um monstro do oponente em batalha: você pode fazer este card ganhar 1500 de ATK e, se isso acontecer, ele pode fazer um segundo ataque seguido."
+ },
+ "Black Rose Dragon/Assault Mode": {
+  "name": "Dragão da Rosa Negra/Modo de Ataque",
+  "effect": "Não pode ser Invocado por Invocação-Normal/Baixado. Deve ser Invocado por Invocação-Especial com \"Ativar Modo de Ataque\". Se este card for destruído: você pode Invocar por Invocação-Especial 1 \"Dragão da Rosa Negra\" do seu Cemitério. Você só pode usar cada um dos seguintes efeitos de \"Dragão da Rosa Negra/Modo de Ataque\" uma vez por turno. Você pode revelar este card na sua mão; embaralhe-o no Deck e, se isso acontecer, mude o ATK de 1 monstro com a face para cima no campo para 0. Se este card for Invocado por Invocação-Especial, ou se um ou mais monstros forem Invocados por Invocação-Especial no campo do seu oponente: você pode destruir todos os cards no campo."
+ },
+ "Blitzclique - Alternator": {
+  "name": "Blitzclique - Alternador",
+  "effect": "Os monstros que seu oponente controla perdem 300 de ATK/DEF para cada monstro Trovão que você controla. Você só pode usar cada um dos seguintes efeitos de \"Blitzclique - Alternador\" uma vez por turno. Você pode embaralhar no Deck 1 outro card \"Blitzclique\" da sua mão ou campo com a face para cima; adicione 1 monstro Trovão com um nome diferente do seu Deck à sua mão. Você pode banir este card do seu Cemitério; adicione 1 Magia \"Blitzclique\" ou \"Kowloon, Cidadela do Céu\" do seu Deck à sua mão."
+ },
+ "Blitzclique - Breakaway": {
+  "name": "Blitzclique - Ruptura",
+  "effect": "Ative 1 destes efeitos;\n● Coloque 1 Armadilha Contínua \"Blitzclique\" do seu Deck com a face para cima no seu campo.\n● Devolva 1 monstro Trovão que você controla para a mão e, depois, escolha 1 card no campo; destrua-o.\nSe um ou mais cards forem destruídos pelo efeito do seu card \"Blitzclique\", enquanto este card estiver no seu Cemitério: você pode adicionar este card à sua mão. Você só pode usar cada efeito de \"Blitzclique - Ruptura\" uma vez por turno."
+ },
+ "Blitzclique - Return Stroke": {
+  "name": "Blitzclique - Descarga de Retorno",
+  "effect": "Monstros \"Blitzclique\" que você controla não podem ser destruídos por efeitos de card do seu oponente. Você só pode usar cada um dos seguintes efeitos de \"Blitzclique - Descarga de Retorno\" uma vez por turno. Quando seu oponente ativar um Card de Magia ou efeito: você pode devolver 1 monstro \"Blitzclique\" que você controla para a mão; negue esse efeito e, se isso acontecer, destrua esse card. Você pode banir este card do seu Cemitério e, depois, escolher 1 monstro \"Blitzclique\" no seu campo ou Cemitério; devolva-o para a mão."
+ },
+ "Blitzclique - Stepped Leader": {
+  "name": "Blitzclique - Líder Escalonado",
+  "effect": "Se um ou mais cards forem destruídos pelo efeito do seu card \"Blitzclique\": você pode escolher 1 monstro Trovão no seu Cemitério; adicione-o à sua mão. Durante sua Fase Principal: você pode Invocar por Invocação-Especial 1 monstro Trovão da sua mão e, depois, destrua este card. Se um ou mais cards forem destruídos pelo efeito do seu card \"Blitzclique\", enquanto este card estiver no seu Cemitério: você pode adicionar este card à sua mão. Você só pode usar cada efeito de \"Blitzclique - Líder Escalonado\" uma vez por turno."
+ },
+ "Blue-Eyes Toon Ultimate Dragon": {
+  "name": "Dragão Toon Supremo de Olhos Azuis",
+  "effect": "\"Dragão Toon de Olhos Azuis\" + 2 monstros Toon\nDeve ser Invocado por Invocação-Especial (do seu Deck Adicional) embaralhando os cards acima da sua mão, campo e/ou Cemitério no Deck/Deck Adicional. Seus monstros Toon podem atacar diretamente. Uma vez por turno: você pode adicionar 1 card \"Toon\", ou 1 card que mencione o nome de um card \"Toon\", do seu Cemitério à sua mão. Durante o cálculo de dano, se seu monstro Toon for atacado: você pode bani-lo até o final da Etapa de Dano."
+ },
+ "Blue-Eyes White Dragon, the White Phantom Beast": {
+  "name": "Dragão Branco de Olhos Azuis, a Besta Fantasma Branca",
+  "effect": "Quando um card ou efeito for ativado e escolher este card no campo como alvo (Efeito Rápido): você pode descartar 1 card; negue esse efeito. Você só pode usar cada um dos seguintes efeitos de \"Dragão Branco de Olhos Azuis, a Besta Fantasma Branca\" uma vez por turno. Quando este card for adicionado do Deck à sua mão, ou seu monstro for destruído em batalha: você pode revelar este card na sua mão; Invoque-o por Invocação-Especial. Se este card for Invocado por Invocação-Especial da mão ou do Deck: você pode destruir todos os monstros que seu oponente controla e, além disso, você não pode atacar diretamente pelo resto deste turno, exceto com monstros \"Olhos Azuis\"."
+ },
+ "Borreload Liberator Dragon": {
+  "name": "Dragão Libertador Recarregável",
+  "effect": "3+ Monstros de Efeito\nVocê só pode Invocar \"Dragão Libertador Recarregável\" por Invocação-Especial uma vez por turno. Uma vez por turno, durante a Fase de Batalha (Efeito Rápido): você pode colocar 1 monstro que seu oponente controla em uma zona para a qual este card aponta e assumir o controle dele. Seu oponente não pode ativar cards ou efeitos em resposta à ativação deste efeito. Uma vez por Corrente, se este card estiver no seu Cemitério (Efeito Rápido): você pode escolher 1 monstro que você controla; destrua-o e, se isso acontecer, Invoque este card por Invocação-Especial."
+ },
+ "Breachborrel Dragon": {
+  "name": "Dragão Callibre da Brecha",
+  "effect": "2 monstros Dragão de TREVAS, incluindo um monstro \"Foguette\"\nSe este card for Invocado por Invocação-Link: você pode adicionar 1 Magia/Armadilha \"Callibre\" do seu Deck à sua mão. (Efeito Rápido): você pode escolher 1 monstro de TREVAS que você controla; ele ganha 500 de ATK ou, se ele não estiver mais no campo, em vez disso, você pode Invocar por Invocação-Especial 1 monstro \"Foguette\" do seu Deck em Posição de Defesa. Você só pode usar cada efeito de \"Dragão Callibre da Brecha\" uma vez por turno."
+ },
+ "Breeze the Electrovore of Rkunas": {
+  "name": "Brisa, o Eletrívoro de Rkunas",
+  "effect": "Um cão misterioso que emite luz por um breve momento ao liberar sua própria energia vital. Depois de testemunhá-lo, sua imagem adorável fica gravada na sua mente e nunca mais o deixa."
+ },
+ "Champion's Pulse": {
+  "name": "Pulso do Campeão",
+  "effect": "Ative 1 destes efeitos;\n● Durante a Fase de Batalha do seu oponente: seu oponente ganha 1000 PV e, depois, encerre a Fase de Batalha.\n● Quando seu oponente ativar um efeito de monstro enquanto controlar mais cards do que você: Invoque por Invocação-Especial 1 \"Dragão Vermelho Arquidemônio\" ou \"Abrasador Dragão Vermelho Arquidemônio\" do seu Deck Adicional ou Cemitério e, se isso acontecer, negue esse efeito ativado e, se isso acontecer, destrua esse monstro.\nVocê só pode ativar 1 \"Pulso do Campeão\" por turno."
+ },
+ "Chaos End Ruler - Ruler of the Beginning and the End": {
+  "name": "Soberano do Fim do Caos - Soberano do Início e do Fim",
+  "effect": "Não pode ser Invocado por Invocação-Normal/Baixado. Deve ser Invocado por Invocação-Especial (da sua mão) banindo 1 monstro Guerreiro de LUZ e 1 monstro Demônio de TREVAS do seu Cemitério. A Invocação-Especial deste card não pode ser negada. Nenhum jogador pode ativar cards ou efeitos quando este card for Invocado por Invocação-Especial. Se você controlar este card que foi Invocado da sua própria forma: você pode pagar 1000 PV; bana o máximo possível de cards do campo e do Cemitério do seu oponente e, depois, cause 500 de dano ao seu oponente para cada card banido por este efeito. Você só pode usar este efeito de \"Soberano do Fim do Caos - Soberano do Início e do Fim\" uma vez por turno."
+ },
+ "Chaos Hats": {
+  "name": "Chapéus do Caos",
+  "effect": "Quando seu oponente ativar um efeito de monstro, ou um Card de Magia/Armadilha Normal: escolha 3 Magias/Armadilhas com nomes diferentes entre si do seu Deck e 1 monstro na sua Zona de Monstros Principal que mencione \"Ritual de Luz e Trevas\". Invoque por Invocação-Especial as Magias/Armadilhas escolhidas em Posição de Defesa com a face para baixo como Monstros Normais (Mago/TREVAS/Nível 8/ATK 0/DEF 0) e os nomes delas se tornam \"Chapéus do Caos\" (mesmo com a face para baixo), Baixe o monstro escolhido e embaralhe-os no campo e, depois, o efeito ativado do seu oponente se torna \"Destrua 1 monstro em Posição de Defesa com a face para baixo que seu oponente controla\"."
+ },
+ "Charmer Quartet in Bloom": {
+  "name": "Quarteto de Encantadoras em Flor",
+  "effect": "2+ monstros\nGanha 300 de ATK para cada Atributo diferente no campo. Uma vez, enquanto este card estiver com a face para cima no campo, durante a Fase Principal (Efeito Rápido): você pode escolher 2 monstros no seu Cemitério com o mesmo Atributo mas Tipos diferentes, ou com o mesmo Tipo mas Atributos diferentes; Invoque ambos por Invocação-Especial e, além disso, até o final do próximo turno, este card e os monstros Invocados por Invocação-Especial não podem ser usados como matéria para uma Invocação-Fusão, Sincro, Xyz ou Link. Você só pode usar este efeito de \"Quarteto de Encantadoras em Flor\" uma vez por turno."
+ },
+ "Cherubidamn Irisfiel": {
+  "name": "Querubidano Irisfiel",
+  "effect": "2 monstros de Nível 8\nUma vez por turno, você também pode Invocar \"Querubidano Irisfiel\" por Invocação-Xyz usando 1 Monstro Xyz que você controla que não tenha ativado seu efeito na Zona de Monstros neste turno (transfira as matérias dele). Se este card for Invocado por Invocação-Xyz: você pode ativar este efeito; neste turno, os Monstros Xyz que você controla ganham ATK igual à sua própria Classe x 100, apenas durante a Fase de Batalha. Se este card for ser destruído em batalha ou por efeito de card, em vez disso, você pode desassociar 1 matéria de um monstro que você controla. Você só pode usar este efeito de \"Querubidano Irisfiel\" uma vez por turno."
+ },
+ "Chronicler of Fairy Tail Tales": {
+  "name": "Cronista dos Contos da Cauda de Fadas",
+  "effect": "1 monstro \"Cauda de Fadas\" de LUZ + 1 monstro Mago\nSeus monstros \"Cauda de Fadas\" não podem ser destruídos em batalha. Você só pode usar cada um dos seguintes efeitos de \"Cronista dos Contos da Cauda de Fadas\" uma vez por turno. Se este card for Invocado por Invocação-Fusão usando \"Príncipe Fada\" como matéria: você pode destruir o máximo possível de cards que seu oponente controla e, se isso acontecer, cause 500 de dano ao seu oponente para cada card destruído. Quando seu oponente ativar um card ou efeito (Efeito Rápido): você pode banir 1 card \"Cauda de Fadas\" da sua mão ou Cemitério, exceto \"Contos da Cauda de Fadas\"; negue a ativação e, se isso acontecer, destrua esse card."
+ },
+ "Clear Wing Synchro Dragon of the Four Heavenly Dragons": {
+  "name": "Dragão Sincro de Asas Transparentes dos Quatro Dragões Celestiais",
+  "effect": "1 Regulador + 1+ monstros não-Reguladores\n(Este card é sempre tratado como um card \"Velocidaroide\".)\nSe este card for Invocado por Invocação-Especial: você pode destruir 1 Monstro de Efeito que seu oponente controla e, se isso acontecer, este card ganha ATK igual ao ATK original desse monstro. Quando seu oponente ativar um card ou efeito (Efeito Rápido): você pode Invocar por Invocação-Especial 1 Regulador de VENTO de Nível 4 ou menor da sua mão ou Cemitério (mas negue os efeitos dele) e, depois, imediatamente após este efeito ser resolvido, você pode Invocar por Invocação-Sincro 1 Monstro Sincro de VENTO. Você só pode usar cada efeito de \"Dragão Sincro de Asas Transparentes dos Quatro Dragões Celestiais\" uma vez por turno."
+ },
+ "Clown Clan \"Finale\"": {
+  "name": "Clown Clan \"Finale\"",
+  "effect": "Se você controlar um monstro Invocado por Invocação-Tributo: descarte qualquer número de cards e, depois, escolha essa mesma quantidade de cards com a face para cima no campo; destrua-os. Você pode banir este card do seu Cemitério e oferecer como Tributo 1 Monstro de Ritual, Fusão, Sincro, Xyz, Pêndulo ou Link da sua mão ou campo; adicione à sua mão 1 monstro \"Clown Clan\" do seu Deck ou Cemitério cujo Nível/Classe/Valor Link original não seja igual ao do monstro oferecido como Tributo. Você só pode usar cada efeito de \"Clown Clan \"Finale\"\" uma vez por turno."
+ },
+ "Clown Clan \"Malabarism\"": {
+  "name": "Clown Clan \"Malabarismo\"",
+  "effect": "Invoque por Invocação-Especial até 2 monstros \"Clown Clan\" do seu Deck e/ou Deck Adicional, ignorando as condições de Invocação deles e, além disso, você não pode ativar os efeitos de monstros Invocados por Invocação-Especial do Deck ou do Deck Adicional até o final do próximo turno após este card ser resolvido. Durante sua Fase Principal, se este card estiver no seu Cemitério, exceto no turno em que foi enviado para lá: você pode bani-lo e oferecer como Tributo 1 monstro da sua mão ou campo e, depois, escolher 1 card no campo; devolva-o para a mão. Você só pode usar cada efeito de \"Clown Clan \"Malabarismo\"\" uma vez por turno."
+ },
+ "Clown Clan \"Matinee\"": {
+  "name": "Clown Clan \"Matinê\"",
+  "effect": "Durante sua Fase Principal: você pode Invocar por Invocação-Especial 1 monstro \"Clown Clan\" do seu Deck ou Deck Adicional, ignorando as condições de Invocação dele e, além disso, você não pode ativar os efeitos de monstros Invocados por Invocação-Especial do Deck ou do Deck Adicional até o final do próximo turno. Durante a Fase Final: você pode comprar cards igual ao número de tipos de card de monstro (Ritual, Fusão, Sincro, Xyz, Pêndulo, Link) oferecidos como Tributo neste turno e, depois, você pode Baixar 1 Magia/Armadilha da sua mão. Você só pode usar cada efeito de \"Clown Clan \"Matinê\"\" uma vez por turno."
+ },
+ "Clown Clan \"New Face\"": {
+  "name": "Clown Clan \"Rosto Novo\"",
+  "effect": "Durante a Fase de Apoio: você pode embaralhar no Deck 3 cards \"Clown Clan\" do seu Cemitério e/ou que estejam banidos e, depois, compre 1 card. Se você Invocar um monstro por Invocação-Tributo: você pode escolher outras Magias/Armadilhas no campo, até o número de monstros oferecidos como Tributo para a Invocação-Tributo dele; destrua-as. Se este card for enviado para o Cemitério, exceto do campo: você pode colocar este card com a face para cima no seu campo. Você só pode usar cada efeito de \"Clown Clan \"Rosto Novo\"\" uma vez por turno."
+ },
+ "Clown Clan \"Rehearsal\"": {
+  "name": "Clown Clan \"Ensaio\"",
+  "effect": "Ofereça como Tributo 1 monstro da sua mão ou campo; adicione 1 \"Clown Clan Cara-Branca\" e 1 Magia/Armadilha \"Clown Clan\" do seu Deck à sua mão, exceto \"Clown Clan \"Ensaio\"\". Você pode banir este card do seu Cemitério; Invoque por Invocação-Ritual 1 Monstro de Ritual \"Clown Clan\" da sua mão, oferecendo como Tributo monstros da sua mão ou campo cuja soma dos Níveis seja igual ou exceda o Nível dele. Você só pode usar cada efeito de \"Clown Clan \"Ensaio\"\" uma vez por turno."
+ },
+ "Clown Clan \"Soiree\"": {
+  "name": "Clown Clan \"Sarau\"",
+  "effect": "Ative 1 destes efeitos (mas você só pode usar cada um destes efeitos de \"Clown Clan \"Sarau\"\" uma vez por turno); você não pode ativar os efeitos de monstros Invocados por Invocação-Especial do Deck ou do Deck Adicional até o final do próximo turno após este card ser resolvido.\n● Invoque por Invocação-Especial até 2 monstros \"Clown Clan\" do seu Deck e/ou Deck Adicional, ignorando as condições de Invocação deles.\n● Adicione 1 monstro \"Clown Clan\" do seu Deck à sua mão.\nDurante a Fase Principal: você pode banir este card do seu Cemitério; imediatamente após este efeito ser resolvido, Invoque por Invocação-Tributo 1 monstro \"Clown Clan\" com a face para cima."
+ },
+ "Clown Clan Devils": {
+  "name": "Clown Clan Diabretes",
+  "effect": "2 monstros de Nível 3\nMonstros Invocados por Invocação-Tributo que você controla ganham 1000 de ATK. Se este card for oferecido como Tributo: você pode ativar 1 destes efeitos (mas você só pode usar cada um destes efeitos de \"Clown Clan Diabretes\" uma vez por turno);\n● Devolva todos os Monstros Xyz no campo e nos Cemitérios para o Deck Adicional.\n● Baixe 1 Magia \"Clown Clan\" do seu Deck."
+ },
+ "Clown Clan Diablo": {
+  "name": "Clown Clan Diablo",
+  "effect": "2 monstros com o mesmo Atributo, mas Tipos diferentes\nSe seu monstro Invocado por Invocação-Tributo atacar um monstro em Posição de Defesa, cause o dobro de dano de batalha perfurante ao seu oponente. Se este card for oferecido como Tributo: você pode ativar 1 destes efeitos (mas você só pode usar cada um destes efeitos de \"Clown Clan Diablo\" uma vez por turno);\n● Devolva todos os Monstros de Fusão no campo e nos Cemitérios para o Deck Adicional.\n● Baixe 1 Armadilha \"Clown Clan\" do seu Deck."
+ },
+ "Clown Clan Drish": {
+  "name": "Clown Clan Drish",
+  "effect": "2 Monstros de Ritual, Fusão, Sincro, Xyz e/ou Pêndulo\nSeus monstros Invocados por Invocação-Tributo podem fazer um segundo ataque durante cada Fase de Batalha. Se este card for oferecido como Tributo: você pode ativar 1 destes efeitos (mas você só pode usar cada um destes efeitos de \"Clown Clan Drish\" uma vez por turno);\n● Devolva todos os Monstros Link no campo e nos Cemitérios para o Deck Adicional.\n● Cada jogador embaralha a mão inteira no Deck e, depois, compra o mesmo número de cards que embaralhou."
+ },
+ "Clown Clan Flair": {
+  "name": "Clown Clan Floreio",
+  "effect": "Você pode Invocar este card por Invocação-Ritual com um card \"Clown Clan\". Você pode revelar este card na sua mão; adicione 1 card \"Clown Clan\" do seu Deck à sua mão, exceto um Monstro de Ritual e, depois, descarte 1 card. Você só pode usar este efeito de \"Clown Clan Floreio\" uma vez por turno. Se este card for oferecido como Tributo: você pode ativar 1 destes efeitos (mas você só pode usar cada um destes efeitos de \"Clown Clan Floreio\" uma vez por turno);\n● Embaralhe todos os Monstros de Ritual no campo e nos Cemitérios no Deck.\n● Mude 1 Monstro de Efeito no campo para Posição de Defesa com a face para baixo."
+ },
+ "Clown Clan Hat": {
+  "name": "Clown Clan Chapéu",
+  "effect": "Os monstros que seu oponente controla perdem 1500 de DEF enquanto você controlar um monstro Invocado por Invocação-Tributo. Se este card for oferecido como Tributo: você pode ativar 1 destes efeitos (mas você só pode usar cada um destes efeitos de \"Clown Clan Chapéu\" uma vez por turno);\n● Embaralhe no Deck todos os Monstros Pêndulo no campo e com a face para cima nos Decks Adicionais.\n● Invoque por Invocação-Especial 1 monstro \"Clown Clan\" não-Pêndulo do seu Deck ou Deck Adicional, ignorando as condições de Invocação dele.",
+  "pendulumEffect": "Durante sua Fase Principal: você pode enviar 1 card \"Clown Clan\" do seu Deck para o Cemitério, exceto um Monstro Pêndulo e, se isso acontecer, Invoque este card por Invocação-Especial e, além disso, você não pode ativar os efeitos de monstros Invocados por Invocação-Especial do Deck ou do Deck Adicional até o final do próximo turno. Você só pode usar este efeito de \"Clown Clan Chapéu\" uma vez por turno."
+ },
+ "Clown Clan Meteor": {
+  "name": "Clown Clan Meteoro",
+  "effect": "1 Regulador + 1+ monstros não-Reguladores\nSeu oponente não pode ativar cards ou efeitos quando seu monstro for Invocado por Invocação-Tributo. Se este card for oferecido como Tributo: você pode ativar 1 destes efeitos (mas você só pode usar cada um destes efeitos de \"Clown Clan Meteoro\" uma vez por turno);\n● Devolva todos os Monstros Sincro no campo e nos Cemitérios para o Deck Adicional.\n● Escolha 1 card \"Clown Clan\" no seu Cemitério, exceto \"Clown Clan Meteoro\"; adicione-o à sua mão."
+ },
+ "Clown Clan Whiteface": {
+  "name": "Clown Clan Cara-Branca",
+  "effect": "Você pode Invocar este card por Invocação-Tributo com a face para cima oferecendo como Tributo 1 Monstro de Ritual, Fusão, Sincro, Xyz, Pêndulo ou Link. Se este card for Invocado por Invocação-Tributo: você pode ativar 1 destes efeitos (mas você só pode usar cada um destes efeitos de \"Clown Clan Cara-Branca\" uma vez por turno);\n● Compre cards igual ao número de monstros oferecidos como Tributo para a Invocação-Tributo dele.\n● Negue os efeitos de cards com a face para cima que seu oponente controla, igual ao número de monstros oferecidos como Tributo para a Invocação-Tributo dele.\nUma vez por turno, durante a Fase Principal do seu oponente, você pode (Efeito Rápido): imediatamente após este efeito ser resolvido, Invoque por Invocação-Tributo 1 monstro."
+ },
+ "Comic Cat": {
+  "name": "Gato dos Quadrinhos",
+  "effect": "Este card é tratado como um monstro Toon enquanto \"Mundo Toon\" estiver no campo. Durante a Fase Principal (Efeito Rápido): você pode oferecer 1 monstro como Tributo (se você controlar \"Mundo Toon\", você pode oferecer como Tributo 1 monstro que seu oponente controla, mesmo que você não o controle) e, se isso acontecer, Invoque por Invocação-Especial 1 monstro que mencione \"Mundo Toon\" da sua mão ou Deck, ignorando as condições de Invocação dele. Você só pode usar este efeito de \"Gato dos Quadrinhos\" uma vez por turno."
+ },
+ "Convex Knight": {
+  "name": "Cavaleiro Convexo",
+  "effect": "Se um monstro Máquina estiver no campo e este card estiver na sua mão: você pode Invocar este card por Invocação-Especial em Posição de Defesa e, depois, você pode fazer o Nível dele se tornar igual ao Nível/Classe de 1 monstro Máquina no campo. Durante sua Fase Principal: você pode enviar 1 monstro Máquina de TERRA do seu Deck para o Cemitério e, depois, este card ganha ATK igual ao Nível do monstro enviado x 100 até o final deste turno. Você só pode usar cada efeito de \"Cavaleiro Convexo\" uma vez por turno."
+ },
+ "Crack Blitzclique": {
+  "name": "Rachadura Blitzclique",
+  "effect": "Quando seu oponente ativar um efeito de monstro no campo durante o turno dele (Efeito Rápido): você pode revelar este card na sua mão; destrua esse monstro e, se isso acontecer, Invoque por Invocação-Especial 1 monstro Trovão da sua mão e, além disso, você não pode Invocar Monstros de Efeito por Invocação-Especial pelo resto deste turno, exceto da mão. Se um ou mais outros cards forem destruídos por efeito de card, enquanto este card estiver na Zona de Monstros: você pode enviar 1 Magia/Armadilha \"Blitzclique\" do seu Deck para o Cemitério. Você só pode usar cada efeito de \"Rachadura Blitzclique\" uma vez por turno."
+ },
+ "Crimson Blade Dragon": {
+  "name": "Dragão da Lâmina Carmesim",
+  "effect": "1 Regulador \"Ressonador\" + 1+ monstros não-Reguladores\n(Este card é sempre tratado como \"Laminador Carmesim\".)\nSe este card for Invocado por Invocação-Sincro: você pode pegar 1 monstro de Nível 8 ou maior do seu Deck ou Cemitério que não possa ser Invocado por Invocação-Normal/Baixado e Invocá-lo por Invocação-Especial (mas negue os efeitos dele) ou adicioná-lo à sua mão. Você só pode usar este efeito de \"Dragão da Lâmina Carmesim\" uma vez por turno. No início da Etapa de Dano, se este card batalhar um monstro de Nível 5 ou maior: você pode destruir esse monstro."
+ },
+ "Crimson Call": {
+  "name": "Chamado Carmesim",
+  "effect": "Adicione 1 monstro Demônio de Nível 4 ou menor do seu Cemitério à sua mão ou, se você controlar \"Dragão Vermelho Arquidemônio\" ou um Monstro Sincro que o mencione, em vez disso, você pode adicionar o monstro do seu Deck. Se seu monstro \"/Modo de Ataque\" ou \"Dragão Vermelho Arquidemônio\" atacar, no final da Etapa de Dano: você pode banir este card do seu Cemitério; esse monstro pode fazer um segundo ataque seguido. Você só pode ativar 1 \"Chamado Carmesim\" por turno."
+ },
+ "Crimson Dragon Quetzacoatl": {
+  "name": "Dragão Carmesim Quetzalcoatl",
+  "effect": "1 Regulador + 1+ monstros não-Reguladores\nGanha ATK igual ao ATK original combinado de todos os outros Monstros Sincro que você controla. Você só pode usar cada um dos seguintes efeitos de \"Dragão Carmesim Quetzalcoatl\" uma vez por turno. Se este card for Invocado por Invocação-Sincro: você pode Invocar por Invocação-Especial o máximo possível de Monstros Sincro Dragão do seu Cemitério e, além disso, você não pode Invocar por Invocação-Especial pelo resto deste turno. Quando seu oponente ativar um efeito de monstro (Efeito Rápido): você pode devolver 1 outro Monstro Sincro Dragão que você controla para o Deck Adicional e, se isso acontecer, negue essa ativação."
+ },
+ "Crystron Halqifibrax Prism": {
+  "name": "Cristron Halqifibrax Prisma",
+  "effect": "2+ monstros, incluindo um Regulador\nSe este card for Invocado por Invocação-Link: você pode Invocar por Invocação-Especial 1 Regulador do seu Deck Adicional em Posição de Defesa, com um Nível menor ou igual à soma dos Níveis originais dos monstros usados como matéria. Durante a Fase Principal ou de Batalha do seu oponente (Efeito Rápido): você pode banir este card que você controla; Invoque por Invocação-Especial 3 \"Fichas Cristron\" (Máquina/ÁGUA/Nível 1/ATK 0/DEF 0), mas elas não podem ser oferecidas como Tributo. Você só pode usar cada efeito de \"Cristron Halqifibrax Prisma\" uma vez por turno."
+ }
+}

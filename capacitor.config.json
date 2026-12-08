@@ -1,0 +1,8 @@
+{
+  "appId": "com.ronaldosegundojr.yugidex",
+  "appName": "Yugidex",
+  "webDir": "dist",
+  "android": {
+    "backgroundColor": "#0F0F14"
+  }
+}

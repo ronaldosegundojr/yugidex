@@ -1,3 +1,4 @@
+import { downloadFile } from './downloadFile'
 import {
   CARD_W,
   CARD_H,
@@ -163,7 +164,7 @@ export async function buildDeckPdf(images, filename = 'deck-yugidex.pdf', option
     }
   }
 
-  doc.save(filename)
+  await downloadFile(doc.output('blob'), 'application/pdf', filename)
   return {
     pages: frontPages,
     pdfPages: duplex ? frontPages * 2 : frontPages,

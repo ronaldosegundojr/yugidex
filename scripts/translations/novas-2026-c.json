@@ -1,0 +1,204 @@
+{
+ "Gagaga Escape": {
+  "name": "Fuga Gagaga",
+  "effect": "Quando seu oponente ativar um efeito de monstro enquanto você controlar um monstro \"Gagaga\": negue a ativação e, depois, você pode descartar 1 card e, se isso acontecer, Invoque por Invocação-Especial 1 monstro \"Gagaga\" do seu Deck. Você pode banir este card do seu Cemitério; mude o máximo possível de monstros \"Gagaga\" que você controla para Posição de Defesa e, se isso acontecer, monstros \"Gagaga\" que você controla não podem ser destruídos em batalha ou por efeitos de card neste turno. Você só pode usar cada efeito de \"Fuga Gagaga\" uma vez por turno."
+ },
+ "Gagaga Girl - Cell Phone Subtraction": {
+  "name": "Garota Gagaga - Subtração no Celular",
+  "effect": "Se seu oponente Invocar um ou mais monstros por Invocação-Especial do Deck Adicional (exceto durante a Etapa de Dano): você pode escolher 1 monstro com a face para cima que você controla; Invoque este card por Invocação-Especial da sua mão e, depois, imediatamente após este efeito ser resolvido, Invoque por Invocação-Xyz usando apenas este card e o monstro escolhido. Ao fazer isso, trate o Nível deste card como igual ao do monstro escolhido. Se este card for desassociado de um Monstro Xyz para ativar o efeito desse monstro: você pode mudar o ATK de 1 monstro com a face para cima que seu oponente controla para 0. Você só pode usar cada efeito de \"Garota Gagaga - Subtração no Celular\" uma vez por turno."
+ },
+ "Gagaga Illusion": {
+  "name": "Ilusão Gagaga",
+  "effect": "Se você controlar um monstro \"Gagaga\": escolha 1 monstro no seu Cemitério; Invoque-o por Invocação-Especial e, depois, você pode fazer o Nível/Classe dele se tornar igual ao Nível/Classe de 1 monstro \"Gagaga\" que você controla. Se este card estiver no seu Cemitério, exceto no turno em que foi enviado para lá: você pode bani-lo; imediatamente após este efeito ser resolvido, Invoque por Invocação-Normal 1 monstro \"Gagaga\". Você só pode usar cada efeito de \"Ilusão Gagaga\" uma vez por turno."
+ },
+ "Gagaga Magician - Gagaga Magic": {
+  "name": "Mago Gagaga - Magia Gagaga",
+  "effect": "Se este card estiver na sua mão: você pode Invocar por Invocação-Especial ele e 1 outro monstro \"Zubaba\", \"Gagaga\", \"Gogogo\" ou \"Dododo\" da sua mão ou Cemitério, exceto \"Mago Gagaga - Magia Gagaga\" e, se isso acontecer, imediatamente após este efeito ser resolvido, Invoque por Invocação-Xyz 1 Monstro Xyz \"Zubaba\", \"Gagaga\", \"Gogogo\", \"Dododo\", \"Djinn\", \"Campeão Heroico\", \"Número\", \"ZW -\" ou \"ZS -\" usando apenas esses 2 monstros. Ao fazer isso, trate o Nível de 1 dos monstros como igual ao do outro monstro. Você só pode usar este efeito de \"Mago Gagaga - Magia Gagaga\" uma vez por turno."
+ },
+ "Galaxy Defense Robot Orbital 7": {
+  "name": "Robô de Defesa das Galáxias Orbital 7",
+  "effect": "Você pode oferecer este card como Tributo da sua mão ou campo; pegue 1 monstro \"Fóton\" e 1 monstro \"Galáxia\" do seu Deck, adicione 1 deles à sua mão e envie o outro para o Cemitério e, além disso, você não pode Invocar por Invocação-Especial pelo resto deste turno, exceto monstros de LUZ. Se um ou mais monstros \"Olhos das Galáxias\" forem Invocados por Invocação-Especial no seu campo (exceto durante a Etapa de Dano): você pode Invocar este card por Invocação-Especial do seu Cemitério, mas bana-o quando ele deixar o campo. Você só pode usar cada efeito de \"Robô de Defesa das Galáxias Orbital 7\" uma vez por turno."
+ },
+ "Galaxy-Eyes Antimatter Dragon": {
+  "name": "Dragão de Antimatéria de Olhos das Galáxias",
+  "effect": "2 monstros de Nível 9\nUma vez por turno, você também pode Invocar \"Dragão de Antimatéria de Olhos das Galáxias\" por Invocação-Xyz usando um Monstro Xyz que você controla com 3 ou mais matérias (transfira as matérias dele). Qualquer dano de batalha que este card com matéria causar ao seu oponente é reduzido à metade. Você pode desassociar 1 matéria deste card; neste turno, este card ganha a capacidade de fazer até 2 ataques em monstros durante cada Fase de Batalha e, depois, se a matéria desassociada era um monstro, você pode enviar 1 monstro do mesmo Tipo dela do seu Deck para o Cemitério."
+ },
+ "Galaxy-Eyes Photon Change Dragon": {
+  "name": "Dragão de Fóton Mutável de Olhos das Galáxias",
+  "effect": "Você pode Invocar este card por Invocação-Especial (da sua mão) oferecendo como Tributo 2 monstros com a face para cima em qualquer campo com 2000 ou mais de ATK, incluindo um monstro que você controla. Você só pode Invocar \"Dragão de Fóton Mutável de Olhos das Galáxias\" por Invocação-Especial uma vez por turno desta forma. Durante a Fase Principal (Efeito Rápido): você pode banir este card que você controla; Invoque por Invocação-Especial 1 \"Dragão de Fóton de Olhos das Galáxias\" do seu Deck ou Cemitério e, depois, você pode banir, até a Fase Final, 1 monstro que seu oponente controla que tenha sido Invocado por Invocação-Especial do Deck Adicional. Você só pode usar este efeito de \"Dragão de Fóton Mutável de Olhos das Galáxias\" uma vez por turno."
+ },
+ "Gatling Ogre": {
+  "name": "Ogro Metralhadora",
+  "effect": "Você pode enviar qualquer número de cards com a face para baixo da sua Zona de Magias & Armadilhas para o Cemitério; cause 800 de dano ao seu oponente para cada um e, além disso, seu oponente não recebe dano de efeitos de monstros que não sejam Demônio pelo resto deste turno. Você só pode usar este efeito de \"Ogro Metralhadora\" três vezes por turno. Uma vez por turno, quando este card for escolhido como alvo de um ataque: você pode causar 500 de dano ao seu oponente para cada monstro em Posição de Ataque que ele controla e, depois, encerre a Fase de Batalha."
+ },
+ "Genni, the Maid of Endymion": {
+  "name": "Genni, a Criada de Endymion",
+  "effect": "(Este card é sempre tratado como um card \"Fazticeira\".)\nSe você controlar um monstro Mago: você pode Invocar este card por Invocação-Especial da sua mão. Durante a Fase Principal (Efeito Rápido): você pode escolher 1 monstro Mago que você controla; bana-o e, se isso acontecer, Invoque por Invocação-Especial 1 monstro \"Fazticeira\" do seu Deck, exceto \"Genni, a Criada de Endymion\". Você só pode usar cada efeito de \"Genni, a Criada de Endymion\" uma vez por turno."
+ },
+ "Glitch Clutch Nullgainer": {
+  "name": "Nullgainer da Embreagem Defeituosa",
+  "effect": "1 Regulador + 1+ monstros não-Reguladores\nSe este card for Invocado por Invocação-Sincro: você pode adicionar 1 monstro de Nível 8 ou maior com 0 de ATK do seu Deck à sua mão. Você pode escolher 1 monstro com 0 de ATK no seu Cemitério; Invoque-o por Invocação-Especial, mas negue os efeitos dele e, além disso, ele não pode ser usado como matéria para uma Invocação-Fusão, Sincro, Xyz ou Link. Você só pode usar cada efeito de \"Nullgainer da Embreagem Defeituosa\" uma vez por turno."
+ },
+ "Grain Blitzclique": {
+  "name": "Grão Blitzclique",
+  "effect": "Você pode revelar este card na sua mão e, depois, escolher 1 Magia/Armadilha no campo; destrua-a e, se isso acontecer, Invoque por Invocação-Especial 1 monstro Trovão da sua mão e, além disso, você não pode Invocar Monstros de Efeito por Invocação-Especial pelo resto deste turno, exceto da mão. Se um ou mais outros cards forem destruídos por efeito de card, enquanto este card estiver na Zona de Monstros: você pode adicionar 1 Magia \"Blitzclique\" ou \"Kowloon, Cidadela do Céu\" do seu Deck à sua mão. Você só pode usar cada efeito de \"Grão Blitzclique\" uma vez por turno."
+ },
+ "Gray Layer": {
+  "name": "Camada Cinza",
+  "effect": "Você pode oferecer este card como Tributo e revelar 1 monstro Máquina na sua mão; adicione à sua mão 1 monstro Máquina do seu Deck com Atributo diferente do monstro revelado e, depois, se você adicionou um monstro com 1200 ou menos de ATK, você pode Invocar por Invocação-Especial 1 monstro Máquina da sua mão. Se um ou mais monstros em sua posse forem destruídos por efeito de card, enquanto este card estiver no seu Cemitério: você pode banir este card; destrua 1 card no campo. Você só pode usar cada efeito de \"Camada Cinza\" uma vez por turno."
+ },
+ "Guivre": {
+  "name": "Guivre",
+  "effect": "Ganha 400 de ATK para cada monstro Dragão que você controla. Quando este card destruir um monstro em batalha: você pode Invocar por Invocação-Especial 1 \"Ficha Wyvern\" (Dragão/LUZ/Nível 1/ATK 400/DEF 400). Durante a Fase de Batalha ou a Fase Principal 2, você pode (Efeito Rápido): imediatamente após este efeito ser resolvido, Invoque por Invocação-Tributo 1 monstro Dragão com a face para cima. Você só pode usar este efeito de \"Guivre\" uma vez por turno."
+ },
+ "Gurifoh": {
+  "name": "Gurifoh",
+  "effect": "(Efeito Rápido): você pode descartar este card e, depois, ativar 1 destes efeitos;\n● O próximo dano de batalha ou de efeito que você receber neste turno se torna 0.\n● Baixe 1 Magia Rápida ou Armadilha que mencione \"Ritual de Luz e Trevas\" do seu Deck. Ela pode ser ativada neste turno.\nVocê só pode usar este efeito de \"Gurifoh\" uma vez por turno. Para a Invocação-Ritual de exatamente 1 Monstro de Ritual de Nível 8 com um efeito de card que exija o uso de monstros, este card pode ser usado como o Tributo inteiro."
+ },
+ "H-E-R-O Flash!": {
+  "name": "Flash H-E-R-Ó-I!",
+  "effect": "Ative 1 destes efeitos;\n● Se seu monstro \"HERÓI do Elemento\" atacar um monstro em Posição de Defesa neste turno, cause dano de batalha perfurante ao seu oponente.\n● Escolha cards que seu oponente controla, até o número de monstros \"HERÓI do Elemento\" que você controla; destrua-os.\n● Adicione à sua mão, ou Invoque por Invocação-Especial, 1 monstro \"HERÓI do Elemento\" do seu Cemitério.\n● Monstros \"HERÓI do Elemento\" podem atacar diretamente neste turno.\nVocê só pode ativar 1 \"Flash H-E-R-Ó-I!\" por turno."
+ },
+ "Hamon, Lord of Striking Thunder - Sacred Beast of Sinful Catastrophe": {
+  "name": "Hamon, o Senhor do Trovão Impactante - Besta Sagrada da Catástrofe Pecaminosa",
+  "effect": "Não pode ser Invocado por Invocação-Normal/Baixado. Deve ser Invocado por Invocação-Especial com um card \"Besta Sagrada\". Você pode revelar este card na sua mão; adicione 1 Magia \"Besta Sagrada\" do seu Deck à sua mão e, depois, descarte 1 card. Você só pode usar este efeito de \"Hamon, o Senhor do Trovão Impactante - Besta Sagrada da Catástrofe Pecaminosa\" uma vez por turno. Uma vez por turno, se um ou mais monstros forem enviados para o Cemitério do seu oponente: cause 1000 de dano ao seu oponente. Se este card for destruído em batalha ou por efeito de card: você pode ativar este efeito; você não recebe dano neste turno."
+ },
+ "Heavy Knight Babel Decker": {
+  "name": "Cavaleiro Pesado Babel Decker",
+  "effect": "Você pode Invocar este card por Invocação-Normal sem oferecer Tributos. Você só pode usar cada um dos seguintes efeitos de \"Cavaleiro Pesado Babel Decker\" uma vez por turno. Se este card for Invocado por Invocação-Normal ou Especial: você pode Invocar por Invocação-Especial 1 monstro Máquina de TERRA da sua mão. Durante sua Fase Principal, se seu oponente tiver ativado um card ou efeito neste turno: você pode Invocar por Invocação-Especial 1 Monstro Xyz Máquina de TERRA de Classe 10 do seu Deck Adicional usando este card que você controla como matéria (isto é tratado como uma Invocação-Xyz)."
+ },
+ "Hecahands Dandalos": {
+  "name": "Hecamãos Dandalos",
+  "effect": "2 monstros \"Hecamãos\"\nVocê pode escolher 1 monstro que seu oponente controla; assuma o controle dele. Você só pode usar este efeito de \"Hecamãos Dandalos\" uma vez por turno. Seus Monstros de Fusão \"Hecamãos\" e seus monstros que pertencem ao seu oponente podem atacar diretamente. Se este card batalhar um monstro, nenhum deles pode ser destruído nessa batalha."
+ },
+ "Hecahands Makibel": {
+  "name": "Hecamãos Makibel",
+  "effect": "Se este card batalhar um monstro, nenhum deles pode ser destruído nessa batalha. Você só pode usar cada um dos seguintes efeitos de \"Hecamãos Makibel\" uma vez por turno. Você pode revelar este card na sua mão; Invoque por Invocação-Fusão 1 Monstro de Fusão \"Hecamãos\" do seu Deck Adicional, usando monstros da sua mão ou campo, incluindo este card na mão. Se um ou mais Monstros de Fusão Ilusão forem enviados para o seu Cemitério enquanto este card estiver no seu Cemitério (exceto durante a Etapa de Dano): você pode adicionar este card à sua mão."
+ },
+ "Horoscope Sorcerer, the Stargazer Magician": {
+  "name": "Feiticeiro do Horóscopo, o Mago Observador das Estrelas",
+  "effect": "Você pode descartar 1 outro Monstro Pêndulo \"Mago\", monstro \"Camarartista\" ou monstro \"Olhos Anômalos\"; Invoque este card por Invocação-Especial da sua mão. Se este card for Invocado por Invocação-Especial: você pode adicionar 1 Monstro Pêndulo com 2500 de ATK do seu Deck à sua mão. Você pode escolher 1 Card de Monstro Pêndulo que você controla; destrua-o e, depois, você pode adicionar 1 Monstro Pêndulo com a face para cima do seu Deck Adicional à sua mão. Você só pode usar cada efeito de \"Feiticeiro do Horóscopo, o Mago Observador das Estrelas\" uma vez por turno.",
+  "pendulumEffect": "Quando um Card de Magia ou efeito ativado pelo seu oponente for resolvido, se você controlar um Monstro Pêndulo \"Mago\" ou monstro \"Olhos Anômalos\", você pode negar esse efeito e, depois, destruir este card. Você só pode usar este efeito de \"Feiticeiro do Horóscopo, o Mago Observador das Estrelas\" uma vez por turno."
+ },
+ "Hyper-Rank-Up-Magic Ultimate Force": {
+  "name": "Hiper Magia de Aumento de Classe Força Suprema",
+  "effect": "Escolha 1 Monstro Xyz \"Utopia\" ou \"Utópico\" de Classe 9 ou menor que você controla cujo Atributo original seja LUZ; Invoque por Invocação-Especial 1 Monstro Xyz \"Número\" de Classe 10 ou maior do seu Deck Adicional, usando esse Monstro Xyz que você controla (isto é tratado como uma Invocação-Xyz, transfira as matérias dele) e, se isso acontecer, anexe este card a ele. Um Monstro Xyz \"Número 99\" que tenha este card como matéria ganha este efeito.\n● Uma vez por Corrente, quando seu oponente ativar um efeito de monstro durante a Fase de Batalha (Efeito Rápido): desassocie todas as matérias deste card e, se isso acontecer, destrua todos os monstros que seu oponente controla."
+ },
+ "Ilios the Black Sun Dragon": {
+  "name": "Ilios, o Dragão do Sol Negro",
+  "effect": ""
+ },
+ "Infernal Strike Fighter": {
+  "name": "Caça de Ataque Infernal",
+  "effect": "1 Regulador + 1+ monstros não-Reguladores\nDurante a Fase Principal 2 (Efeito Rápido): você pode destruir o máximo possível de monstros com a face para cima no campo e, se isso acontecer, cause dano ao seu oponente igual à soma dos Níveis originais desses monstros destruídos x 200. Se este card for destruído em batalha ou por efeito de card: você pode escolher 1 monstro Máquina de Nível 5 ou menor no seu Cemitério; Invoque-o por Invocação-Especial em Posição de Defesa. Você só pode usar cada efeito de \"Caça de Ataque Infernal\" uma vez por turno."
+ },
+ "Infernity Doom Slinger": {
+  "name": "Atirador da Perdição Infernity",
+  "effect": "Durante sua Fase Principal: você pode Invocar por Invocação-Especial 1 monstro Demônio da sua mão. Se você não tiver cards na sua mão (Efeito Rápido): você pode banir este card do seu Cemitério; seu oponente escolhe 1 destes efeitos para você aplicar.\n● Revele o card do topo do seu Deck e, se for um monstro, seu oponente recebe, em vez de você, qualquer dano de efeito que você receberia neste turno. Caso contrário, você recebe 4000 de dano.\n● Você não recebe dano de efeito neste turno.\nVocê só pode usar cada efeito de \"Atirador da Perdição Infernity\" uma vez por turno."
+ },
+ "Junk Meister": {
+  "name": "Mestre Sucata",
+  "effect": "Você pode revelar 1 Monstro Sincro \"Guerreiro\" ou \"Poeira Estelar\" no seu Deck Adicional; Invoque este card por Invocação-Especial da sua mão e, além disso, você não pode Invocar por Invocação-Especial do Deck Adicional pelo resto deste turno, exceto Monstros Sincro. Se este card for Invocado por Invocação-Normal ou Especial: você pode adicionar 1 card \"Sucata\" do seu Deck à sua mão, exceto \"Mestre Sucata\". Você pode escolher 1 monstro \"Sucata\" que você controla; reduza o Nível dele em até 2. Você só pode usar cada efeito de \"Mestre Sucata\" uma vez por turno."
+ },
+ "Junk Signal": {
+  "name": "Sinal Sucata",
+  "effect": "Ative 1 destes efeitos (além disso, você não pode Invocar por Invocação-Especial do Deck Adicional pelo resto deste turno, exceto Monstros Sincro);\n● Ofereça 1 monstro como Tributo; Invoque por Invocação-Especial 1 monstro, exceto o monstro oferecido como Tributo, da sua mão, Deck ou Cemitério, que seja \"Guerreiro Sucata\" ou \"Dragão da Poeira Estelar\", ou que mencione qualquer um deles.\n● Quando seu oponente ativar um card ou efeito em resposta à ativação do efeito do seu Monstro Sincro: negue esse efeito.\nVocê só pode ativar 1 \"Sinal Sucata\" por turno."
+ },
+ "Kewl Tune Back 2 Back": {
+  "name": "Kewl Tune Back 2 Back",
+  "effect": "1 Regulador + 1+ Monstros Sincro\nOs Níveis dos monstros que seu oponente controla aumentam em 2. Seus Reguladores podem fazer um segundo ataque durante cada Fase de Batalha. Quando seu oponente ativar um efeito de monstro (Efeito Rápido): você pode escolher 1 Regulador no seu Cemitério ou que esteja banido, exceto um monstro de Nível 10; adicione-o à sua mão ou Invoque-o por Invocação-Especial e, depois, imediatamente após este efeito ser resolvido, você pode Invocar por Invocação-Sincro 1 Monstro Sincro. Você só pode usar este efeito de \"Kewl Tune Back 2 Back\" duas vezes por turno."
+ },
+ "Kewl Tune Crackle": {
+  "name": "Kewl Tune Crackle",
+  "effect": "\"Kewl Tune Clip\" + 1+ Reguladores\nSe este card for Invocado por Invocação-Sincro: você pode olhar o Deck Adicional do seu oponente e, se isso acontecer, bana (com a face para cima) 1 card dele (até a Fase Final) e, depois, você pode fazer este card ganhar ATK igual ao do monstro banido. Se este card Invocado por Invocação-Sincro for enviado para o Cemitério: você pode Invocar este card por Invocação-Especial e, depois, você pode olhar o Deck Adicional do seu oponente e, se isso acontecer, bana (com a face para cima) 2 cards dele até a Fase Final. Você só pode usar cada efeito de \"Kewl Tune Crackle\" uma vez por turno."
+ },
+ "Kewl Tune Rotary": {
+  "name": "Kewl Tune Rotary",
+  "effect": "Se este card no campo for ser usado como Matéria de Sincro, 1 Regulador na sua mão pode ser usado como 1 das outras matérias. Você só pode usar cada um dos seguintes efeitos de \"Kewl Tune Rotary\" uma vez por turno. Você pode revelar este card e 1 outro Regulador na sua mão; imediatamente após este efeito ser resolvido, Invoque por Invocação-Normal 1 Regulador. Se este card for enviado para o Cemitério como Matéria de Sincro: você pode ativar 1 destes efeitos;\n● Coloque 1 card do Cemitério do seu oponente no fundo do Deck.\n● Olhe a mão do seu oponente e, depois, você pode adicionar 1 Magia/Armadilha \"Kewl Tune\" do seu Deck à sua mão."
+ },
+ "Kowloon, Citadel of the Sky": {
+  "name": "Kowloon, Cidadela do Céu",
+  "effect": "Monstros que você controla que foram Invocados por Invocação-Normal ou Especial da mão ganham 500 de ATK/DEF. Você só pode usar cada um dos seguintes efeitos de \"Kowloon, Cidadela do Céu\" uma vez por turno. Durante sua Fase Principal: você pode Invocar por Invocação-Especial 1 \"Ficha Mecafera\" (Máquina/TERRA/Nível 6/ATK 2000/DEF 2000) no campo do seu oponente e, se isso acontecer, adicione 1 monstro \"Blitzclique\" do seu Deck à sua mão. Se um ou mais cards forem destruídos pelo efeito do seu card \"Blitzclique\", enquanto este card estiver no seu Cemitério: você pode adicionar este card à sua mão."
+ },
+ "Lahamu the Messenger of Sacred Scripture": {
+  "name": "Lahamu, a Mensageira da Escritura Sagrada",
+  "effect": "2 Monstros de Efeito\nUma vez, enquanto este card Invocado por Invocação-Link estiver com a face para cima no campo, você pode Invocar por Invocação-Normal 1 monstro de Nível 5 ou maior sem oferecer Tributos. Durante a Fase Principal, você pode (Efeito Rápido): imediatamente após este efeito ser resolvido, Invoque por Invocação-Normal 1 monstro de TREVAS de Nível 5 ou maior. Durante sua Fase Final: você pode revelar qualquer número de monstros na sua mão e colocá-los no fundo do Deck em qualquer ordem e, depois, compre o mesmo número de cards. Você só pode usar cada efeito de \"Lahamu, a Mensageira da Escritura Sagrada\" uma vez por turno."
+ },
+ "Lane Restriction": {
+  "name": "Restrição de Faixa",
+  "effect": "Quando este card for ativado: você pode Invocar por Invocação-Especial 1 dos seus monstros banidos na sua Zona de Monstros Principal mais à direita. Se seu oponente for Invocar um ou mais monstros por Invocação-Normal ou Especial na Zona de Monstros Principal dele, ele deve usar as zonas não utilizadas mais à esquerda."
+ },
+ "Lev Shaddoll Fusion": {
+  "name": "Fusão Lev Sombraneco",
+  "effect": "Quando este card for ativado: envie 1 Monstro de Fusão do seu Deck Adicional para o Cemitério. Você pode oferecer 1 Monstro de Fusão como Tributo; Invoque por Invocação-Especial 1 Monstro de Fusão \"Sombraneco\" com Atributo diferente do seu Deck Adicional (isto é tratado como uma Invocação-Fusão), mas mude o ATK dele para 0. Você só pode usar cada efeito de \"Fusão Lev Sombraneco\" uma vez por turno e, além disso, você não pode Invocar por Invocação-Especial do Deck Adicional no turno em que ativar qualquer um dos efeitos deste card, exceto monstros \"Sombraneco\"."
+ },
+ "Lightning Crash": {
+  "name": "Colisão Relâmpago",
+  "effect": "Adicione 1 monstro Trovão do seu Deck à sua mão, mas você não pode Invocar por Invocação-Normal/Baixar monstros com esse nome até o final do próximo turno após este card ser resolvido. Você só pode ativar 1 \"Colisão Relâmpago\" por turno."
+ },
+ "Long-Tailed Black Horse": {
+  "name": "Cavalo Negro de Cauda Longa",
+  "effect": "Se este card for Invocado por Invocação-Normal ou Especial: você pode revelar 1 monstro Zumbi na sua mão e enviar 1 monstro Zumbi de TERRA do seu Deck para o Cemitério; envie o monstro revelado para o Cemitério e, se isso acontecer, este card ganha 500 de ATK até o final deste turno. Você só pode usar este efeito de \"Cavalo Negro de Cauda Longa\" uma vez por turno."
+ },
+ "Malefic Force": {
+  "name": "Força Perniciosa",
+  "effect": "Escolha 1 monstro com a face para cima no campo; equipe este card a ele como um Card de Equipamento com estes efeitos.\n● O monstro equipado não é afetado por efeitos de Magia.\n● Uma vez por turno: você pode destruir este card e, se isso acontecer, adicione 1 card \"Pernicioso\" do seu Deck à sua mão.\nSe houver um card na Zona de Campo: você pode banir este card e 1 outro card \"Pernicioso\" do seu Cemitério; destrua todos os monstros no campo. Você só pode usar cada efeito de \"Força Perniciosa\" uma vez por turno."
+ },
+ "Malefic Paradigm Shift": {
+  "name": "Mudança de Paradigma Perniciosa",
+  "effect": "Você pode ativar este card da sua mão pagando metade dos seus PV. Adicione à sua mão, ou coloque com a face para cima na sua Zona de Campo, 1 \"Mundo Pernicioso\" do seu Deck ou Cemitério e, depois, Invoque por Invocação-Especial 1 monstro \"Pernicioso\" do seu Deck ou Deck Adicional em Posição de Defesa, ignorando as condições de Invocação dele e, depois, se seu oponente controlar um monstro com 2500 ou mais de ATK, todos os monstros com a face para cima que ele controla no momento perdem 2500 de ATK até o final deste turno. Você só pode ativar 1 \"Mudança de Paradigma Perniciosa\" por turno."
+ },
+ "Martyr of the Sacred Beasts": {
+  "name": "Mártir das Bestas Sagradas",
+  "effect": "Se este card for Invocado por Invocação-Normal ou Especial: você pode colocar 1 Magia de Campo \"Besta Sagrada\" ou 1 Magia/Armadilha Contínua \"Besta Sagrada\" do seu Deck com a face para cima no seu campo. Se você controlar outro monstro \"Besta Sagrada\": você pode Invocar por Invocação-Especial 2 \"Mártir das Bestas Sagradas\" da sua mão, Deck e/ou Cemitério. Durante a Fase Final do seu oponente, se este card e um monstro \"Besta Sagrada\" de Nível 10 estiverem no seu Cemitério: você pode adicionar este card à sua mão. Você só pode usar cada efeito de \"Mártir das Bestas Sagradas\" uma vez por turno."
+ },
+ "Master Spirit Tech Force - Pendulum Ruler": {
+  "name": "Força Tecnoespiritual Mestra - Soberano Pêndulo",
+  "effect": "1 Monstro Pêndulo de Nível 7 ou maior + 1 Monstro Pêndulo\nNão pode ser destruído por efeitos de card. Os monstros do seu oponente não podem atacar, exceto Monstros Pêndulo sem Nível. Você pode oferecer 1 monstro como Tributo e, depois, escolher 1 card que seu oponente controla; destrua-o e, se isso acontecer, cause 1600 de dano ao seu oponente. Você só pode usar este efeito de \"Força Tecnoespiritual Mestra - Soberano Pêndulo\" duas vezes por turno. Uma vez por turno: você pode colocar este card na sua Zona de Pêndulo.",
+  "pendulumEffect": "Durante sua Fase Principal: você pode devolver este card para o Deck Adicional e, depois, você pode adicionar à sua mão 1 Monstro Pêndulo de Nível 7 do seu Deck ou do seu Deck Adicional com a face para cima. Você só pode usar este efeito de \"Força Tecnoespiritual Mestra - Soberano Pêndulo\" uma vez por turno."
+ },
+ "Mimighoul Flower": {
+  "name": "Flor Mimicarniçal",
+  "effect": "VIRAR: se for a Fase Principal: aplique estes efeitos em sequência.\n● Seu oponente pode adicionar 1 monstro de Virar ou card \"Mimicarniçal\" do Deck dele à mão dele.\n● Dê o controle deste card ao seu oponente.\nDurante sua Fase Principal: você pode Invocar este card por Invocação-Especial da sua mão no campo do seu oponente em Posição de Defesa com a face para baixo ou, se houver um monstro com a face para baixo no campo, você pode Invocar este card por Invocação-Especial com a face para cima no seu campo. Você só pode usar cada efeito de \"Flor Mimicarniçal\" uma vez por turno."
+ },
+ "Mind Shuffle": {
+  "name": "Embaralhar Mentes",
+  "effect": "Durante o turno de qualquer jogador: você pode adicionar 1 monstro que mencione \"Ritual de Luz e Trevas\" do seu Deck à sua mão e, depois, descarte 1 card. Você só pode usar este efeito de \"Embaralhar Mentes\" uma vez por turno. Quando seu oponente ativar um card ou efeito: você pode devolver 1 monstro de Nível 7 ou maior que você controla para a mão; Invoque por Invocação-Especial 1 monstro com um nome diferente da sua mão que mencione \"Ritual de Luz e Trevas\", ignorando as condições de Invocação dele. Você não pode ativar estes efeitos de \"Embaralhar Mentes\" na mesma Corrente."
+ },
+ "Miracle Ejector": {
+  "name": "Ejetor Milagroso",
+  "effect": "(Este card é sempre tratado como um card \"HERÓI do Elemento\".)\nSe este card estiver na sua mão: você pode enviar 1 monstro \"Neoespacial\" do seu Deck para o Cemitério; Invoque este card por Invocação-Especial. Se este card for Invocado por Invocação-Normal ou Especial: você pode adicionar 1 Magia/Armadilha que mencione o nome de card de um monstro \"HERÓI do Elemento\" do seu Deck à sua mão. Se este card for enviado para o Cemitério: você pode escolher 1 card no Cemitério do seu oponente; bana-o. Você só pode usar cada efeito de \"Ejetor Milagroso\" uma vez por turno."
+ },
+ "Mirror Barrier": {
+  "name": "Barreira Espelhada",
+  "effect": "Escolha 1 monstro com a face para cima que você controla; equipe este card a ele como um Card de Equipamento com este efeito.\n● Uma vez por batalha, durante a Etapa de Batalha, se o monstro equipado batalhar um monstro do oponente: você pode destruir esse monstro do oponente.\nSe este card for destruído: você pode adicionar 1 \"Reencarnação do Armamento\" do seu Deck à sua mão. Você só pode usar este efeito de \"Barreira Espelhada\" uma vez por turno."
+ },
+ "Moving Point Pendulum": {
+  "name": "Pêndulo do Ponto Móvel",
+  "effect": "Uma vez por turno, durante a Fase de Apoio: coloque 1 Marcador T neste card. Uma vez por turno: você pode escolher 1 Monstro Pêndulo na sua Zona de Monstros Principal; mova esse Monstro Pêndulo para uma Zona de Monstros Principal adjacente não utilizada um número de vezes igual ao número de Marcadores T neste card e, depois, se seu oponente controlar na coluna do monstro escolhido um ou mais Monstros de Fusão e/ou Xyz com Nível/Classe igual ou menor que a Escala Pêndulo do monstro escolhido, destrua o máximo possível deles e, se isso acontecer, cause dano ao seu oponente igual ao ATK total que os monstros destruídos tinham no campo."
+ },
+ "Multiplying Kuriboh!": {
+  "name": "Kuriboh Multiplicador!",
+  "effect": "Quando seu oponente ativar um efeito de monstro, ou um monstro do oponente declarar um ataque (Efeito Rápido): você pode Invocar este card por Invocação-Especial da sua mão. Você só pode usar este efeito de \"Kuriboh Multiplicador!\" uma vez por turno. Uma vez por turno, quando seu oponente ativar um efeito de monstro no campo, ou durante o cálculo de dano, quando um monstro do oponente atacar (Efeito Rápido): você pode adicionar à sua mão, ou Invocar por Invocação-Especial, 1 \"Mago Negro\" ou 1 monstro com 300 de ATK/200 de DEF do seu Deck ou Cemitério e, depois, você pode mudar o ATK desse monstro do oponente para 0."
+ },
+ "Mystic Box of Chaos": {
+  "name": "Caixa Mística do Caos",
+  "effect": "Quando seu oponente ativar um card ou efeito que escolha como alvo um ou mais outros cards que você controla: devolva 1 desses cards que você controla para a mão (se estiver com a face para baixo, revele-o) e, se isso acontecer, destrua 1 card no campo e, depois, você pode Invocar por Invocação-Especial 1 monstro que mencione \"Ritual de Luz e Trevas\" da sua mão, com um nome diferente do card devolvido, ignorando as condições de Invocação dele. Se este card em posse do dono for destruído por um card do oponente: você pode Invocar por Invocação-Especial 1 Monstro de Ritual que mencione \"Ritual de Luz e Trevas\" da sua mão ou Deck."
+ },
+ "Mystical Celtic Sage": {
+  "name": "Sábio Celta Místico",
+  "effect": "Se este card for Invocado por Invocação-Normal ou Especial: você pode ativar este efeito; você só pode Invocar por Invocação-Especial do Deck Adicional uma vez pelo resto deste turno e, além disso, revele sua mão inteira e, se houver nela um card que mencione \"Ritual de Luz e Trevas\", você pode comprar 3 cards e, depois, descartar 2 cards. Você pode oferecer este card como Tributo; Invoque por Invocação-Especial 1 Monstro de Ritual que mencione \"Ritual de Luz e Trevas\" da sua mão. Você só pode usar cada efeito de \"Sábio Celta Místico\" uma vez por turno."
+ },
+ "NEYMAR JR (Normal)": {
+  "name": "NEYMAR JR (Normal)",
+  "effect": "O jogador de futebol definitivo em talento e refinamento."
+ },
+ "Neo Galaxy-Eyes Photon Dragon - Photon Howling": {
+  "name": "Neo Dragão de Fóton de Olhos das Galáxias - Uivo de Fóton",
+  "effect": "3 monstros de Nível 8\nUma vez por turno, você também pode Invocar \"Neo Dragão de Fóton de Olhos das Galáxias - Uivo de Fóton\" por Invocação-Xyz usando 1 Monstro Xyz de Classe 8 que você controla (transfira as matérias dele). Se este card for Invocado por Invocação-Xyz: você pode pegar 1 monstro \"Fóton\" do seu Deck e Invocá-lo por Invocação-Especial em Posição de Defesa ou anexá-lo a este card como matéria. (Efeito Rápido): você pode desassociar 3 matérias deste card; ofereça 1 outro Monstro Xyz como Tributo e, se isso acontecer, negue os efeitos de todos os outros cards com a face para cima atualmente no campo até o final deste turno."
+ },
+ "Noctilucent Train Bleu Traveler": {
+  "name": "Viajante do Trem Bleu Noctilucente",
+  "effect": "Você pode descartar este card; adicione 1 \"Acoplar Vagão\" ou \"Pátio de Manobras Giratório\" do seu Deck ou Cemitério à sua mão. Você só pode usar este efeito de \"Viajante do Trem Bleu Noctilucente\" uma vez por turno. Se este card estiver no seu Cemitério: você pode escolher 1 outro monstro Máquina de TERRA no seu Cemitério; Invoque por Invocação-Especial ele e este card e, além disso, você não pode Invocar por Invocação-Especial do Deck Adicional pelo resto deste turno, exceto monstros Máquina. Você só pode usar este efeito de \"Viajante do Trem Bleu Noctilucente\" uma vez por Duelo."
+ }
+}

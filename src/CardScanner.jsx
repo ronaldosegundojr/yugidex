@@ -1,28 +1,39 @@
 import { useState, useRef, useCallback } from 'react'
 import { createWorker } from 'tesseract.js'
 
+// Levenshtein com duas linhas (O(n) de memoria) — roda milhares de vezes
+// por scan, entao evita alocar uma matriz inteira a cada comparacao.
 function levenshtein(a, b) {
   const m = a.length, n = b.length
   if (m === 0) return n
   if (n === 0) return m
-  const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0))
-  for (let i = 0; i <= m; i++) dp[i][0] = i
-  for (let j = 0; j <= n; j++) dp[0][j] = j
+  let prev = new Array(n + 1)
+  let curr = new Array(n + 1)
+  for (let j = 0; j <= n; j++) prev[j] = j
   for (let i = 1; i <= m; i++) {
+    curr[0] = i
+    const ca = a.charCodeAt(i - 1)
     for (let j = 1; j <= n; j++) {
-      dp[i][j] = a[i - 1] === b[j - 1]
-        ? dp[i - 1][j - 1]
-        : 1 + Math.min(dp[i - 1][j], dp[i][j - 1], dp[i - 1][j - 1])
+      curr[j] = ca === b.charCodeAt(j - 1)
+        ? prev[j - 1]
+        : 1 + Math.min(prev[j], curr[j - 1], prev[j - 1])
     }
+    const tmp = prev
+    prev = curr
+    curr = tmp
   }
-  return dp[m][n]
+  return prev[n]
 }
 
-function similarity(a, b) {
+// Limite superior barato da similaridade: strings de tamanhos muito
+// diferentes nunca passam do minimo, entao nem calculamos a distancia.
+function similarity(a, b, minScore = 0) {
   if (!a || !b) return 0
-  const dist = levenshtein(a, b)
   const maxLen = Math.max(a.length, b.length)
-  return maxLen === 0 ? 1 : 1 - dist / maxLen
+  const bound = Math.min(a.length, b.length) / maxLen
+  if (bound <= minScore) return 0
+  const dist = levenshtein(a, b)
+  return 1 - dist / maxLen
 }
 
 function normalize(str) {
@@ -208,6 +219,7 @@ function CardScanner({ cards, onSelect, onClose }) {
     const fullText = lines.map(l => l.text).join('\n')
     const normalizedOCR = normalize(fullText)
     const ocrWords = new Set(normalizedOCR.split(' ').filter(w => w.length > 2))
+    const normLines = lines.map(l => normalize(l.text))
 
     const scored = []
     const seen = new Set()
@@ -229,17 +241,16 @@ function CardScanner({ cards, onSelect, onClose }) {
       for (const name of namesToCheck) {
         const normName = normalize(name)
 
-        const simExact = similarity(normalizedOCR, normName)
+        const simExact = similarity(normalizedOCR, normName, Math.max(bestSim, 0.5))
         if (simExact > bestSim) {
           bestSim = simExact
           bestMatch = name
         }
 
-        lines.forEach((line, idx) => {
-          const normLine = normalize(line.text)
+        normLines.forEach((normLine, idx) => {
           if (normLine.length < 3) return
           const boost = idx === 0 ? 0.04 : 0
-          const sim = similarity(normLine, normName) + boost
+          const sim = similarity(normLine, normName, Math.max(bestSim - boost, 0.45)) + boost
           if (sim > bestSim) {
             bestSim = sim
             bestMatch = name
@@ -252,7 +263,7 @@ function CardScanner({ cards, onSelect, onClose }) {
           for (const nw of nameWords) {
             let bestWordSim = 0
             for (const ow of ocrWords) {
-              const ws = similarity(nw, ow)
+              const ws = similarity(nw, ow, bestWordSim)
               if (ws > bestWordSim) bestWordSim = ws
             }
             longestCommon += bestWordSim
@@ -286,7 +297,14 @@ function CardScanner({ cards, onSelect, onClose }) {
 
     try {
       if (!workerRef.current) {
+        // Arquivos do OCR servidos pelo proprio app (public/tesseract), sem CDN:
+        // funciona offline no APK.
+        const base = `${window.location.origin}/tesseract`
         workerRef.current = await createWorker(['por', 'eng'], 1, {
+          workerPath: `${base}/worker.min.js`,
+          corePath: `${base}/core`,
+          langPath: `${base}/lang`,
+          workerBlobURL: false,
           logger: (m) => {
             if (m.status === 'recognizing text') {
               setProgress(Math.round(m.progress * 100))

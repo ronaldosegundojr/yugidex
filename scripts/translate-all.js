@@ -41,7 +41,7 @@ async function main() {
   }
   console.log(`Loaded ${ptMap.size} PT translations from API`);
 
-  const cards = JSON.parse(fs.readFileSync('./public/json/cards.json', 'utf8'));
+  const cards = JSON.parse(fs.readFileSync('./data/cards.json', 'utf8'));
   console.log(`Total local cards: ${cards.length}`);
 
   let fromApi = 0;
@@ -72,7 +72,7 @@ async function main() {
   console.log(`Cards needing translation: ${needTranslation.length}`);
 
   // Save intermediate progress
-  fs.writeFileSync('./public/json/cards.json', JSON.stringify(cards, null, 2));
+  fs.writeFileSync('./data/cards.json', JSON.stringify(cards, null, 2));
   console.log('Saved intermediate progress');
 
   if (needTranslation.length === 0) {
@@ -115,7 +115,7 @@ async function main() {
 
   console.log(`\nTranslated ${translated} cards (${failed} failed)`);
   console.log('Writing final cards.json...');
-  fs.writeFileSync('./public/json/cards.json', JSON.stringify(cards, null, 2));
+  fs.writeFileSync('./data/cards.json', JSON.stringify(cards, null, 2));
   console.log('Done!');
 }
 

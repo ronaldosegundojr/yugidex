@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 
 const translationsDir = './scripts/translations';
-const cardsPath = './public/json/cards.json';
+const cardsPath = './data/cards.json';
 
 const loadJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8').replace(/^\uFEFF/, ''));
 

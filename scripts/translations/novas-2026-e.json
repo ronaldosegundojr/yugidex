@@ -1,0 +1,189 @@
+{
+ "Subspace Battle": {
+  "name": "Batalha Subespacial",
+  "effect": "Aplique este efeito 3 vezes.\n● Cada jogador revela 1 monstro no Deck dele, exceto um monstro com ATK ?. Adicione o monstro com o maior ATK à mão do jogador que o revelou e, além disso, destrua o monstro com o menor ATK e, se isso acontecer, cause 500 de dano ao jogador que o revelou. Se tiverem o mesmo ATK, embaralhe-os no Deck. Cada jogador não pode ativar os efeitos de monstros com o mesmo nome do monstro que revelou pelo resto deste turno.\nVocê só pode ativar 1 \"Batalha Subespacial\" por turno."
+ },
+ "Summer": {
+  "name": "Verão",
+  "effect": "Uma vez por turno: você pode colocar Marcadores de Estação neste card igual ao número de Zonas de Monstros Principais não utilizadas do seu oponente. Uma vez por turno, quando seu monstro declarar um ataque: você pode causar 400 de dano ao seu oponente para cada Marcador de Estação neste card e para cada \"Primavera\" no seu Cemitério. Uma vez por turno, durante a Fase Final do seu oponente: você pode pegar 1 Magia de Campo da sua mão ou Deck na qual você possa colocar um Marcador de Estação e colocá-la com a face para cima no seu campo (mas nenhum jogador pode ativar os efeitos dela neste turno) e, se isso acontecer, coloque todos os Marcadores de Estação deste card naquele card."
+ },
+ "Summon Shock": {
+  "name": "Choque de Invocação",
+  "effect": "Cada vez que um ou mais monstros forem Invocados por Invocação-Normal ou Especial, coloque 1 Marcador de Invocação neste card (máx. 4). Se o 4º Marcador de Invocação for colocado neste card: remova todos os Marcadores de Invocação deste card e, se isso acontecer, envie todos os monstros no campo para o Cemitério."
+ },
+ "Superdreadnought Rail Cannon Flying Launcher": {
+  "name": "Supercouraçado Canhão de Trilho Lançador Voador",
+  "effect": "2 monstros de Nível 10\nVocê pode Invocar por Invocação-Normal 1 monstro Máquina durante sua Fase Principal em cada turno, além da sua Invocação-Normal/Baixar (você só pode ganhar este efeito uma vez por turno). Você só pode usar cada um dos seguintes efeitos de \"Supercouraçado Canhão de Trilho Lançador Voador\" uma vez por turno. Se este card for Invocado por Invocação-Xyz: você pode adicionar 1 monstro Máquina de TERRA ou \"Barragem Explosiva\" do seu Deck à sua mão. Você pode desassociar qualquer número de matérias deste card e, depois, escolher essa mesma quantidade de Magias/Armadilhas no campo; destrua-as."
+ },
+ "Superdreadnought Rail Cannon Gustav Rocket": {
+  "name": "Supercouraçado Canhão de Trilho Gustav Foguete",
+  "effect": "3 monstros de Nível 10\nUma vez por turno, você também pode Invocar \"Supercouraçado Canhão de Trilho Gustav Foguete\" por Invocação-Xyz descartando 1 card e usando \"Supercouraçado Canhão de Trilho\" que você controla (transfira as matérias dele para este card). Quando seu oponente ativar um efeito de monstro enquanto este card tiver matéria (Efeito Rápido): você pode negar esse efeito e, se isso acontecer, destrua esse monstro e, depois, cause 1000 de dano ao seu oponente. Você só pode usar este efeito de \"Supercouraçado Canhão de Trilho Gustav Foguete\" uma vez por turno. Uma vez por turno, durante sua Fase Final: desassocie 1 matéria deste card ou destrua-o."
+ },
+ "Surge Blitzclique": {
+  "name": "Surto Blitzclique",
+  "effect": "Você pode revelar este card na sua mão e, depois, escolher 1 monstro no campo; destrua-o e, se isso acontecer, Invoque por Invocação-Especial 1 monstro Trovão da sua mão e, além disso, você não pode Invocar Monstros de Efeito por Invocação-Especial pelo resto deste turno, exceto da mão. Se um ou mais outros cards forem destruídos por efeito de card, enquanto este card estiver na Zona de Monstros: você pode adicionar 1 monstro \"Blitzclique\" do seu Deck à sua mão, exceto \"Surto Blitzclique\". Você só pode usar cada efeito de \"Surto Blitzclique\" uma vez por turno."
+ },
+ "Surprise Fusion": {
+  "name": "Fusão Surpresa",
+  "effect": "Escolha 1 monstro com a face para cima que você controla e declare 1 Tipo de Monstro e 1 Atributo; esse monstro se torna desse Tipo e Atributo e, depois, você pode Invocar por Invocação-Fusão 1 Monstro de Fusão do seu Deck Adicional, usando monstros que você controla, incluindo o monstro escolhido. Você pode banir este card do seu Cemitério; ofereça 1 Monstro de Fusão como Tributo e, se isso acontecer, Invoque por Invocação-Especial 2 \"Fichas Surpresa\" (Mago/TREVAS/ATK 0/DEF 0) com Nível igual ao Nível que o monstro oferecido como Tributo tinha no campo. Você só pode usar este efeito de \"Fusão Surpresa\" uma vez por turno."
+ },
+ "Synchro Emergency": {
+  "name": "Emergência Sincro",
+  "effect": "Se apenas seu oponente controlar um monstro, você pode ativar este card da sua mão. Invoque por Invocação-Especial 1 monstro da sua mão (mas negue os efeitos dele) e, depois, se seu oponente controlar um monstro Invocado por Invocação-Especial do Deck Adicional, você pode Invocar por Invocação-Especial 1 monstro \"Sincron\" do seu Deck. Até o final do próximo turno após este card ser resolvido, você não pode Invocar por Invocação-Especial do Deck Adicional, exceto Monstros Sincro. Você pode banir este card do seu Cemitério; imediatamente após este efeito ser resolvido, Invoque por Invocação-Sincro 1 Monstro Sincro. Você só pode ativar 1 \"Emergência Sincro\" por turno."
+ },
+ "Tales of Fairy Tail": {
+  "name": "Histórias da Cauda de Fadas",
+  "effect": "O monstro equipado ganha 1000 de ATK. Uma vez por turno: você pode Invocar por Invocação-Fusão 1 Monstro de Fusão Mago do seu Deck Adicional, usando monstros da sua mão ou campo. Ao fazer isso, você também pode usar qualquer \"Príncipe Fada\" que seu oponente controle. Se este card estiver no seu Cemitério: você pode equipá-lo a um monstro \"Cauda de Fadas\" no campo e, depois, imediatamente após este efeito ser resolvido, você pode Invocar por Invocação-Normal 1 monstro Mago com 1850 de ATK. Você só pode usar este efeito de \"Histórias da Cauda de Fadas\" uma vez por turno."
+ },
+ "The Crimson King": {
+  "name": "O Rei Carmesim",
+  "effect": "1 Regulador + 1+ monstros de TREVAS não-Reguladores\nSe este card for Invocado por Invocação-Sincro: você pode adicionar 1 card que mencione \"Dragão Vermelho Arquidemônio\" do seu Deck à sua mão. Quando seu oponente ativar um efeito de monstro (Efeito Rápido): você pode banir este card; Invoque por Invocação-Especial 1 \"Dragão Vermelho Arquidemônio\" do seu Deck Adicional (isto é tratado como uma Invocação-Sincro) e, se isso acontecer, o ATK dele é dobrado e, além disso, ele não pode ser destruído por efeitos de card do seu oponente. Você só pode usar cada efeito de \"O Rei Carmesim\" uma vez por turno."
+ },
+ "The Flute of Guiding Dragon": {
+  "name": "A Flauta do Dragão Guia",
+  "effect": "Se um monstro Mago estiver no campo: Invoque por Invocação-Especial 1 monstro Dragão de Nível 5 ou maior do seu Deck e, depois, se seu oponente controlar 2 ou mais monstros, você pode Invocar por Invocação-Especial 1 monstro do seu Deck com o mesmo nome do monstro Invocado e, além disso, você não pode Invocar por Invocação-Especial pelo resto deste turno, exceto monstros Dragão ou Mago. Durante sua Fase Principal 2, se este card estiver no seu Cemitério porque foi enviado para lá neste turno: você pode bani-lo; compre 1 card. Você só pode usar cada efeito de \"A Flauta do Dragão Guia\" uma vez por turno."
+ },
+ "The Orchestrator of the Sacred Beasts": {
+  "name": "O Orquestrador das Bestas Sagradas",
+  "effect": "Você pode revelar este card na sua mão; descarte 1 card e, se isso acontecer, Invoque por Invocação-Especial 1 monstro \"Besta Sagrada\" da sua mão em Posição de Defesa, exceto um monstro de Nível 8. Você pode descartar 1 card; Invoque por Invocação-Especial 1 monstro \"Besta Sagrada\" da sua mão ou Cemitério em Posição de Defesa, exceto um monstro de Nível 8 ou o card descartado. Você pode banir este card do seu Cemitério; Invoque por Invocação-Especial 1 monstro \"Besta Sagrada\" do seu Cemitério em Posição de Defesa, exceto um monstro de Nível 8. Você só pode usar cada efeito de \"O Orquestrador das Bestas Sagradas\" uma vez por turno."
+ },
+ "The Phantom Knights of Decayed Cloak": {
+  "name": "Os Cavaleiros Fantasmas do Manto Decadente",
+  "effect": "Você pode revelar 1 outro card \"Os Cavaleiros Fantasmas\" na sua mão; Invoque este card por Invocação-Especial da sua mão. Se este card for Invocado por Invocação-Normal ou Especial: você pode adicionar 1 monstro \"Os Cavaleiros Fantasmas\" do seu Deck à sua mão. Você pode banir este card do seu Cemitério e, depois, escolher 1 Monstro Xyz que você controla; neste turno, você pode usá-lo como matéria para uma Invocação-Xyz usando a Classe dele como se fosse um Nível. Você só pode usar cada efeito de \"Os Cavaleiros Fantasmas do Manto Decadente\" uma vez por turno."
+ },
+ "The Phantom Knights of Doomed Solleret": {
+  "name": "Os Cavaleiros Fantasmas da Escarpe Condenada",
+  "effect": "Se você não controlar monstros, você pode Invocar este card por Invocação-Especial (da sua mão). Você só pode Invocar \"Os Cavaleiros Fantasmas da Escarpe Condenada\" por Invocação-Especial uma vez por turno desta forma. Você só pode usar cada um dos seguintes efeitos de \"Os Cavaleiros Fantasmas da Escarpe Condenada\" uma vez por turno. Se este card for Invocado por Invocação-Normal ou Especial: você pode Baixar 1 Magia/Armadilha \"Os Cavaleiros Fantasmas\" do seu Deck. Você pode banir este card do seu Cemitério e, depois, escolher até 2 monstros de TREVAS de Nível/Classe 3 que você controla; aumente os Níveis/Classes deles em 1."
+ },
+ "The Phantom Knights of Malevolent Scythe": {
+  "name": "Os Cavaleiros Fantasmas da Foice Malévola",
+  "effect": "2 monstros de TREVAS de Nível 3\nVocê pode desassociar 1 matéria deste card; Invoque por Invocação-Especial 1 monstro \"Os Cavaleiros Fantasmas\" do seu Deck. Se você Invocar um monstro \"Dragão Xyz\" por Invocação-Xyz enquanto este card estiver na Zona de Monstros: você pode adicionar 1 Magia \"Magia de Aumento de Classe\" do seu Deck à sua mão. Se este card for destruído: você pode adicionar à sua mão 1 dos seus cards \"Os Cavaleiros Fantasmas\" banidos, exceto um Monstro Xyz. Você só pode usar cada efeito de \"Os Cavaleiros Fantasmas da Foice Malévola\" uma vez por turno."
+ },
+ "The Phantom Knights of Umbrage Veil": {
+  "name": "Os Cavaleiros Fantasmas do Véu Ressentido",
+  "effect": "Se você tiver um monstro \"Os Cavaleiros Fantasmas\" no seu campo ou Cemitério, você pode ativar este card no turno em que ele foi Baixado. Invoque este card por Invocação-Especial em Posição de Defesa como um Monstro Normal (Guerreiro/TREVAS/Nível 3/ATK 0/DEF 300) (este card NÃO é tratado como uma Armadilha) e, depois, você pode mudar 1 monstro em Posição de Ataque que seu oponente controla para Posição de Defesa. Você pode banir este card do seu Cemitério; imediatamente após este efeito ser resolvido, Invoque por Invocação-Xyz 1 Monstro Xyz de TREVAS. Você só pode usar cada efeito de \"Os Cavaleiros Fantasmas do Véu Ressentido\" uma vez por turno."
+ },
+ "The Phantom Knights' Rank-Up-Magic Requiem": {
+  "name": "Magia de Aumento de Classe Réquiem dos Cavaleiros Fantasmas",
+  "effect": "Escolha 1 monstro \"Os Cavaleiros Fantasmas\" ou \"Dragão Xyz\" no seu Cemitério ou que esteja banido; Invoque-o por Invocação-Especial (mas negue os efeitos dele) e, depois, Invoque por Invocação-Especial do seu Deck Adicional 1 Monstro Xyz \"Os Cavaleiros Fantasmas\" ou \"Dragão Xyz\" que tenha 1 Classe a mais que um Monstro Xyz de TREVAS que você controla, usando esse monstro como matéria (isto é tratado como uma Invocação-Xyz, transfira as matérias dele). Você só pode ativar 1 \"Magia de Aumento de Classe Réquiem dos Cavaleiros Fantasmas\" por turno."
+ },
+ "The Ruler's Rumbling": {
+  "name": "O Estrondo do Soberano",
+  "effect": "Se seu oponente Invocou 10 ou mais monstros por Invocação-Especial neste turno, nenhum jogador pode ativar cards ou efeitos em resposta à ativação deste card. Aplique estes efeitos, em sequência, de acordo com o número de monstros que seu oponente Invocou por Invocação-Especial neste turno.\n● 1+: Invoque por Invocação-Especial 1 Monstro Sincro de TREVAS do seu Cemitério ou que esteja banido.\n● 3+: \"Dragão Vermelho Arquidemônio\" na sua Zona de Monstros não é afetado pelos efeitos ativados do seu oponente até o final do seu próximo turno.\n● 5+: mude todos os monstros que seu oponente controla no momento para Posição de Defesa com a face para baixo.\nVocê só pode ativar 1 \"O Estrondo do Soberano\" por turno."
+ },
+ "Thorn Fangs of Violet Poison": {
+  "name": "Presas Espinhosas de Veneno Violeta",
+  "effect": "(Este card é sempre tratado como um card \"Predap\".)\nEscolha 1 \"Dragão Fusão de Peçonha Insaciável\" que você controla; ele não pode atacar pelo resto deste turno e, além disso, destrua o máximo possível de monstros que seu oponente controla com menos ATK que esse monstro e, depois, você pode descartar sua mão inteira e, se isso acontecer, cause dano ao seu oponente igual ao ATK original combinado desses monstros destruídos."
+ },
+ "Tohushaddoll Grysta": {
+  "name": "Tohusombraneco Grysta",
+  "effect": "VIRAR: você pode escolher 1 monstro \"Sombraneco\" que não seja Rocha no seu Cemitério; aplique o efeito dele que é ativado quando é virado com a face para cima.\nSe este card for enviado para o Cemitério por efeito de card (exceto durante a Etapa de Dano): você pode Invocar por Invocação-Fusão 1 Monstro de Fusão \"Sombraneco\" do seu Deck Adicional, banindo as matérias dele da sua mão, campo e/ou Cemitério. Você não pode Invocar por Invocação-Especial do Deck Adicional no turno em que ativar este efeito, exceto monstros \"Sombraneco\". Você só pode usar 1 efeito de \"Tohusombraneco Grysta\" por turno, e apenas uma vez naquele turno."
+ },
+ "Token (Aigami and \"Buster Gundil the Cubic Behemoth\")": {
+  "name": "Ficha (Aigami e \"Buster Gundil, o Behemoth Cúbico\")",
+  "effect": ""
+ },
+ "Token (Carly and \"Fortune Fairy\")": {
+  "name": "Ficha (Carly e \"Fada da Sorte\")",
+  "effect": "Este card de Carly & Fada da Sorte pode ser usado como qualquer Ficha.\n\n\"Aprendi muito sobre Duelos quando duelei com o Jack!\""
+ },
+ "Token (Kaiba and \"Blue-Eyes Chaos MAX Dragon\")": {
+  "name": "Ficha (Kaiba e \"Dragão do Caos MAX de Olhos Azuis\")",
+  "effect": "Este card de Kaiba & Dragão do Caos MAX de Olhos Azuis pode ser usado como qualquer Ficha.\n\n\"Heh... você acha que elevou as coisas a outro nível. Muito bem, você não me deixou escolha a não ser Invocar por Invocação-Ritual e levar as coisas ao nível máximo! Você disse que eu não conseguiria te alcançar com o Olhos Azuis. Pois bem, consigo com isto! Dragão do Caos MAX de Olhos Azuis!\""
+ },
+ "Token (Nijisanji Yu-Gi-Oh! Master Duel Festival 2025)": {
+  "name": "Ficha (Nijisanji Yu-Gi-Oh! Master Duel Festival 2025)",
+  "effect": "Este card pode ser usado como qualquer Ficha.\n\nNijisanji Yu-Gi-Oh! Master Duel Festival 2025"
+ },
+ "Toon World the Perfect World": {
+  "name": "Mundo Toon, o Mundo Perfeito",
+  "effect": "O nome deste card se torna \"Mundo Toon\" enquanto estiver na Zona de Campo. Uma vez por turno: você pode adicionar 1 card \"Toon\", ou 1 card que mencione o nome de um card \"Toon\", do seu Deck à sua mão. Você só pode usar este efeito de \"Mundo Toon, o Mundo Perfeito\" três vezes por turno. Antes de resolver outro card ou efeito ativado, você pode banir 1 monstro Toon que você controla até imediatamente depois que esse card/efeito for resolvido e, além disso, você não pode banir monstros com o mesmo nome original com este efeito de \"Mundo Toon, o Mundo Perfeito\" pelo resto deste turno."
+ },
+ "Transient Masquerader of Illusion": {
+  "name": "Mascarado Transitório da Ilusão",
+  "effect": "Se este card for Invocado por Invocação-Normal ou Especial: você pode enviar 1 monstro Demônio, Ilusão ou Mago do seu Deck para o Cemitério e, depois, você pode mudar o Tipo deste card para o Tipo original do monstro enviado. Você só pode usar este efeito de \"Mascarado Transitório da Ilusão\" uma vez por turno. Se este card batalhar um monstro, nenhum deles pode ser destruído nessa batalha. Se este card estiver no seu Cemitério: você pode banir 1 Magia do seu Cemitério; Invoque este card por Invocação-Especial. Você só pode usar este efeito de \"Mascarado Transitório da Ilusão\" uma vez por Duelo."
+ },
+ "Triple Borrel Launch": {
+  "name": "Lançamento Callibre Triplo",
+  "effect": "Ative 1 destes efeitos (mas você só pode usar cada efeito de \"Lançamento Callibre Triplo\" uma vez por turno);\n● Embaralhe 1 monstro Dragão do seu Cemitério no Deck e, depois, você pode Invocar por Invocação-Especial 1 monstro \"Foguette\" com um nome diferente do seu Deck.\n● Embaralhe 2 monstros Dragão do seu Cemitério no Deck e, depois, adicione 1 Magia de Campo do seu Cemitério à sua mão.\n● Embaralhe 3 monstros Dragão do seu Cemitério no Deck e, depois, embaralhe até 3 monstros do Cemitério do seu oponente no Deck."
+ },
+ "Trito Enneacraft - \"exapatisIA\"": {
+  "name": "Trito Enneacraft - \"exapatisIA\"",
+  "effect": "VIRAR: destrua 1 Magia/Armadilha que seu oponente controla e, se isso acontecer, Invoque por Invocação-Especial 1 monstro da sua mão em Posição de Defesa com a face para baixo.\nQuando seu oponente ativar um card ou efeito que inclua um efeito que Baixa um ou mais cards (Efeito Rápido): você pode mudar este card com a face para baixo para Posição de Defesa com a face para cima; adicione 1 card \"Enneacraft\" do seu Deck à sua mão. Você pode revelar este card na sua mão; Invoque por Invocação-Especial 1 monstro da sua mão em Posição de Defesa com a face para baixo. Você não pode Invocar por Invocação-Especial no turno em que ativar este efeito, exceto em Posição de Defesa com a face para baixo.",
+  "pendulumEffect": "Cada vez que um ou mais monstros forem virados com a face para cima, coloque 1 Marcador E.C. neste card. Você pode pagar 900 PV; revele 3 cards \"Enneacraft\" do seu Deck, seu oponente escolhe 1 aleatoriamente para você adicionar à sua mão, embaralhe o resto no Deck. Você só pode usar este efeito de \"Trito Enneacraft - \"exapatisIA\"\" uma vez por turno."
+ },
+ "Underworld Circle": {
+  "name": "Círculo do Submundo",
+  "effect": "Ative este card se ambos os jogadores tiverem 5 ou mais monstros nos Cemitérios deles; destrua o máximo possível de monstros no campo e, depois, cada jogador bane (com a face para baixo) todos os monstros do Deck dele e, depois, você pode Invocar por Invocação-Especial 1 Monstro Normal do seu Cemitério. Uma vez por turno, durante a Fase de Apoio: ative este efeito; cada jogador pode Invocar por Invocação-Especial 1 monstro do Cemitério dele, ignorando as condições de Invocação dele, mas bana-o quando ele deixar o campo. Você só pode ativar 1 \"Círculo do Submundo\" por Duelo."
+ },
+ "Unleashed Power Patron Portal - Terminus": {
+  "name": "Portal Liberado do Patrono do Poder - Terminus",
+  "effect": "Envie 1 monstro \"Patrono do Poder\" do seu Deck ou Deck Adicional para o Cemitério e, depois, você pode adicionar 1 monstro Fada de TREVAS do seu Deck à sua mão e, além disso, você não pode declarar ataques pelo resto deste turno, exceto com monstros \"Patrono do Poder\". No início da Etapa de Dano, se seu monstro \"Patrono do Poder\" batalhar um monstro do oponente: você pode banir este card do seu Cemitério; bana (com a face para baixo) esse monstro do oponente. Você só pode usar cada efeito de \"Portal Liberado do Patrono do Poder - Terminus\" uma vez por turno."
+ },
+ "Unleashing the Sacred Beasts": {
+  "name": "Libertando as Bestas Sagradas",
+  "effect": "Adicione 3 monstros \"Besta Sagrada\" com nomes diferentes do seu Deck à sua mão e, depois, descarte 2 cards. Se este card estiver no seu Cemitério, exceto no turno em que foi enviado para lá: você pode bani-lo; adicione 1 monstro Piro, Trovão ou Demônio de Nível 10 que não possa ser Invocado por Invocação-Normal/Baixado do seu Deck à sua mão. Você só pode usar cada efeito de \"Libertando as Bestas Sagradas\" uma vez por turno."
+ },
+ "Uria, Lord of Searing Flames - Sacred Beast of Cataclysmic Fire": {
+  "name": "Uria, o Senhor das Chamas Cortantes - Besta Sagrada do Fogo Cataclísmico",
+  "effect": "Não pode ser Invocado por Invocação-Normal/Baixado. Deve ser Invocado por Invocação-Especial com um card \"Besta Sagrada\". Você pode revelar este card na sua mão; adicione 1 Armadilha \"Besta Sagrada\" do seu Deck à sua mão e, depois, descarte 1 card. Você só pode usar este efeito de \"Uria, o Senhor das Chamas Cortantes - Besta Sagrada do Fogo Cataclísmico\" uma vez por turno. Ganha 1000 de ATK/DEF para cada Armadilha nos Cemitérios. Uma vez por turno (Efeito Rápido): você pode escolher 1 Magia/Armadilha no campo; destrua-a. Nenhum jogador pode ativar cards ou efeitos em resposta à ativação deste efeito."
+ },
+ "Verre, the Maid of Endymion": {
+  "name": "Verre, a Criada de Endymion",
+  "effect": "(Este card é sempre tratado como um card \"Fazticeira\".)\nGanha 2300 de ATK enquanto você tiver \"Regulus, o Príncipe de Endymion\" no seu campo ou Cemitério. Você só pode usar cada um dos seguintes efeitos de \"Verre, a Criada de Endymion\" uma vez por turno. Durante sua Fase Principal, se um Card de Magia ou efeito tiver sido ativado neste turno: você pode Invocar este card por Invocação-Especial da sua mão. Se este card for Invocado por Invocação-Especial: você pode adicionar 1 Magia/Armadilha \"Fazticeira\" ou \"Dimensão Mágica\" do seu Deck à sua mão."
+ },
+ "Vidrium the Power Patron of Chaos Extermination": {
+  "name": "Vidrium, o Patrono do Poder da Exterminação do Caos",
+  "effect": "Não pode ser Invocado por Invocação-Normal/Baixado. Deve ser Invocado por Invocação-Especial (do seu Deck Adicional com a face para cima ou Cemitério) devolvendo 1 Monstro de Fusão, 1 Sincro e 1 Xyz do seu campo com a face para cima e/ou Cemitério para o Deck Adicional. Se este card for adicionado ao seu Deck Adicional com a face para cima: você pode adicionar 1 card \"Patrono do Poder\" do seu Deck à sua mão. Você só pode usar este efeito de \"Vidrium, o Patrono do Poder da Exterminação do Caos\" uma vez por turno. Se este card for Invocado por Invocação-Especial: bana (com a face para baixo) todos os cards dos Cemitérios. Não é afetado por efeitos de monstros, exceto de monstros \"Patrono do Poder\".",
+  "pendulumEffect": "Você pode ativar 1 destes efeitos;\n● Destrua este card e, se isso acontecer, Invoque por Invocação-Especial 1 monstro \"Patrono do Poder\" da sua mão ou Cemitério.\n● Destrua este card e, além disso, neste turno, monstros \"Patrono do Poder\" que você controla cujo Nível original seja 12 ganharão 5000 de ATK.\nVocê só pode usar este efeito de \"Vidrium, o Patrono do Poder da Exterminação do Caos\" uma vez por turno."
+ },
+ "Void Liberation": {
+  "name": "Libertação do Vácuo",
+  "effect": "Revele 1 card \"Sombraneco\" na sua mão; adicione 2 cards \"Sombraneco\" do seu Deck à sua mão, de tipos diferentes (Monstro, Magia ou Armadilha) do card revelado e entre si e, depois, descarte 1 card. Você pode banir este card do seu Cemitério; adicione 1 monstro \"Infernoide\" do seu Deck ou Cemitério à sua mão. Você só pode usar cada efeito de \"Libertação do Vácuo\" uma vez por turno."
+ },
+ "WAKE CUP! Kuro": {
+  "name": "WAKE CUP! Kuro",
+  "effect": "VIRAR: você pode escolher 1 outro monstro com a face para cima no campo; mude-o para Posição de Defesa com a face para baixo.\nVocê pode revelar este card na sua mão; adicione 1 monstro de Virar de VENTO do seu Deck à sua mão, exceto \"WAKE CUP! Kuro\" e, depois, descarte 1 card. (Efeito Rápido): você pode escolher 1 monstro em Posição de Defesa com a face para baixo no campo; mude-o para Posição de Defesa com a face para cima. Você só pode usar cada efeito de \"WAKE CUP! Kuro\" uma vez por turno."
+ },
+ "Weaver of Fairy Tail Tales": {
+  "name": "Tecelã dos Contos da Cauda de Fadas",
+  "effect": "1 monstro \"Cauda de Fadas\" + 1 monstro Mago\nDurante sua Fase Principal: você pode Invocar por Invocação-Especial 1 monstro \"Cauda de Fadas\" do seu Deck ou que esteja banido. Você só pode usar este efeito de \"Tecelã dos Contos da Cauda de Fadas\" uma vez por turno. Se você Invocar por Invocação-Normal ou Especial um ou mais monstros \"Cauda de Fadas\" que não sejam de TERRA, enquanto este card estiver na Zona de Monstros (exceto durante a Etapa de Dano): você pode escolher 1 Monstro de Efeito que seu oponente controla; negue os efeitos dele e, além disso, o nome dele se torna \"Príncipe Fada\". Todo \"Príncipe Fada\" no campo se torna um monstro Mago."
+ },
+ "Wind Unicorn Parallel, the Dracoslayer": {
+  "name": "Unicórnio do Vento Paralelo, o Dracomatador",
+  "effect": "Enquanto este card Invocado por Invocação-Pêndulo estiver na sua Zona de Monstros, seu oponente não pode escolhê-lo como alvo com efeitos de card e, além disso, ele não pode ser destruído por efeitos de card do seu oponente. (Efeito Rápido): você pode escolher 1 Card de Monstro Pêndulo que você controla e 1 card que seu oponente controla; devolva-os para a mão. Você só pode usar este efeito de \"Unicórnio do Vento Paralelo, o Dracomatador\" uma vez por turno.",
+  "pendulumEffect": "Se você tiver um card na sua outra Zona de Pêndulo: você pode ativar 1 destes efeitos;\n● Invoque este card por Invocação-Especial.\n● Destrua este card e, se isso acontecer, Invoque por Invocação-Especial 1 Card de Monstro Pêndulo de Nível 5 ou menor da sua Zona de Pêndulo.\nVocê só pode usar este efeito de \"Unicórnio do Vento Paralelo, o Dracomatador\" uma vez por turno."
+ },
+ "Winged Kuriboh Sabatiel LV10": {
+  "name": "Kuriboh Alado Sabatiel NV10",
+  "effect": "Você pode revelar este card na sua mão e pagar metade dos seus PV; adicione 1 Magia \"Polimerização\" ou Magia \"Fusão\" do seu Deck à sua mão e, se isso acontecer, embaralhe este card no Deck e, além disso, você não pode Invocar por Invocação-Especial do Deck Adicional pelo resto deste turno, exceto monstros \"HERÓI\". Durante o turno do seu oponente, se seus PV forem 1000 ou menos (Efeito Rápido): você pode Invocar este card por Invocação-Especial da sua mão e, depois, você pode causar dano ao seu oponente igual ao maior ATK entre os monstros que ele controla (à sua escolha, se houver empate). Você só pode usar cada efeito de \"Kuriboh Alado Sabatiel NV10\" uma vez por turno."
+ },
+ "Wisca Blitzclique": {
+  "name": "Wisca Blitzclique",
+  "effect": "Se um ou mais cards foram destruídos pelo efeito do seu card \"Blitzclique\" neste turno (Efeito Rápido): você pode revelar este card na sua mão; Invoque por Invocação-Especial até 3 monstros Trovão da sua mão e, depois, você pode destruir até essa mesma quantidade de cards no campo e, além disso, você não pode Invocar Monstros de Efeito por Invocação-Especial pelo resto deste turno, exceto da mão. Quando um efeito de monstro for ativado, exceto na mão (Efeito Rápido): você pode devolver 1 outro monstro Trovão que você controla para a mão; negue a ativação e, se isso acontecer, destrua o monstro que a ativou. Você só pode usar cada efeito de \"Wisca Blitzclique\" uma vez por turno."
+ },
+ "Yu-Gi-Oh! CARD GAME THE CHRONICLES (Magistus card)": {
+  "name": "Yu-Gi-Oh! CARD GAME THE CHRONICLES (card Magistus)",
+  "effect": "Este card pode ser usado como qualquer Ficha ou Marcador.\n\nAs histórias que existem dentro dos cards ganham vida...\nSérie promocional de anime curto\n\"Yu-Gi-Oh! CARD GAME THE CHRONICLES Magistus\"\nJá disponível no \"Yu-Gi-Oh! OCG Channel\" no YouTube!"
+ },
+ "Yu-Gi-Oh! CARD GAME THE CHRONICLES (Sky Striker Ace card)": {
+  "name": "Yu-Gi-Oh! CARD GAME THE CHRONICLES (card Ás Força Celeste)",
+  "effect": "Este card pode ser usado como qualquer Ficha ou Marcador.\n\nAs histórias que existem dentro dos cards ganham vida...\nSérie promocional de anime curto\n\"Yu-Gi-Oh! CARD GAME THE CHRONICLES Sky Striker Ace\"\nJá disponível no \"Yu-Gi-Oh! OCG Channel\" no YouTube!"
+ },
+ "Yu-Gi-Oh! CARD GAME THE CHRONICLES (Spirit Charmers card)": {
+  "name": "Yu-Gi-Oh! CARD GAME THE CHRONICLES (card Encantadores Espirituais)",
+  "effect": "Este card pode ser usado como qualquer Ficha ou Marcador.\n\nAs histórias que existem dentro dos cards ganham vida...\nSérie promocional de anime curto\n\"Yu-Gi-Oh! CARD GAME THE CHRONICLES Spirit Charmers\"\nJá disponível no \"Yu-Gi-Oh! OCG Channel\" no YouTube!"
+ },
+ "Yu-Gi-Oh! CARD GAME THE CHRONICLES (The Fallen & The Virtuous card)": {
+  "name": "Yu-Gi-Oh! CARD GAME THE CHRONICLES (card Os Caídos & Os Virtuosos)",
+  "effect": "Este card pode ser usado como qualquer Ficha ou Marcador.\n\nAs histórias que existem dentro dos cards ganham vida...\nSérie promocional de anime curto\n\"Yu-Gi-Oh! CARD GAME THE CHRONICLES The Fallen & The Virtuous\"\nJá disponível no \"Yu-Gi-Oh! OCG Channel\" no YouTube!"
+ },
+ "Yu-Gi-Oh! CHAMPIONSHIP SERIES ASIA": {
+  "name": "Yu-Gi-Oh! CHAMPIONSHIP SERIES ÁSIA",
+  "effect": "Este card pode ser usado como qualquer Ficha."
+ },
+ "Zenna-no-Tsuinagihime": {
+  "name": "Zenna-no-Tsuinagihime",
+  "effect": "2+ Monstros de Efeito\nVocê também pode usar 1 monstro na sua mão como matéria para Invocar este card por Invocação-Link. Se este card for Invocado por Invocação-Link: você pode enviar 1 monstro do seu Deck para o Cemitério ou, se este card foi Invocado por Invocação-Link usando apenas monstros que você controla, em vez disso, você pode enviar 1 monstro do seu Deck Adicional para o Cemitério. Durante sua próxima Fase de Apoio depois que este card foi enviado do campo para o Cemitério: você pode adicionar 1 monstro do seu Cemitério à sua mão. Você só pode usar cada efeito de \"Zenna-no-Tsuinagihime\" uma vez por turno."
+ }
+}

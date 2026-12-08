@@ -21,8 +21,8 @@
 
 import fs from 'fs'
 
-const CARDS_PATH = './public/json/cards.json'
-const SETS_PATH = './public/json/sets.json'
+const CARDS_PATH = './data/cards.json'
+const SETS_PATH = './data/sets.json'
 const OUT_PATH = './public/json/printings.json'
 
 const loadJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8').replace(/^\uFEFF/, ''))
