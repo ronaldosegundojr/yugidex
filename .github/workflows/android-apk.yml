@@ -44,8 +44,14 @@ jobs:
           distribution: temurin
           java-version: 21
 
+      # O runner ubuntu ja vem com o Android SDK; aqui so aceitamos as licencas e
+      # garantimos o platform-tools. (O pacote padrao "tools" nao existe mais no
+      # sdkmanager atual e fazia o passo falhar.)
       - name: Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+          log-accepted-android-sdk-licenses: false
 
       - name: Dependencias
         run: npm ci

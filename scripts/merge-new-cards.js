@@ -38,6 +38,11 @@ const baseIds = new Set(base.map((c) => c.id))
 const basePasswords = new Set(base.flatMap((c) => c.passwords || []).map(String))
 const baseNames = new Set(base.map((c) => c.text?.en?.name).filter(Boolean))
 
+// Nomes que mudaram no TCG (o YGOJSON as vezes traz o nome traduzido do OCG).
+// { "nome OCG": "nome TCG" } — o nome OCG continua pesquisavel em text["en-ocg"].
+const TCG_NAMES_PATH = path.join(TR_DIR, 'nomes-tcg.json')
+const tcgNames = fs.existsSync(TCG_NAMES_PATH) ? JSON.parse(fs.readFileSync(TCG_NAMES_PATH, 'utf8')) : {}
+
 const translations = {}
 for (const file of fs.readdirSync(TR_DIR).filter((f) => /^novas-.*\.json$/.test(f)).sort()) {
   Object.assign(translations, JSON.parse(fs.readFileSync(path.join(TR_DIR, file), 'utf8')))
@@ -70,6 +75,10 @@ for (const card of src) {
     translated++
   } else {
     untranslated++
+  }
+  if (tcgNames[en.name]) {
+    next.text['en-ocg'] = { name: en.name }
+    next.text.en = { ...en, name: tcgNames[en.name] }
   }
   out.push(next)
 }

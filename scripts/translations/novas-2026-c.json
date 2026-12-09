@@ -60,8 +60,8 @@
   "effect": "Ative 1 destes efeitos;\n● Se seu monstro \"HERÓI do Elemento\" atacar um monstro em Posição de Defesa neste turno, cause dano de batalha perfurante ao seu oponente.\n● Escolha cards que seu oponente controla, até o número de monstros \"HERÓI do Elemento\" que você controla; destrua-os.\n● Adicione à sua mão, ou Invoque por Invocação-Especial, 1 monstro \"HERÓI do Elemento\" do seu Cemitério.\n● Monstros \"HERÓI do Elemento\" podem atacar diretamente neste turno.\nVocê só pode ativar 1 \"Flash H-E-R-Ó-I!\" por turno."
  },
  "Hamon, Lord of Striking Thunder - Sacred Beast of Sinful Catastrophe": {
-  "name": "Hamon, o Senhor do Trovão Impactante - Besta Sagrada da Catástrofe Pecaminosa",
-  "effect": "Não pode ser Invocado por Invocação-Normal/Baixado. Deve ser Invocado por Invocação-Especial com um card \"Besta Sagrada\". Você pode revelar este card na sua mão; adicione 1 Magia \"Besta Sagrada\" do seu Deck à sua mão e, depois, descarte 1 card. Você só pode usar este efeito de \"Hamon, o Senhor do Trovão Impactante - Besta Sagrada da Catástrofe Pecaminosa\" uma vez por turno. Uma vez por turno, se um ou mais monstros forem enviados para o Cemitério do seu oponente: cause 1000 de dano ao seu oponente. Se este card for destruído em batalha ou por efeito de card: você pode ativar este efeito; você não recebe dano neste turno."
+  "name": "Calamidade das Bestas Sagradas - Hamon, o Senhor do Trovão Impactante",
+  "effect": "Não pode ser Invocado por Invocação-Normal/Baixado. Deve ser Invocado por Invocação-Especial com um card \"Besta Sagrada\". Você pode revelar este card na sua mão; adicione 1 Magia \"Besta Sagrada\" do seu Deck à sua mão e, depois, descarte 1 card. Você só pode usar este efeito de \"Calamidade das Bestas Sagradas - Hamon, o Senhor do Trovão Impactante\" uma vez por turno. Uma vez por turno, se um ou mais monstros forem enviados para o Cemitério do seu oponente: cause 1000 de dano ao seu oponente. Se este card for destruído em batalha ou por efeito de card: você pode ativar este efeito; você não recebe dano neste turno."
  },
  "Heavy Knight Babel Decker": {
   "name": "Cavaleiro Pesado Babel Decker",

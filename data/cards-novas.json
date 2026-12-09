@@ -1615,6 +1615,70 @@
  },
  {
   "$schema": "https://raw.githubusercontent.com/iconmaster5326/YGOJSON/main/schema/v1/card.json",
+  "id": "b8e73a85-1c7f-4fc7-bd44-43bdf24a344b",
+  "text": {
+   "en": {
+    "name": "Calamity of the Sacred Beasts - Hamon, Lord of Striking Thunder",
+    "effect": "Cannot be Normal Summoned/Set. Must be Special Summoned with a \"Sacred Beast\" card. You can reveal this card in your hand; add 1 \"Sacred Beast\" Spell from your Deck to your hand, then discard 1 card. You can only use this effect of \"Hamon, Lord of Striking Thunder - Sacred Beast of Sinful Catastrophe\" once per turn. Once per turn, if a monster(s) is sent to your opponent's GY: Inflict 1000 damage to your opponent. If this card is destroyed by battle or card effect: You can activate this effect; you take no damage this turn.",
+    "official": false
+   },
+   "ja": {
+    "name": "罪禍の三幻魔－降雷皇ハモン"
+   },
+   "zh-CN": {
+    "name": "罪祸之三幻魔－降雷皇哈蒙",
+    "effect": "\n此卡不可通常召唤。仅可通过“三幻魔”卡的效果特殊召唤。此卡名的①效果1回合仅可使用1次。①：向对手出示手牌的此卡可以发动。从牌组将1张“三幻魔”魔法卡加入手牌。然后，挑选自己的1张手牌舍弃。②：1回合1次，有怪兽被送至对手墓地的情况下发动。给予对手1000伤害。③：此卡因战斗・效果被破坏的情况下可以发动。此回合，自己受到的所有伤害变为0。"
+   },
+   "pt": {
+    "name": "Calamidade das Bestas Sagradas - Hamon, o Senhor do Trovão Impactante",
+    "effect": "Não pode ser Invocado por Invocação-Normal/Baixado. Deve ser Invocado por Invocação-Especial com um card \"Besta Sagrada\". Você pode revelar este card na sua mão; adicione 1 Magia \"Besta Sagrada\" do seu Deck à sua mão e, depois, descarte 1 card. Você só pode usar este efeito de \"Calamidade das Bestas Sagradas - Hamon, o Senhor do Trovão Impactante\" uma vez por turno. Uma vez por turno, se um ou mais monstros forem enviados para o Cemitério do seu oponente: cause 1000 de dano ao seu oponente. Se este card for destruído em batalha ou por efeito de card: você pode ativar este efeito; você não recebe dano neste turno.",
+    "fonte": "traducao"
+   },
+   "en-ocg": {
+    "name": "Hamon, Lord of Striking Thunder - Sacred Beast of Sinful Catastrophe"
+   }
+  },
+  "cardType": "monster",
+  "attribute": "light",
+  "type": "thunder",
+  "classifications": [
+   "effect"
+  ],
+  "level": 10,
+  "atk": 4000,
+  "def": 4000,
+  "passwords": [],
+  "images": [
+   {
+    "id": "b00169a8-cc6c-486b-b865-566d943c49ec",
+    "art": "https://images.ygoprodeck.com/images/cards_cropped/101305006.jpg",
+    "card": "https://images.ygoprodeck.com/images/cards/101305006.jpg"
+   }
+  ],
+  "sets": [
+   "89241f8b-b12d-4024-8e70-ca90cfbfb145",
+   "89241f8b-b12d-4024-8e70-ca90cfbfb145"
+  ],
+  "legality": {},
+  "externalIDs": {
+   "yugipedia": [
+    {
+     "name": "Hamon, Lord of Striking Thunder - Sacred Beast of Sinful Catastrophe",
+     "id": 1179302
+    }
+   ],
+   "ygoprodeck": {
+    "id": 101305006,
+    "name": "hamon-lord-of-striking-thunder-sacred-beast-of-sinful-catastrophe-15602"
+   }
+  },
+  "series": [
+   "d2f7cb26-4e0d-410f-9b50-50eb0f355c77",
+   "02080357-d202-4612-87b2-6b203a39111f"
+  ]
+ },
+ {
+  "$schema": "https://raw.githubusercontent.com/iconmaster5326/YGOJSON/main/schema/v1/card.json",
   "id": "1582f9ce-15c7-445d-a6b8-c1f0782f04eb",
   "text": {
    "en": {
@@ -9048,67 +9112,6 @@
  },
  {
   "$schema": "https://raw.githubusercontent.com/iconmaster5326/YGOJSON/main/schema/v1/card.json",
-  "id": "b8e73a85-1c7f-4fc7-bd44-43bdf24a344b",
-  "text": {
-   "en": {
-    "name": "Hamon, Lord of Striking Thunder - Sacred Beast of Sinful Catastrophe",
-    "effect": "Cannot be Normal Summoned/Set. Must be Special Summoned with a \"Sacred Beast\" card. You can reveal this card in your hand; add 1 \"Sacred Beast\" Spell from your Deck to your hand, then discard 1 card. You can only use this effect of \"Hamon, Lord of Striking Thunder - Sacred Beast of Sinful Catastrophe\" once per turn. Once per turn, if a monster(s) is sent to your opponent's GY: Inflict 1000 damage to your opponent. If this card is destroyed by battle or card effect: You can activate this effect; you take no damage this turn.",
-    "official": false
-   },
-   "ja": {
-    "name": "罪禍の三幻魔－降雷皇ハモン"
-   },
-   "zh-CN": {
-    "name": "罪祸之三幻魔－降雷皇哈蒙",
-    "effect": "\n此卡不可通常召唤。仅可通过“三幻魔”卡的效果特殊召唤。此卡名的①效果1回合仅可使用1次。①：向对手出示手牌的此卡可以发动。从牌组将1张“三幻魔”魔法卡加入手牌。然后，挑选自己的1张手牌舍弃。②：1回合1次，有怪兽被送至对手墓地的情况下发动。给予对手1000伤害。③：此卡因战斗・效果被破坏的情况下可以发动。此回合，自己受到的所有伤害变为0。"
-   },
-   "pt": {
-    "name": "Hamon, o Senhor do Trovão Impactante - Besta Sagrada da Catástrofe Pecaminosa",
-    "effect": "Não pode ser Invocado por Invocação-Normal/Baixado. Deve ser Invocado por Invocação-Especial com um card \"Besta Sagrada\". Você pode revelar este card na sua mão; adicione 1 Magia \"Besta Sagrada\" do seu Deck à sua mão e, depois, descarte 1 card. Você só pode usar este efeito de \"Hamon, o Senhor do Trovão Impactante - Besta Sagrada da Catástrofe Pecaminosa\" uma vez por turno. Uma vez por turno, se um ou mais monstros forem enviados para o Cemitério do seu oponente: cause 1000 de dano ao seu oponente. Se este card for destruído em batalha ou por efeito de card: você pode ativar este efeito; você não recebe dano neste turno.",
-    "fonte": "traducao"
-   }
-  },
-  "cardType": "monster",
-  "attribute": "light",
-  "type": "thunder",
-  "classifications": [
-   "effect"
-  ],
-  "level": 10,
-  "atk": 4000,
-  "def": 4000,
-  "passwords": [],
-  "images": [
-   {
-    "id": "b00169a8-cc6c-486b-b865-566d943c49ec",
-    "art": "https://images.ygoprodeck.com/images/cards_cropped/101305006.jpg",
-    "card": "https://images.ygoprodeck.com/images/cards/101305006.jpg"
-   }
-  ],
-  "sets": [
-   "89241f8b-b12d-4024-8e70-ca90cfbfb145",
-   "89241f8b-b12d-4024-8e70-ca90cfbfb145"
-  ],
-  "legality": {},
-  "externalIDs": {
-   "yugipedia": [
-    {
-     "name": "Hamon, Lord of Striking Thunder - Sacred Beast of Sinful Catastrophe",
-     "id": 1179302
-    }
-   ],
-   "ygoprodeck": {
-    "id": 101305006,
-    "name": "hamon-lord-of-striking-thunder-sacred-beast-of-sinful-catastrophe-15602"
-   }
-  },
-  "series": [
-   "d2f7cb26-4e0d-410f-9b50-50eb0f355c77",
-   "02080357-d202-4612-87b2-6b203a39111f"
-  ]
- },
- {
-  "$schema": "https://raw.githubusercontent.com/iconmaster5326/YGOJSON/main/schema/v1/card.json",
   "id": "869bd1b7-3daa-4578-94ab-587095e8eea1",
   "text": {
    "en": {
@@ -9680,6 +9683,131 @@
   },
   "series": [
    "6d111c6f-022f-42b9-85dd-9c996a4843d3"
+  ]
+ },
+ {
+  "$schema": "https://raw.githubusercontent.com/iconmaster5326/YGOJSON/main/schema/v1/card.json",
+  "id": "9185016c-cca9-4155-90c1-3ea2cb48f7c2",
+  "text": {
+   "en": {
+    "name": "Inferno of the Sacred Beasts - Uria, Lord of Searing Flames",
+    "effect": "Cannot be Normal Summoned/Set. Must be Special Summoned with a \"Sacred Beast\" card. You can reveal this card in your hand; add 1 \"Sacred Beast\" Trap from your Deck to your hand, then discard 1 card. You can only use this effect of \"Uria, Lord of Searing Flames - Sacred Beast of Cataclysmic Fire\" once per turn. Gains 1000 ATK/DEF for each Trap in the GYs. Once per turn (Quick Effect): You can target 1 Spell/Trap on the field; destroy it. Neither player can activate cards or effects in response to this effect's activation.",
+    "official": false
+   },
+   "ja": {
+    "name": "劫火の三幻魔－神炎皇ウリア"
+   },
+   "zh-CN": {
+    "name": "劫火之三幻魔－神炎皇乌利亚",
+    "effect": "\n此卡不可通常召唤。仅可通过“三幻魔”卡的效果特殊召唤。此卡名的①效果1回合仅可使用1次。①：向对手出示手牌的此卡可以发动。从牌组将1张“三幻魔”陷阱卡加入手牌。然后，挑选自己的1张手牌舍弃。②：此卡的攻击力・守备力上升双方墓地陷阱卡的数量×1000的数值。③：在每个自己・对手回合中1次，以场上的1张魔法・陷阱卡为对象可以发动（应对此发动，双方不可发动效果）。将该卡破坏。"
+   },
+   "pt": {
+    "name": "Inferno das Bestas Sagradas - Uria, o Senhor das Chamas Cortantes",
+    "effect": "Não pode ser Invocado por Invocação-Normal/Baixado. Deve ser Invocado por Invocação-Especial com um card \"Besta Sagrada\". Você pode revelar este card na sua mão; adicione 1 Armadilha \"Besta Sagrada\" do seu Deck à sua mão e, depois, descarte 1 card. Você só pode usar este efeito de \"Inferno das Bestas Sagradas - Uria, o Senhor das Chamas Cortantes\" uma vez por turno. Ganha 1000 de ATK/DEF para cada Armadilha nos Cemitérios. Uma vez por turno (Efeito Rápido): você pode escolher 1 Magia/Armadilha no campo; destrua-a. Nenhum jogador pode ativar cards ou efeitos em resposta à ativação deste efeito.",
+    "fonte": "traducao"
+   },
+   "en-ocg": {
+    "name": "Uria, Lord of Searing Flames - Sacred Beast of Cataclysmic Fire"
+   }
+  },
+  "cardType": "monster",
+  "attribute": "fire",
+  "type": "pyro",
+  "classifications": [
+   "effect"
+  ],
+  "level": 10,
+  "atk": 0,
+  "def": 0,
+  "passwords": [],
+  "images": [
+   {
+    "id": "3c7f456d-c55b-4919-a33a-6ae9b3df6eb5",
+    "art": "https://images.ygoprodeck.com/images/cards_cropped/101305005.jpg",
+    "card": "https://images.ygoprodeck.com/images/cards/101305005.jpg"
+   }
+  ],
+  "sets": [
+   "89241f8b-b12d-4024-8e70-ca90cfbfb145",
+   "89241f8b-b12d-4024-8e70-ca90cfbfb145"
+  ],
+  "legality": {},
+  "externalIDs": {
+   "yugipedia": [
+    {
+     "name": "Uria, Lord of Searing Flames - Sacred Beast of Cataclysmic Fire",
+     "id": 1179301
+    }
+   ],
+   "ygoprodeck": {
+    "id": 101305005,
+    "name": "uria-lord-of-searing-flames-sacred-beast-of-cataclysmic-fire-15601"
+   }
+  },
+  "series": []
+ },
+ {
+  "$schema": "https://raw.githubusercontent.com/iconmaster5326/YGOJSON/main/schema/v1/card.json",
+  "id": "43d1f502-c153-4f35-a21b-0673686952d5",
+  "text": {
+   "en": {
+    "name": "Infinity of the Sacred Beasts - Raviel, Lord of Phantasms",
+    "effect": "Cannot be Normal Summoned/Set. Must be Special Summoned with a \"Sacred Beast\" card. You can reveal this card in your hand; add 1 \"Sacred Beast\" monster from your Deck to your hand, except \"Raviel, Lord of Phantasms - Sacred Beast of Endless Eternity\", then discard 1 card. You can only use this effect of \"Raviel, Lord of Phantasms - Sacred Beast of Endless Eternity\" once per turn. Once per turn (Quick Effect): You can Tribute 2 other \"Sacred Beast\" monsters; destroy as many monsters your opponent controls as possible, and if you do, this card gains 1000 ATK for each card destroyed by this effect.",
+    "official": false
+   },
+   "ja": {
+    "name": "無窮の三幻魔－幻魔皇ラビエル"
+   },
+   "zh-CN": {
+    "name": "无穷之三幻魔－幻魔皇拉比艾尔",
+    "effect": "\n此卡不可通常召唤。仅可通过“三幻魔”卡的效果特殊召唤。此卡名的①效果1回合仅可使用1次。①：向对手出示手牌的此卡可以发动。从牌组将“无穷之三幻魔－幻魔皇拉比艾尔”以外的1只“三幻魔”怪兽加入手牌。然后，挑选自己的1张手牌舍弃。②：在每个自己・对手回合中1次，解放自己场上的其他2只“三幻魔”怪兽可以发动。将对手场上的怪兽全部破坏，此卡的攻击力上升所破坏的数量×1000的数值。"
+   },
+   "pt": {
+    "name": "Infinito das Bestas Sagradas - Raviel, o Senhor dos Fantasmas",
+    "effect": "Não pode ser Invocado por Invocação-Normal/Baixado. Deve ser Invocado por Invocação-Especial com um card \"Besta Sagrada\". Você pode revelar este card na sua mão; adicione 1 monstro \"Besta Sagrada\" do seu Deck à sua mão, exceto \"Infinito das Bestas Sagradas - Raviel, o Senhor dos Fantasmas\" e, depois, descarte 1 card. Você só pode usar este efeito de \"Infinito das Bestas Sagradas - Raviel, o Senhor dos Fantasmas\" uma vez por turno. Uma vez por turno (Efeito Rápido): você pode oferecer como Tributo 2 outros monstros \"Besta Sagrada\"; destrua o máximo possível de monstros que seu oponente controla e, se isso acontecer, este card ganha 1000 de ATK para cada card destruído por este efeito.",
+    "fonte": "traducao"
+   },
+   "en-ocg": {
+    "name": "Raviel, Lord of Phantasms - Sacred Beast of Endless Eternity"
+   }
+  },
+  "cardType": "monster",
+  "attribute": "dark",
+  "type": "fiend",
+  "classifications": [
+   "effect"
+  ],
+  "level": 10,
+  "atk": 4000,
+  "def": 4000,
+  "passwords": [],
+  "images": [
+   {
+    "id": "2407285b-e260-4d81-8cc7-972ae59255cf",
+    "art": "https://images.ygoprodeck.com/images/cards_cropped/101305007.jpg",
+    "card": "https://images.ygoprodeck.com/images/cards/101305007.jpg"
+   }
+  ],
+  "sets": [
+   "89241f8b-b12d-4024-8e70-ca90cfbfb145",
+   "89241f8b-b12d-4024-8e70-ca90cfbfb145"
+  ],
+  "legality": {},
+  "externalIDs": {
+   "yugipedia": [
+    {
+     "name": "Raviel, Lord of Phantasms - Sacred Beast of Endless Eternity",
+     "id": 1179303
+    }
+   ],
+   "ygoprodeck": {
+    "id": 101305007,
+    "name": "raviel-lord-of-phantasms-sacred-beast-of-endless-eternity-15596"
+   }
+  },
+  "series": [
+   "d2f7cb26-4e0d-410f-9b50-50eb0f355c77",
+   "02080357-d202-4612-87b2-6b203a39111f"
   ]
  },
  {
@@ -13819,67 +13947,6 @@
  },
  {
   "$schema": "https://raw.githubusercontent.com/iconmaster5326/YGOJSON/main/schema/v1/card.json",
-  "id": "43d1f502-c153-4f35-a21b-0673686952d5",
-  "text": {
-   "en": {
-    "name": "Raviel, Lord of Phantasms - Sacred Beast of Endless Eternity",
-    "effect": "Cannot be Normal Summoned/Set. Must be Special Summoned with a \"Sacred Beast\" card. You can reveal this card in your hand; add 1 \"Sacred Beast\" monster from your Deck to your hand, except \"Raviel, Lord of Phantasms - Sacred Beast of Endless Eternity\", then discard 1 card. You can only use this effect of \"Raviel, Lord of Phantasms - Sacred Beast of Endless Eternity\" once per turn. Once per turn (Quick Effect): You can Tribute 2 other \"Sacred Beast\" monsters; destroy as many monsters your opponent controls as possible, and if you do, this card gains 1000 ATK for each card destroyed by this effect.",
-    "official": false
-   },
-   "ja": {
-    "name": "無窮の三幻魔－幻魔皇ラビエル"
-   },
-   "zh-CN": {
-    "name": "无穷之三幻魔－幻魔皇拉比艾尔",
-    "effect": "\n此卡不可通常召唤。仅可通过“三幻魔”卡的效果特殊召唤。此卡名的①效果1回合仅可使用1次。①：向对手出示手牌的此卡可以发动。从牌组将“无穷之三幻魔－幻魔皇拉比艾尔”以外的1只“三幻魔”怪兽加入手牌。然后，挑选自己的1张手牌舍弃。②：在每个自己・对手回合中1次，解放自己场上的其他2只“三幻魔”怪兽可以发动。将对手场上的怪兽全部破坏，此卡的攻击力上升所破坏的数量×1000的数值。"
-   },
-   "pt": {
-    "name": "Raviel, o Senhor dos Fantasmas - Besta Sagrada da Eternidade Infinita",
-    "effect": "Não pode ser Invocado por Invocação-Normal/Baixado. Deve ser Invocado por Invocação-Especial com um card \"Besta Sagrada\". Você pode revelar este card na sua mão; adicione 1 monstro \"Besta Sagrada\" do seu Deck à sua mão, exceto \"Raviel, o Senhor dos Fantasmas - Besta Sagrada da Eternidade Infinita\" e, depois, descarte 1 card. Você só pode usar este efeito de \"Raviel, o Senhor dos Fantasmas - Besta Sagrada da Eternidade Infinita\" uma vez por turno. Uma vez por turno (Efeito Rápido): você pode oferecer como Tributo 2 outros monstros \"Besta Sagrada\"; destrua o máximo possível de monstros que seu oponente controla e, se isso acontecer, este card ganha 1000 de ATK para cada card destruído por este efeito.",
-    "fonte": "traducao"
-   }
-  },
-  "cardType": "monster",
-  "attribute": "dark",
-  "type": "fiend",
-  "classifications": [
-   "effect"
-  ],
-  "level": 10,
-  "atk": 4000,
-  "def": 4000,
-  "passwords": [],
-  "images": [
-   {
-    "id": "2407285b-e260-4d81-8cc7-972ae59255cf",
-    "art": "https://images.ygoprodeck.com/images/cards_cropped/101305007.jpg",
-    "card": "https://images.ygoprodeck.com/images/cards/101305007.jpg"
-   }
-  ],
-  "sets": [
-   "89241f8b-b12d-4024-8e70-ca90cfbfb145",
-   "89241f8b-b12d-4024-8e70-ca90cfbfb145"
-  ],
-  "legality": {},
-  "externalIDs": {
-   "yugipedia": [
-    {
-     "name": "Raviel, Lord of Phantasms - Sacred Beast of Endless Eternity",
-     "id": 1179303
-    }
-   ],
-   "ygoprodeck": {
-    "id": 101305007,
-    "name": "raviel-lord-of-phantasms-sacred-beast-of-endless-eternity-15596"
-   }
-  },
-  "series": [
-   "d2f7cb26-4e0d-410f-9b50-50eb0f355c77",
-   "02080357-d202-4612-87b2-6b203a39111f"
-  ]
- },
- {
-  "$schema": "https://raw.githubusercontent.com/iconmaster5326/YGOJSON/main/schema/v1/card.json",
   "id": "ffd2f505-eb1a-4496-b807-08f6ffff03a8",
   "text": {
    "en": {
@@ -17964,64 +18031,6 @@
    "d2f7cb26-4e0d-410f-9b50-50eb0f355c77",
    "02080357-d202-4612-87b2-6b203a39111f"
   ]
- },
- {
-  "$schema": "https://raw.githubusercontent.com/iconmaster5326/YGOJSON/main/schema/v1/card.json",
-  "id": "9185016c-cca9-4155-90c1-3ea2cb48f7c2",
-  "text": {
-   "en": {
-    "name": "Uria, Lord of Searing Flames - Sacred Beast of Cataclysmic Fire",
-    "effect": "Cannot be Normal Summoned/Set. Must be Special Summoned with a \"Sacred Beast\" card. You can reveal this card in your hand; add 1 \"Sacred Beast\" Trap from your Deck to your hand, then discard 1 card. You can only use this effect of \"Uria, Lord of Searing Flames - Sacred Beast of Cataclysmic Fire\" once per turn. Gains 1000 ATK/DEF for each Trap in the GYs. Once per turn (Quick Effect): You can target 1 Spell/Trap on the field; destroy it. Neither player can activate cards or effects in response to this effect's activation.",
-    "official": false
-   },
-   "ja": {
-    "name": "劫火の三幻魔－神炎皇ウリア"
-   },
-   "zh-CN": {
-    "name": "劫火之三幻魔－神炎皇乌利亚",
-    "effect": "\n此卡不可通常召唤。仅可通过“三幻魔”卡的效果特殊召唤。此卡名的①效果1回合仅可使用1次。①：向对手出示手牌的此卡可以发动。从牌组将1张“三幻魔”陷阱卡加入手牌。然后，挑选自己的1张手牌舍弃。②：此卡的攻击力・守备力上升双方墓地陷阱卡的数量×1000的数值。③：在每个自己・对手回合中1次，以场上的1张魔法・陷阱卡为对象可以发动（应对此发动，双方不可发动效果）。将该卡破坏。"
-   },
-   "pt": {
-    "name": "Uria, o Senhor das Chamas Cortantes - Besta Sagrada do Fogo Cataclísmico",
-    "effect": "Não pode ser Invocado por Invocação-Normal/Baixado. Deve ser Invocado por Invocação-Especial com um card \"Besta Sagrada\". Você pode revelar este card na sua mão; adicione 1 Armadilha \"Besta Sagrada\" do seu Deck à sua mão e, depois, descarte 1 card. Você só pode usar este efeito de \"Uria, o Senhor das Chamas Cortantes - Besta Sagrada do Fogo Cataclísmico\" uma vez por turno. Ganha 1000 de ATK/DEF para cada Armadilha nos Cemitérios. Uma vez por turno (Efeito Rápido): você pode escolher 1 Magia/Armadilha no campo; destrua-a. Nenhum jogador pode ativar cards ou efeitos em resposta à ativação deste efeito.",
-    "fonte": "traducao"
-   }
-  },
-  "cardType": "monster",
-  "attribute": "fire",
-  "type": "pyro",
-  "classifications": [
-   "effect"
-  ],
-  "level": 10,
-  "atk": 0,
-  "def": 0,
-  "passwords": [],
-  "images": [
-   {
-    "id": "3c7f456d-c55b-4919-a33a-6ae9b3df6eb5",
-    "art": "https://images.ygoprodeck.com/images/cards_cropped/101305005.jpg",
-    "card": "https://images.ygoprodeck.com/images/cards/101305005.jpg"
-   }
-  ],
-  "sets": [
-   "89241f8b-b12d-4024-8e70-ca90cfbfb145",
-   "89241f8b-b12d-4024-8e70-ca90cfbfb145"
-  ],
-  "legality": {},
-  "externalIDs": {
-   "yugipedia": [
-    {
-     "name": "Uria, Lord of Searing Flames - Sacred Beast of Cataclysmic Fire",
-     "id": 1179301
-    }
-   ],
-   "ygoprodeck": {
-    "id": 101305005,
-    "name": "uria-lord-of-searing-flames-sacred-beast-of-cataclysmic-fire-15601"
-   }
-  },
-  "series": []
  },
  {
   "$schema": "https://raw.githubusercontent.com/iconmaster5326/YGOJSON/main/schema/v1/card.json",

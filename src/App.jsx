@@ -4,7 +4,7 @@ import { DndContext, DragOverlay, useSensor, useSensors, PointerSensor, useDragg
 import { YGOCard, YGOCardMini } from './YGOCard'
 import { translateMonsterRace, translateMonsterType } from './cardMakerData'
 import { isNativeApp, PUBLIC_SITE_URL } from './platform'
-import { buildSearchBlob, searchTerms, cardSearchScore, sortBySearchScore } from './cardUtils'
+import { buildSearchBlob, normalizeText, searchTerms, cardSearchScore, sortBySearchScore } from './cardUtils'
 import { BAN_LABELS, BAN_MAX_COPIES, BAN_SHORT_LABELS, BANLIST_EFFECTIVE, BANLIST_PREVIOUS_EFFECTIVE, banStatusFor, banChangeFor } from './banlistData'
 import { cardPasscode, fetchMarketInfo } from './marketData'
 import { downloadFile } from './downloadFile'
@@ -2061,6 +2061,9 @@ function enrichCard(card) {
     ...card,
     _ptName: ptName,
     _image: card.images?.[0]?.card || card.images?.[0]?.art || '',
+    // Nomes em todos os idiomas: a busca usa isto para mostrar primeiro as
+    // cartas cujo NOME casa com o texto digitado.
+    _normalizedNames: normalizeText(Object.values(text).map(t => t?.name || '').join(' ')),
     _search: buildSearchBlob(card),
     _cardType: getCardTypeRaw(card),
     _rarity: card.masterDuel?.rarity?.toLowerCase() || '',

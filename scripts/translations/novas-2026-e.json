@@ -125,8 +125,8 @@
   "effect": "Adicione 3 monstros \"Besta Sagrada\" com nomes diferentes do seu Deck à sua mão e, depois, descarte 2 cards. Se este card estiver no seu Cemitério, exceto no turno em que foi enviado para lá: você pode bani-lo; adicione 1 monstro Piro, Trovão ou Demônio de Nível 10 que não possa ser Invocado por Invocação-Normal/Baixado do seu Deck à sua mão. Você só pode usar cada efeito de \"Libertando as Bestas Sagradas\" uma vez por turno."
  },
  "Uria, Lord of Searing Flames - Sacred Beast of Cataclysmic Fire": {
-  "name": "Uria, o Senhor das Chamas Cortantes - Besta Sagrada do Fogo Cataclísmico",
-  "effect": "Não pode ser Invocado por Invocação-Normal/Baixado. Deve ser Invocado por Invocação-Especial com um card \"Besta Sagrada\". Você pode revelar este card na sua mão; adicione 1 Armadilha \"Besta Sagrada\" do seu Deck à sua mão e, depois, descarte 1 card. Você só pode usar este efeito de \"Uria, o Senhor das Chamas Cortantes - Besta Sagrada do Fogo Cataclísmico\" uma vez por turno. Ganha 1000 de ATK/DEF para cada Armadilha nos Cemitérios. Uma vez por turno (Efeito Rápido): você pode escolher 1 Magia/Armadilha no campo; destrua-a. Nenhum jogador pode ativar cards ou efeitos em resposta à ativação deste efeito."
+  "name": "Inferno das Bestas Sagradas - Uria, o Senhor das Chamas Cortantes",
+  "effect": "Não pode ser Invocado por Invocação-Normal/Baixado. Deve ser Invocado por Invocação-Especial com um card \"Besta Sagrada\". Você pode revelar este card na sua mão; adicione 1 Armadilha \"Besta Sagrada\" do seu Deck à sua mão e, depois, descarte 1 card. Você só pode usar este efeito de \"Inferno das Bestas Sagradas - Uria, o Senhor das Chamas Cortantes\" uma vez por turno. Ganha 1000 de ATK/DEF para cada Armadilha nos Cemitérios. Uma vez por turno (Efeito Rápido): você pode escolher 1 Magia/Armadilha no campo; destrua-a. Nenhum jogador pode ativar cards ou efeitos em resposta à ativação deste efeito."
  },
  "Verre, the Maid of Endymion": {
   "name": "Verre, a Criada de Endymion",
